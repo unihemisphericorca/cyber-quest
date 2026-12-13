@@ -1673,9 +1673,10 @@ H.compare = quiet => {
 };
 H.copy = async () => { const t = $("pmine"); t.select(); try { await navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand("copy"); } FUN.toast("📋 Code copied. Send it to your friend!"); };
 
-H.mix = (p, n) => {   // up to a quarter of a round (max 3) are your tricky cards from this world
+H.mix = (p, n) => {   // up to a quarter of a round (max 3) are your tricky cards from this world; the rest are unanswered cards first
   const inPool = new Set(p), tr = shuffle(H.tricky().map(([t]) => H.byTerm[t]).filter(c => inPool.has(c))).slice(0, Math.min(3, Math.floor(n / 4)));
-  return shuffle([...tr, ...shuffle(p.filter(c => !tr.includes(c))).slice(0, n - tr.length)]);
+  const rest = p.filter(c => !tr.includes(c)), unseen = shuffle(rest.filter(c => !H.isDone(c))), seen = shuffle(rest.filter(c => H.isDone(c)));
+  return shuffle([...tr, ...[...unseen, ...seen].slice(0, n - tr.length)]);
 };
 
 // ---------------- quiz ----------------
