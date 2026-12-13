@@ -92,6 +92,18 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @keyframes rise{from{opacity:1;transform:translate(-50%,-50%)}to{opacity:0;transform:translate(-50%,-140%)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.search{width:100%;min-height:48px;border-radius:24px;border:0;padding:0 20px;font:16px Inter,sans-serif;margin:4px 0 14px;background:var(--panel);color:var(--pink)}
+.ntabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.ntabs button{min-height:40px;padding:0 16px;border-radius:20px;border:2px solid rgba(255,255,255,.35);background:none;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.ntabs button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#18323a}
+.ngroup{margin:18px 0 8px;font:600 20px Fredoka,sans-serif;color:var(--yel)}
+.note{background:var(--panel);color:var(--pink);border-radius:14px;padding:12px 16px;margin:0 0 8px;border-left:6px solid var(--c,var(--yel))}
+.note b{font:600 17px Fredoka,Inter,sans-serif}
+.note .full{color:#6b8790;margin:0}
+.note p{margin:4px 0 0}
+.note .lbl{font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6b8790;margin-right:6px}
+.note em{display:block;margin-top:4px;color:#6b8790;font-style:normal}
+.nempty{color:var(--soft);text-align:center;padding:24px}
 </style>
 </head>
 <body>
@@ -696,6 +708,170 @@ const mean = c => S.lvl === "hard" ? HARD[c.i][0] : S.lvl === "medium" ? MED[c.i
 const ex = c => S.lvl === "hard" ? HARD[c.i][1] : c[4];
 const exLabel = () => S.lvl === "hard" ? "Example" : "Think of it like";
 const FULL = {"SOC": "Security Operations Centre", "SQL injection": "SQL = Structured Query Language", "Nmap": "Network Mapper", "AES": "Advanced Encryption Standard", "RSA": "Rivest–Shamir–Adleman (the 3 inventors' surnames)", "MD5": "Message Digest 5", "SHA-256": "Secure Hash Algorithm, 256-bit", "PKI": "Public Key Infrastructure", "MFA": "Multi-Factor Authentication", "SSO": "Single Sign-On", "DAC": "Discretionary Access Control", "MAC": "Mandatory Access Control", "RBAC": "Role-Based Access Control", "IaaS": "Infrastructure as a Service", "PaaS": "Platform as a Service", "SaaS": "Software as a Service", "IoT": "Internet of Things", "EDR": "Endpoint Detection and Response", "XDR": "Extended Detection and Response", "MTTD / MTTR": "Mean Time To Detect / Mean Time To Respond", "LOLBins": "Living-Off-the-Land Binaries", "CVSS": "Common Vulnerability Scoring System", "CVE": "Common Vulnerabilities and Exposures", "NAC": "Network Access Control", "OSI model": "Open Systems Interconnection model", "DMZ": "Demilitarised Zone", "IDS": "Intrusion Detection System", "IPS": "Intrusion Prevention System", "VPN": "Virtual Private Network", "WAF": "Web Application Firewall", "WEP": "Wired Equivalent Privacy", "WPA2": "Wi-Fi Protected Access 2", "WPA3": "Wi-Fi Protected Access 3", "WPS": "Wi-Fi Protected Setup", "MDM": "Mobile Device Management", "BYOD": "Bring Your Own Device", "SIEM": "Security Information and Event Management", "SOAR": "Security Orchestration, Automation and Response", "USBSTOR": "USB Storage (a Windows registry key)", "ISO 27001": "ISO = International Organization for Standardization", "ISMS": "Information Security Management System", "NIST CSF": "National Institute of Standards and Technology Cybersecurity Framework", "NIST CSF 5 steps": "National Institute of Standards and Technology Cybersecurity Framework", "GDPR": "General Data Protection Regulation", "PDPA": "Personal Data Protection Act", "Procedure (SOP)": "SOP = Standard Operating Procedure", "CIA triad": "Confidentiality, Integrity, Availability", "3 ways to control access": "DAC = Discretionary, MAC = Mandatory, RBAC = Role-Based Access Control", "3 network protectors": "IDS/IPS = Intrusion Detection/Prevention System · VPN = Virtual Private Network", "3 cloud types": "IaaS = Infrastructure, PaaS = Platform, SaaS = Software as a Service", "Wi-Fi locks, old to new": "WEP = Wired Equivalent Privacy · WPA = Wi-Fi Protected Access"};
+const JARGON = [
+// [group, word, plain meaning, think of it like]
+["Basics","Data","Any information stored on a computer: files, photos, messages, numbers.","Everything in your phone's storage"],
+["Basics","System","A computer, or a group of computers and programs working together.","The school's whole computer setup"],
+["Basics","Network","Computers connected together so they can talk and share things.","Roads that join houses together"],
+["Basics","Server","A powerful computer that stores things and serves them to other computers.","A restaurant kitchen sending out food to tables"],
+["Basics","Host","Any computer or device on a network.","One house on the street"],
+["Basics","Operating system (OS)","The main software that runs a computer, like Windows, macOS or Android.","The manager that runs the whole computer"],
+["Basics","Kernel","The very core of the operating system that talks directly to the hardware.","The engine of a car"],
+["Basics","Application (app)","A program that does a job for you, like WhatsApp or Word.","A tool in your toolbox"],
+["Basics","Source code","The written instructions a programmer types to make a program.","The recipe behind a dish"],
+["Basics","Database","An organised store of data that programs can search and update.","A giant, well-sorted filing cabinet"],
+["Basics","Infrastructure","The basic hardware and setup everything runs on: servers, storage, networks.","The roads, pipes and power lines of a city"],
+["Basics","Resources","The computing power, storage and memory you use.","Electricity and water in a house"],
+["Basics","Configuration (config)","The settings that control how something behaves.","The settings menu on your phone"],
+["Basics","Digital assets","Anything valuable in computer form: data, accounts, systems, websites.","Your valuables, but digital"],
+["Basics","Vendor","The company that makes and sells a product.","The shop you bought it from"],
+["Basics","Provider","The company that gives you a service, like a cloud company.","Your landlord, but for computers"],
+["Basics","Registry (Windows)","A hidden database where Windows keeps its settings and history.","Windows' secret diary"],
+["Basics","Binary","A program file that a computer can run.","A ready-made dish, not the recipe"],
+["Basics","Bit / byte","A bit is a single 0 or 1. A byte is 8 bits, enough for one letter.","Letters that build words"],
+["Basics","Hex (hexadecimal)","A way of writing numbers using 0–9 and A–F; used to show computer data.","A shorthand for long numbers"],
+["Basics","Real time","Happening right now, as it occurs.","Live TV, not a replay"],
+["Basics","Automated","Done by a computer on its own, without a person.","An auto-reply email"],
+["Basics","Manual","Done by a person by hand.","Cooking yourself vs a microwave meal"],
+
+["Attacks","Malicious","Meant to cause harm.","Done on purpose to hurt you"],
+["Attacks","Exploit","To use a weakness to break in, or the trick/code that does it.","Using a broken window to get into a house"],
+["Attacks","Attack surface","All the places where an attacker could try to get in.","Every door and window of a house"],
+["Attacks","Intrusion","Someone getting into a system they shouldn't.","A burglar inside the house"],
+["Attacks","Intruder","The person who broke in.","The burglar"],
+["Attacks","Backdoor","A hidden way into a system that skips the normal login.","A secret door the burglar left open"],
+["Attacks","Payload","The harmful part of malware that does the damage.","The bomb inside the package"],
+["Attacks","Replicate / self-replicating","To make copies of itself.","A rumour that spreads by itself"],
+["Attacks","Host file","A normal file that a virus hides inside.","A Trojan horse's wooden body"],
+["Attacks","Macro","A small automated script inside Word or Excel files; can hide malware.","A shortcut that runs a list of commands"],
+["Attacks","Wiper","Malware that permanently destroys data.","A shredder"],
+["Attacks","Botnet","A group of hacked devices controlled together by one attacker.","An army of zombie computers"],
+["Attacks","DDoS","Distributed Denial of Service: flooding a site with fake traffic from many devices so it crashes.","1,000 people blocking a shop door"],
+["Attacks","Spoofed / spoofing","Faking where something came from, like a fake caller ID or email address.","A fake return address on a letter"],
+["Attacks","Impersonating","Pretending to be someone else.","Wearing a fake uniform"],
+["Attacks","Credentials","Your login details, usually username and password.","Your house keys"],
+["Attacks","Session / session data","Proof you're logged in, kept while you use a site.","A wristband at a theme park"],
+["Attacks","Script","A small piece of code that runs automatically.","A mini program"],
+["Attacks","Input field","A box on a website where you type something.","The search bar or login box"],
+["Attacks","Lateral movement","An attacker moving from one hacked computer to others inside the network.","A burglar going room to room"],
+["Attacks","Hacktivist","A hacker who attacks for a political or social cause.","A protester, but online"],
+["Attacks","State actor","A hacker group working for a government.","Government spies"],
+["Attacks","Espionage","Spying to steal secrets.","Spy movies"],
+["Attacks","Sabotage","Deliberately breaking or damaging something.","Cutting the brakes"],
+["Attacks","Collision attack","Finding two different inputs that give the same hash, which breaks the hash.","Two different people with the same fingerprint"],
+["Attacks","KRACK","Key Reinstallation Attack: a known attack on WPA2 Wi-Fi.","A flaw in an old lock design"],
+["Attacks","SMB","Server Message Block: Windows' file-sharing system. WannaCry used a flaw in it.","The shared drive at work"],
+["Attacks","Unpatched","Not updated, so a known flaw is still open.","A broken lock nobody fixed"],
+["Attacks","Default password","The factory password a device comes with, like 'admin'.","Leaving the key under the doormat"],
+["Attacks","Mine cryptocurrency","Using computer power to earn crypto coins.","Making money using someone else's electricity"],
+
+["Crypto","Encrypt / decrypt","Encrypt = scramble data so only people with the key can read it. Decrypt = unscramble it.","Locking and unlocking a diary"],
+["Crypto","Key","The secret value used to lock (encrypt) and unlock (decrypt) data.","A house key"],
+["Crypto","Public key / private key","A matching pair. The public key is shared with everyone; the private key is kept secret.","Public = your mailbox slot; private = the mailbox key"],
+["Crypto","Key pair","The matched public key and private key.","A lock and its only key"],
+["Crypto","Key exchange","Safely sharing a secret key between two people over the internet.","Passing a note in a locked box"],
+["Crypto","Algorithm","A set of steps a computer follows to do something, like scrambling data.","A recipe"],
+["Crypto","Digest / hash value","The fixed-length 'fingerprint' a hash function gives you.","A fingerprint of a file"],
+["Crypto","One-way function","Easy to do, impossible to undo.","Blending fruit into a smoothie"],
+["Crypto","Checksum","A hash used to check a file wasn't changed.","A seal on a medicine bottle"],
+["Crypto","Precomputed","Worked out ahead of time and saved.","Answer sheet prepared before the test"],
+["Crypto","Authenticity","Proof that something really came from who it says.","A signed autograph that's real"],
+["Crypto","HTTPS","The secure version of web browsing; shows a padlock in the browser.","A sealed envelope instead of a postcard"],
+["Crypto","BitLocker","Windows' built-in tool that encrypts the whole disk.","A safe for your hard drive"],
+["Crypto","Revoke","To cancel something, like a certificate or access.","Taking back someone's key"],
+["Crypto","Forward secrecy","Even if a key is stolen later, old messages stay safe.","Changing the lock every day"],
+["Crypto","SAE","Simultaneous Authentication of Equals: WPA3's safer way to check the Wi-Fi password.","A handshake that can't be copied"],
+["Crypto","OWE","Opportunistic Wireless Encryption: encrypts traffic even on open Wi-Fi with no password.","Free Wi-Fi that still whispers"],
+
+["Access","Permissions","What you're allowed to do: read, edit, delete and so on.","Which rooms your keycard opens"],
+["Access","Factor","One type of proof of identity: something you know, have or are.","One piece of ID"],
+["Access","Biometrics","Using your body to prove who you are: fingerprint, face, iris.","Face ID"],
+["Access","Token","A device or code that proves you have something, like an OTP.","A one-time ticket"],
+["Access","OTP","One-Time Password: a code that works only once, often by SMS or an app.","A ticket that's torn after use"],
+["Access","Provision","To set up and give access.","Giving a new staff member their keycard"],
+["Access","Security labels / clearance","Tags like Secret or Top Secret on data and people; you only see what your level allows.","Military ranks"],
+["Access","Physical / technical / administrative controls","Physical = locks and guards. Technical = software like MFA. Administrative = rules and training.","Fence, alarm and house rules"],
+["Access","Quarantine","Moving something suspicious into isolation so it can't do harm.","Putting a sick person in isolation"],
+["Access","Posture (security posture)","How safe a device is right now: updated, antivirus on and so on.","A health check before entering"],
+
+["Network","Traffic","The data moving across a network.","Cars on a road"],
+["Network","Packet","A small chunk of data sent across a network. Big files are split into many packets.","A parcel in the post"],
+["Network","Header","The label on a packet saying where it's from and where it's going.","The address on a parcel"],
+["Network","IP address","A device's address on a network or the internet.","A home address"],
+["Network","Port","A numbered 'door' on a computer that a particular service uses, like 443 for HTTPS.","Apartment numbers in one building"],
+["Network","Protocol","A set of rules for how devices communicate.","The rules of a language"],
+["Network","Service","A program running on a computer that waits for others to connect, like a web server.","A shop that's open"],
+["Network","Inbound / outbound","Inbound = coming into your network. Outbound = going out.","Incoming vs outgoing mail"],
+["Network","Connection","A conversation between two computers.","A phone call"],
+["Network","Tunnel","A protected path for data through a public network.","A private tunnel under a busy road"],
+["Network","In transit","Data while it's travelling across a network.","A parcel on the delivery truck"],
+["Network","Segment / zone","A separate section of a network.","Different floors of a building"],
+["Network","Layer / layer 7","One level of the OSI model. Layer 7 is the application layer: websites and apps.","Floors in a building, the top floor is apps"],
+["Network","Access point","The device that creates the Wi-Fi signal.","The Wi-Fi router"],
+["Network","Hotspot","A place or device that offers Wi-Fi.","Café Wi-Fi"],
+["Network","Unencrypted","Not scrambled, so anyone can read it.","A postcard"],
+["Network","DNS","Domain Name System: turns names like google.com into IP addresses.","The internet's phone book"],
+["Network","RADIUS server","A server that checks each person's Wi-Fi login in Enterprise mode.","A security guard checking IDs"],
+["Network","Telnet (port 23)","An old, unencrypted way to remote-control a computer; usually blocked.","Shouting your password across a room"],
+["Network","Blast radius","How much damage spreads when something gets hacked.","How far a fire spreads"],
+["Network","Isolation","Keeping things separated so problems can't spread.","Fire doors"],
+
+["Defence","Controls","Any safety measure that reduces risk: tools, rules or locks.","Seatbelts and airbags"],
+["Defence","Mitigate","To reduce the harm or chance of something.","Wearing a helmet"],
+["Defence","Patch","A software update that fixes a security hole.","Fixing a broken lock"],
+["Defence","Alert","A warning raised when something looks suspicious.","A smoke alarm going off"],
+["Defence","Monitor","To keep watching for problems.","CCTV"],
+["Defence","Detect","To notice that something bad is happening.","The alarm spots the burglar"],
+["Defence","Correlate","To link events from different places to see the bigger picture.","Joining the dots"],
+["Defence","Playbook","A pre-written step-by-step plan for responding to an incident.","A fire drill plan"],
+["Defence","Contain / containment","Stopping an attack from spreading further.","Closing the fire doors"],
+["Defence","Eradicate / eradication","Fully removing the threat.","Getting rid of all the termites"],
+["Defence","Root cause","The real, original reason a problem happened.","Why the fire started"],
+["Defence","Triage","Quickly sorting alerts by how serious they are.","A&E deciding who to treat first"],
+["Defence","Whitelisting","Only allowing approved programs to run; everything else is blocked.","A guest list at a party"],
+["Defence","Antivirus","Software that finds and removes known malware.","A vaccine for your computer"],
+["Defence","Remotely wipe","Erasing a lost device's data from far away.","Find My iPhone → Erase"],
+["Defence","Severity","How serious something is.","Small cut vs broken leg"],
+["Defence","Splunk / QRadar / Sentinel","Popular SIEM products used by SOC teams.","Brands of CCTV systems"],
+["Defence","Snort / Suricata","Popular free IDS/IPS tools.","Brands of burglar alarms"],
+["Defence","PowerShell","A powerful built-in Windows command tool; attackers abuse it.","A master key left in the house"],
+
+["Cloud","Cloud","Using someone else's computers over the internet instead of your own.","Renting instead of owning"],
+["Cloud","Virtual","Made by software instead of real physical hardware.","A game world vs the real world"],
+["Cloud","Emulated","Software pretending to be hardware.","A Game Boy emulator on a laptop"],
+["Cloud","Managed","The provider looks after it for you.","A condo with maintenance included"],
+["Cloud","On demand","Available whenever you ask for it, instantly.","Netflix vs waiting for TV schedule"],
+["Cloud","Deploy","To put an app or update live so people can use it.","Opening the shop doors"],
+["Cloud","AWS EC2 / Google App Engine","Popular cloud services: EC2 is IaaS, App Engine is PaaS.","Brands of rented space"],
+
+["Forensics","Evidence","Data that proves what happened.","Fingerprints at a crime scene"],
+["Forensics","Admissible","Allowed to be used in court.","Evidence the judge accepts"],
+["Forensics","Volatile memory (RAM)","Short-term memory that is lost when the computer turns off.","Writing on a whiteboard"],
+["Forensics","Process","A program that is running right now.","An app open on your screen"],
+["Forensics","Raw disk data","Everything on the drive, byte by byte, including deleted bits.","Every page of a notebook, even torn-out ones"],
+["Forensics","File signature","The fixed bytes at the start of a file that show its real type.","The DNA of a file"],
+["Forensics","Extension","The ending of a file name like .jpg or .pdf; can be faked.","The label on a jar"],
+["Forensics","Sector-by-sector / bit-by-bit","Copying every tiny piece of the disk exactly.","Photocopying every page, even blank ones"],
+["Forensics","dd / FTK Imager","Tools used to make a forensic image.","A forensic photocopier"],
+["Forensics","Volatility","A tool for analysing RAM captures.","A magnifying glass for memory"],
+
+["Governance","Framework","A structured set of guidelines for doing something.","A building plan"],
+["Governance","Mandatory / advisory","Mandatory = must do. Advisory = should do.","Law vs good advice"],
+["Governance","Accountability","Being responsible and answerable for something.","The captain of the team"],
+["Governance","Certifiable / certification","Can be officially checked and given a certificate.","Passing a driving test"],
+["Governance","Audit / auditor","A formal check against rules, done by an auditor.","A teacher marking your work"],
+["Governance","Regulatory","Required by government rules or regulators.","Road rules"],
+["Governance","Rectification / erasure","Rectification = correcting your data. Erasure = deleting it.","Fixing vs deleting your profile"],
+["Governance","Portability","Taking your data with you to another company.","Moving your number to a new phone company"],
+["Governance","Purpose limitation","Data can only be used for the reason it was collected.","Using your phone number only for delivery"],
+["Governance","Consent","Permission you clearly give.","Ticking 'I agree'"],
+["Governance","Likelihood × impact","How likely something is × how bad it would be = risk level.","Chance of rain × how wet you get"],
+["Governance","Risk matrix","A grid plotting likelihood against impact to rank risks.","A traffic-light chart"],
+["Governance","Outsourcing","Paying another company to do a job for you.","Hiring a cleaner"],
+["Governance","NIST","US National Institute of Standards and Technology; writes security guidance.","The rulebook writers"],
+["Governance","CISA / ENISA","US and EU government cybersecurity agencies.","Cyber police HQs"],
+];
+
 const fullOf = c => FULL[c[2]] ? `<span class="full">${esc(FULL[c[2]])}</span>` : "";
 const WORLDS = [
   {id:"hooks", name:"Exam hooks", sub:"The must-know lists", c:"#e68a00"},
@@ -726,8 +902,9 @@ const starsHtml = n => [1,2,3].map(k => `<span class="star ${k <= n ? "on" : ""}
 function home(){
   clearInterval(G.tick);
   level();
+  if (S.mode === "notes") return notes();
   $("view").innerHTML = `
-    <div class="modes"><button data-m="quiz" aria-pressed="${S.mode==="quiz"}">Quiz game</button><button data-m="flip" aria-pressed="${S.mode==="flip"}">Flip cards</button></div>
+    <div class="modes"><button data-m="quiz" aria-pressed="${S.mode==="quiz"}">Quiz game</button><button data-m="flip" aria-pressed="${S.mode==="flip"}">Flip cards</button><button data-m="notes" aria-pressed="${S.mode==="notes"}">Notes</button></div>
     <div class="modes lv"><span>Explanations:</span>${[["easy","Easy"],["medium","Medium"],["hard","Hard"]].map(([k,n]) => `<button data-l="${k}" aria-pressed="${S.lvl===k}">${n}${k==="easy"?"":" ×"+PTS[k]}</button>`).join("")}</div>
     <p class="sub">${{easy:"Easy: plain everyday words.",medium:"Medium: plain words plus the key technical terms.",hard:"Hard: full technical definitions, like the exam marking scheme."}[S.lvl]}</p>
     <p class="sub">${S.mode === "quiz" ? `Pick a world. ${ROUND} questions, ${TIME} seconds each, 3 lives. Answer fast and keep your streak for big combos. Get one wrong and you'll see a simple explanation.` : "Pick a world. Tap the card to flip it, then say if you knew it. Misses come back."}</p>
@@ -808,6 +985,41 @@ function retryMisses(){
   ask();
 }
 
+// ---------------- notes ----------------
+const N = {tab: "jargon", q: ""};
+function notes(){
+  $("view").innerHTML = `
+    <div class="modes"><button data-m="quiz" aria-pressed="false">Quiz game</button><button data-m="flip" aria-pressed="false">Flip cards</button><button data-m="notes" aria-pressed="true">Notes</button></div>
+    <p class="sub">All the technical words explained in plain English. Search for any word you don't get.</p>
+    <input class="search" id="nq" type="search" placeholder="Search, e.g. packet, hash, port…" value="${esc(N.q)}" aria-label="Search notes">
+    <div class="ntabs"><button data-n="jargon" aria-pressed="${N.tab==="jargon"}">Jargon buster (${JARGON.length})</button><button data-n="terms" aria-pressed="${N.tab==="terms"}">Exam terms (${C.length})</button></div>
+    <div id="nlist"></div>`;
+  notesList();
+  const inp = $("nq");
+  inp.addEventListener("input", () => { N.q = inp.value; notesList(); });
+}
+function notesList(){
+  const q = N.q.trim().toLowerCase(), hit = (...a) => !q || a.join(" ").toLowerCase().includes(q);
+  let html = "", last = "";
+  if (N.tab === "jargon") {
+    JARGON.filter(j => hit(j[1], j[2], j[3])).forEach(j => {
+      if (j[0] !== last) { html += `<h3 class="ngroup">${esc(j[0])}</h3>`; last = j[0]; }
+      html += `<div class="note"><b>${esc(j[1])}</b><p>${esc(j[2])}</p>${j[3] ? `<em>Think of it like: ${esc(j[3])}</em>` : ""}</div>`;
+    });
+  } else {
+    WORLDS.filter(w => w.id !== "all").forEach(w => {
+      const cs = pool(w.id).filter(c => hit(c[2], FULL[c[2]] || "", c[3], MED[c.i], HARD[c.i][0]));
+      if (!cs.length) return;
+      html += `<h3 class="ngroup" style="color:${w.c}">${esc(w.name)}</h3>`;
+      html += cs.map(c => `<div class="note" style="--c:${w.c}"><b>${esc(c[2])}</b>${fullOf(c)}
+        <p><span class="lbl">Plain</span>${esc(c[3])}</p>
+        <p><span class="lbl">Exam wording</span>${esc(HARD[c.i][0])}</p>
+        ${HARD[c.i][1] || c[4] ? `<em>Example: ${esc(HARD[c.i][1] || c[4])}</em>` : ""}</div>`).join("");
+    });
+  }
+  $("nlist").innerHTML = html || `<p class="nempty">Nothing found for "${esc(N.q)}". Try the other tab.</p>`;
+}
+
 // ---------------- flip cards ----------------
 const F = {};
 function flipStart(id){ Object.assign(F, {id, c: W[id].c, q: shuffle(pool(id).slice()), known: 0, total: pool(id).length, open: false}); flipShow(); }
@@ -824,6 +1036,7 @@ function flipShow(){
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.m) { S.mode = t.dataset.m; save(); home(); }
+  else if (t.dataset.n) { N.tab = t.dataset.n; notes(); }
   else if (t.dataset.l) { S.lvl = t.dataset.l; save(); home(); }
   else if (t.dataset.w) { S.mode === "quiz" ? start(t.dataset.w) : flipStart(t.dataset.w); }
   else if (t.dataset.o) answer(+t.dataset.o);
