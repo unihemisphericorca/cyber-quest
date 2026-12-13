@@ -72,6 +72,11 @@ p.sub{color:var(--soft);margin:6px 0 16px}
 .btn.alt{background:#e3ecf0}
 .learn{margin-top:16px;padding:14px 16px;border-radius:12px;background:rgba(229,56,59,.1);border-left:6px solid var(--bad);font-size:17px}
 .learn span{display:block;margin-top:6px;color:#6b8790;font-size:15px}
+.learn .why{margin:0 0 12px;padding-bottom:12px;border-bottom:1px dashed rgba(107,135,144,.35)}
+.learn .why:last-of-type{border-bottom:0;padding-bottom:0}
+.learn .tag{display:inline-block;font:700 12px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:6px;margin-bottom:6px;color:#fff}
+.learn .tag.x{background:var(--bad)}.learn .tag.v{background:var(--ok)}.learn .tag.t{background:#e68a00}
+.learn .why p{margin:0}
 .learn .btn{display:block;margin-top:12px;width:100%}
 .full{display:block;font:500 15px/1.4 Inter,sans-serif;color:var(--c);margin:2px 0 6px}
 .learn .full,.miss .full{color:#6b8790;margin:0}
@@ -959,6 +964,151 @@ const LOOKALIKE = [
 // Pairs that mean the same thing: never offer one as a wrong answer for the other.
 const SAME = [["Stop it, remove it, restore it","Containment, Eradication & Recovery"],["NIST CSF 5 steps","NIST CSF"],["4 steps of handling an attack","Post-incident activity"],["5 kinds of malware","Malware"],["3 ways to prove it's you","Authentication"],["3 ways to control access","Access control"],["3 network protectors","Network security"],["3 security check-ups","Security assessment"],["4 ways to deal with a risk","Risk level"],["3 cloud types","Cloud computing"],["4 goals of cryptography","Cryptography"],["Wi-Fi locks, old to new","WPA3"]];
 const same = (a, b) => SAME.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+// One-line "spot it" clue per term: the feature that separates it from its look-alikes.
+const TELL = {
+"Virus":"needs a host file AND a person to run it",
+"Worm":"spreads by itself across networks, no person needed",
+"Trojan horse":"pretends to be a normal, useful program; doesn't copy itself",
+"Ransomware":"locks/encrypts your files and asks for payment",
+"Spyware":"quietly watches and steals info; aims to stay hidden",
+"Keylogger":"records every key you type",
+"Malware":"the umbrella word for ALL bad software",
+"Phishing":"fake message sent to lots of people",
+"Spear phishing":"phishing aimed at ONE specific person, using their details",
+"Vishing":"phishing by VOICE call",
+"Smishing":"phishing by SMS text",
+"Pretexting":"a made-up story/role to get info (e.g. fake IT support)",
+"Baiting":"a tempting item as the trap (e.g. free USB stick)",
+"Social engineering":"the umbrella word for tricking PEOPLE instead of hacking computers",
+"Brute force attack":"tries EVERY possible combination",
+"Dictionary attack":"tries a LIST of common words/passwords",
+"Credential stuffing":"reuses REAL leaked username+password pairs on other sites",
+"Rainbow table":"a ready-made table of hashes to reverse password hashes",
+"Evil twin":"a fake Wi-Fi that copies a REAL network's name",
+"Rogue access point":"any unauthorised Wi-Fi point plugged into/near a network",
+"Man-in-the-middle":"attacker sits BETWEEN two people and can change messages",
+"Eavesdropping":"just LISTENS to unencrypted traffic; doesn't change anything",
+"SQL injection":"attacks the DATABASE through an input box",
+"Cross-site scripting (XSS)":"injects SCRIPT that runs in other users' BROWSERS",
+"WAF":"a firewall that protects WEBSITES (layer 7)",
+"NotPetya (2017)":"fake ransomware that actually WIPED data",
+"WannaCry (2017)":"ransomware worm via Windows SMB; hit the UK NHS",
+"Stuxnet (2010)":"worm on USB that damaged Iran's nuclear centrifuges",
+"Mirai botnet (2016)":"hacked IoT devices with default passwords → huge DDoS",
+"Symmetric encryption":"ONE shared key for lock and unlock; fast",
+"Asymmetric encryption":"a KEY PAIR: public locks, private unlocks; slower",
+"AES":"the main SYMMETRIC algorithm",
+"RSA":"the main ASYMMETRIC algorithm",
+"Hashing":"ONE-WAY fingerprint; can't be reversed; checks integrity",
+"Salting":"adds a random value BEFORE hashing a password",
+"MD5":"OLD, BROKEN hash",
+"SHA-256":"CURRENT, safe hash (64 characters)",
+"Digital signature":"hash + sender's PRIVATE key → proves who sent it",
+"e-Signature":"just a picture/typed name; low security",
+"Digital certificate":"a document linking a website/identity to its PUBLIC key",
+"Certificate Authority (CA)":"the trusted ORGANISATION that issues certificates",
+"PKI":"the WHOLE system (rules, CAs, certificates, software)",
+"Non-repudiation":"the sender CAN'T DENY they sent it",
+"Authentication":"WHO are you? (proving identity)",
+"Authorisation":"WHAT can you do? (permissions after login)",
+"Access control":"the umbrella: authentication + authorisation",
+"MFA":"TWO OR MORE different types of proof",
+"SSO":"ONE login for MANY systems",
+"DAC":"the OWNER decides who gets access",
+"MAC":"the SYSTEM decides using labels (Secret/Top Secret)",
+"RBAC":"your JOB ROLE decides",
+"Least privilege":"only the MINIMUM access to do your job",
+"Need-to-know":"even with access, only LOOK at what your task needs",
+"Zero Trust":"NEVER trust, always verify, even inside the network",
+"Defence-in-depth":"MANY LAYERS of protection",
+"IDS":"DETECTS and ALERTS only",
+"IPS":"detects AND BLOCKS automatically",
+"Firewall":"allows/blocks traffic using RULES",
+"SIEM":"COLLECTS logs from everywhere and raises alerts",
+"EDR":"watches ENDPOINTS (devices) for threats",
+"XDR":"EDR extended across network, cloud, email and identity",
+"Packet filtering firewall":"checks only the packet LABEL (IP, port)",
+"Stateful firewall":"REMEMBERS connections and checks packets belong to one",
+"DMZ":"a buffer zone for PUBLIC servers between internet and inside",
+"Trust zone":"network areas grouped by TRUST LEVEL",
+"Network segmentation":"SPLITTING a network so attackers can't move around",
+"VPN":"an ENCRYPTED TUNNEL over the internet",
+"WEP":"1999, oldest, cracked in minutes",
+"WPA2":"2004 standard; OK with a strong password",
+"WPA3":"2018, newest and strongest",
+"WPS":"push-button/PIN setup; has a flaw, turn it off",
+"Personal vs Enterprise Wi-Fi":"one shared password vs each user's own login",
+"IaaS":"rent the HARDWARE (virtual machines); you manage the OS",
+"PaaS":"rent a PLATFORM; you just deploy your app",
+"SaaS":"use FINISHED software online (Gmail)",
+"Cloud computing":"the umbrella: computing over the internet, pay as you use",
+"Virtual machine (VM)":"a full fake computer with its OWN OS; strong isolation",
+"Container":"SHARES the host's OS kernel; lighter but less isolated",
+"Multi-tenancy":"MANY customers on the SAME hardware",
+"Vulnerability assessment":"automated SCAN that lists weaknesses; doesn't exploit",
+"Penetration test":"actually TRIES TO BREAK IN to prove impact",
+"Security audit":"formal CHECK against rules/standards",
+"Security assessment":"the umbrella: checking controls work",
+"Black box testing":"tester knows NOTHING beforehand",
+"White box testing":"tester knows EVERYTHING (code, diagrams)",
+"CVE":"the ID/CATALOGUE of known flaws",
+"CVSS":"the 0–10 SEVERITY SCORE",
+"Patch management":"the PROCESS of testing and installing fixes",
+"SOAR":"AUTOMATICALLY RESPONDS using playbooks",
+"Log":"one RECORD of an event",
+"Telemetry":"data automatically SENT from devices to a central place",
+"MTTD / MTTR":"AVERAGE time to detect / respond",
+"Dwell time":"how long an attacker stays HIDDEN inside",
+"False positive":"a FALSE ALARM",
+"Security event":"ANYTHING that happens (may be harmless)",
+"Security incident":"an event that actually CAUSES HARM or breaks policy",
+"Data breach":"an incident where data is STOLEN or exposed",
+"Preparation":"BEFORE: plan, team, tools",
+"Detection & Analysis":"SPOT it and CONFIRM it's real",
+"Containment, Eradication & Recovery":"STOP it, REMOVE it, RESTORE",
+"Post-incident activity":"LEARN from it: lessons-learned review",
+"Post-incident report":"the WRITTEN report afterwards",
+"Imaging":"an EXACT COPY of the drive",
+"Write blocker":"HARDWARE that stops anything being written to evidence",
+"Chain of custody":"a LOG of who handled the evidence",
+"File carving":"RECOVERING deleted files from raw data",
+"Magic number":"the first BYTES that reveal a file's real type",
+"Live RAM analysis":"capturing MEMORY before power-off",
+"USBSTOR":"registry record of USB DEVICES connected",
+"Shellbags":"registry record of FOLDERS opened",
+"Disaster Recovery (DR)":"TECHNICAL: restore IT systems after",
+"Business Continuity Plan (BCP)":"WHOLE BUSINESS keeps running before, during, after",
+"Policy":"top-level MUST: what and why",
+"Standard":"a specific MUST that supports a policy",
+"Procedure (SOP)":"STEP-BY-STEP how-to",
+"Guideline":"a SHOULD: advice, not mandatory",
+"ISO 27001":"international CERTIFIABLE standard",
+"ISMS":"the MANAGEMENT SYSTEM you build for ISO 27001",
+"NIST CSF":"free US framework, NO certificate: Identify→Recover",
+"Compliance":"FOLLOWING laws/rules you must follow",
+"GDPR":"EU data law; huge fines",
+"PDPA":"MALAYSIA's personal data law",
+"GDPR six rights":"the list of people's RIGHTS under GDPR",
+"Personal data":"info that can IDENTIFY a person",
+"Privacy":"a person's RIGHT to control their info",
+"Risk":"chance of LOSS when a threat hits a weakness",
+"Threat":"the thing that could CAUSE harm (hacker, flood)",
+"Vulnerability":"the WEAKNESS that could be exploited",
+"Asset":"the VALUABLE thing you protect",
+"Risk level":"LIKELIHOOD × IMPACT",
+"Avoid a risk":"STOP doing the risky thing",
+"Reduce a risk":"ADD controls to lower it",
+"Transfer a risk":"SHIFT the cost to someone else (insurance)",
+"Accept a risk":"LIVE WITH it because it's small",
+"MDM":"SOFTWARE that manages/wipes mobile devices",
+"BYOD":"the POLICY of using your own device for work",
+"NAC":"checks a device's HEALTH before letting it on the network",
+"Endpoint":"any DEVICE on the network",
+"Security analyst":"SEES threats: watches alerts",
+"Incident responder":"STOPS threats: handles the attack",
+"Network security engineer":"PREVENTS threats: designs controls",
+"SOC":"the 24/7 TEAM/room that monitors",
+};
 const LG = {}; LOOKALIKE.forEach((g, k) => g.forEach(t => (LG[t] = LG[t] || []).push(k)));
 const words = t => new Set(String(t).toLowerCase().match(/[a-z0-9]{3,}/g) || []);
 function tricky(q, flip){
@@ -1015,7 +1165,15 @@ function answer(k){
   G.i++;
   if (ok) { setTimeout(ask, 900); return; }
   const box = document.createElement("div"); box.className = "learn";
-  box.innerHTML = `<b>${esc(cur.q[2])}</b>${fullOf(cur.q)} = ${esc(mean(cur.q))}${ex(cur.q) ? `<span>${exLabel()}: ${esc(ex(cur.q))}</span>` : ""}<button class="btn" id="next">Next</button>`;
+  const q = cur.q, p = k >= 0 ? cur.opts[k] : null;
+  const name = c => `<b>${esc(c[2])}</b>${FULL[c[2]] ? ` <small style="color:#6b8790">(${esc(FULL[c[2]])})</small>` : ""}`;
+  let html = "";
+  if (!p) html += `<div class="why"><span class="tag x">Time's up</span><p>No answer picked.</p></div>`;
+  else if (cur.flip) html += `<div class="why"><span class="tag x">Why your pick is wrong</span><p>You picked ${name(p)}. That means: ${esc(mean(p))}</p><p style="margin-top:6px">It doesn't match the description in the question.</p></div>`;
+  else html += `<div class="why"><span class="tag x">Why your pick is wrong</span><p>The meaning you picked describes ${name(p)}, not ${esc(q[2])}.</p></div>`;
+  html += `<div class="why"><span class="tag v">Why the answer is right</span><p>${name(q)} = ${esc(mean(q))}</p>${ex(q) ? `<span>${exLabel()}: ${esc(ex(q))}</span>` : ""}</div>`;
+  if (p && (TELL[p[2]] || TELL[q[2]])) html += `<div class="why"><span class="tag t">Tell them apart</span><p><b>${esc(q[2])}</b> → ${esc(TELL[q[2]] || mean(q))}</p><p><b>${esc(p[2])}</b> → ${esc(TELL[p[2]] || mean(p))}</p></div>`;
+  box.innerHTML = html + `<button class="btn" id="next">Next</button>`;
   document.querySelector(".q").appendChild(box); $("next").focus();
 }
 function end(){
