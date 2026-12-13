@@ -163,25 +163,25 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 const C = [
 // [deck, lecture, term, plain meaning, think-of-it-like / example]
 // ---- exam hooks
-["hooks","Memory hook","How to answer every question","Say its name, say what it does, then give a real example. Each part gets a mark.","Name ‚Üí job ‚Üí example"],
+["hooks","Memory hook","How to answer every question","Say its name, say what it does, then give a real example. Each part gets a mark.","Name → job → example"],
 ["hooks","Memory hook","CIA triad","The 3 goals of security: keep it secret, keep it correct, keep it working.","\"Can I Access?\" = Confidentiality, Integrity, Availability"],
 ["hooks","Memory hook","4 goals of cryptography","Secret, unchanged, prove who you are, and you can't deny you did it.","\"CIA + N\" = Confidentiality, Integrity, Authentication, Non-repudiation"],
 ["hooks","Memory hook","4 steps of handling an attack","Get ready, spot it, stop and clean it, then learn from it.","\"Please Don't Cry, Pal\" = Preparation, Detection, Containment, Post-incident"],
-["hooks","Memory hook","Stop it, remove it, restore it","The middle step of handling an attack: stop it spreading, delete it, get things running again.","Containment ‚Üí Eradication ‚Üí Recovery"],
-["hooks","Memory hook","NIST CSF 5 steps","Know what you have, protect it, notice trouble, react, bounce back.","Know your house ‚Üí lock it ‚Üí alarm ‚Üí call police ‚Üí fix the window"],
+["hooks","Memory hook","Stop it, remove it, restore it","The middle step of handling an attack: stop it spreading, delete it, get things running again.","Containment → Eradication → Recovery"],
+["hooks","Memory hook","NIST CSF 5 steps","Know what you have, protect it, notice trouble, react, bounce back.","Know your house → lock it → alarm → call police → fix the window"],
 ["hooks","Memory hook","3 ways to control access","The owner decides, the system's labels decide, or your job decides.","\"Dad, Military, Role\" = DAC, MAC, RBAC"],
-["hooks","Memory hook","3 ways to prove it's you","Something you know, something you have, something you are.","Password ¬∑ phone code ¬∑ fingerprint"],
+["hooks","Memory hook","3 ways to prove it's you","Something you know, something you have, something you are.","Password · phone code · fingerprint"],
 ["hooks","Memory hook","5 kinds of malware","Virus, Worm, Trojan, Ransomware, Spyware.","\"V W T R S\""],
-["hooks","Memory hook","3 network protectors","A wall that blocks, an alarm that warns, a tunnel that hides.","Firewall ¬∑ IDS/IPS ¬∑ VPN"],
-["hooks","Memory hook","3 security check-ups","Quick scan, pretend attack, rule check.","Blood test ¬∑ stress test ¬∑ yearly check-up"],
-["hooks","Memory hook","3 cloud types","Rent the kitchen, rent the restaurant, or just order the food.","IaaS ‚Üí PaaS ‚Üí SaaS"],
+["hooks","Memory hook","3 network protectors","A wall that blocks, an alarm that warns, a tunnel that hides.","Firewall · IDS/IPS · VPN"],
+["hooks","Memory hook","3 security check-ups","Quick scan, pretend attack, rule check.","Blood test · stress test · yearly check-up"],
+["hooks","Memory hook","3 cloud types","Rent the kitchen, rent the restaurant, or just order the food.","IaaS → PaaS → SaaS"],
 ["hooks","Memory hook","4 ways to deal with a risk","Skip it, shrink it, pass it on, or live with it.","\"A R T A\" = Avoid, Reduce, Transfer, Accept"],
-["hooks","Memory hook","Wi-Fi locks, old to new","Each one is a stronger lock than the last. Only the newest is safe.","Open ‚Üí WEP ‚Üí WPA ‚Üí WPA2 ‚Üí WPA3"],
+["hooks","Memory hook","Wi-Fi locks, old to new","Each one is a stronger lock than the last. Only the newest is safe.","Open → WEP → WPA → WPA2 → WPA3"],
 // ---- Lecture 1
 ["l1","Lecture 1","Cybersecurity","Keeping computers, networks and data safe from attacks.","Like locks and alarms, but for your digital stuff"],
 ["l1","Lecture 1","Cyber threat","Anything that might try to break into, damage or mess up your digital things.","A burglar who might come"],
 ["l1","Lecture 1","SOC","A team that watches a company's systems all day and night for attacks.","The security room with all the CCTV screens"],
-["l1","Lecture 1","Security analyst","The person who watches and spots something suspicious.","\"Something looks off‚Ä¶\""],
+["l1","Lecture 1","Security analyst","The person who watches and spots something suspicious.","\"Something looks off…\""],
 ["l1","Lecture 1","Incident responder","The person who rushes in to stop an attack and fix the damage.","The firefighter"],
 ["l1","Lecture 1","Network security engineer","The person who designs the protection before anything happens.","The architect who designs the locks and doors"],
 ["l1","Lecture 1","Responsible disclosure","If you find a security hole, tell the company quietly first so they can fix it.","Telling the shop owner their back door is broken, not posting it online"],
@@ -192,32 +192,32 @@ const C = [
 // ---- Lecture 2
 ["l1","Lecture 2","Malware","Any bad software made to harm a computer or steal from it.","Short for \"malicious software\""],
 ["l1","Lecture 2","Virus","Bad code that hides inside a normal file. It only spreads when you open it.","Like a flu that needs a handshake to pass on"],
-["l1","Lecture 2","Worm","Bad code that copies itself to other computers on its own, no clicks needed.","Like a flu spreading in a crowded room ¬∑ ILOVEYOU (2000)"],
-["l1","Lecture 2","Trojan horse","Bad software pretending to be something useful, so you install it yourself.","A \"gift\" with soldiers hidden inside ¬∑ fake free game"],
-["l1","Lecture 2","Ransomware","Locks up your files and demands money to unlock them.","A kidnapper holding your files hostage ¬∑ WannaCry (2017)"],
+["l1","Lecture 2","Worm","Bad code that copies itself to other computers on its own, no clicks needed.","Like a flu spreading in a crowded room · ILOVEYOU (2000)"],
+["l1","Lecture 2","Trojan horse","Bad software pretending to be something useful, so you install it yourself.","A \"gift\" with soldiers hidden inside · fake free game"],
+["l1","Lecture 2","Ransomware","Locks up your files and demands money to unlock them.","A kidnapper holding your files hostage · WannaCry (2017)"],
 ["l1","Lecture 2","Spyware","Secretly watches what you do and collects your information.","A hidden camera in your room"],
 ["l1","Lecture 2","Keylogger","Secretly records every key you type, to steal passwords.","Someone reading over your shoulder as you type"],
-["l1","Lecture 2","Malware lifecycle","How malware attacks: gets in ‚Üí switches on ‚Üí spreads ‚Üí causes damage.","Infection ‚Üí Execution ‚Üí Spread ‚Üí Impact"],
+["l1","Lecture 2","Malware lifecycle","How malware attacks: gets in → switches on → spreads → causes damage.","Infection → Execution → Spread → Impact"],
 ["l1","Lecture 2","Why attackers do it","Money, spying, causing chaos, or wrecking things on purpose.","Financial gain, espionage, disruption, sabotage"],
 ["l1","Lecture 2","WannaCry (2017)","Ransomware that hit 200,000+ computers in 150 countries, including UK hospitals.","It used a Windows hole that hadn't been fixed"],
 ["l1","Lecture 2","Stuxnet (2010)","A worm, carried in on USB sticks, that broke machines in Iran's nuclear site.","A cyber weapon made by countries"],
 // ---- Lecture 3
 ["l1","Lecture 3","Social engineering","Tricking people, not computers, into giving away secrets or access.","A con artist sweet-talking you"],
 ["l1","Lecture 3","Psychological triggers","Feelings scammers use to rush you: authority, urgency, familiarity, fear, trust.","\"Your boss needs this NOW!\""],
-["l1","Lecture 3","Phishing","A fake email pretending to be someone you trust, to steal your login.","Fishing with bait ¬∑ fake bank email"],
+["l1","Lecture 3","Phishing","A fake email pretending to be someone you trust, to steal your login.","Fishing with bait · fake bank email"],
 ["l1","Lecture 3","Spear phishing","A fake email made just for you, using your real details.","A scam that knows your name and your boss's name"],
 ["l1","Lecture 3","Vishing","A scam phone call.","\"Hi, I'm from your bank, tell me your code\""],
 ["l1","Lecture 3","Smishing","A scam text message.","\"Your parcel is stuck, click here\""],
 ["l1","Lecture 3","Pretexting","Making up a fake story and fake identity to get information.","\"Hi, I'm from IT, I need your password to fix your PC\""],
 ["l1","Lecture 3","Baiting","Leaving a tempting trap for someone to pick up.","An infected USB stick left in the car park"],
 ["l1","Lecture 3","Brute force attack","Guessing a password by trying every possible combination.","Trying every number on a padlock"],
-["l1","Lecture 3","Dictionary attack","Guessing passwords using a list of common words and passwords.","Trying \"password\", \"123456\", \"iloveyou\"‚Ä¶"],
+["l1","Lecture 3","Dictionary attack","Guessing passwords using a list of common words and passwords.","Trying \"password\", \"123456\", \"iloveyou\"…"],
 ["l1","Lecture 3","Credential stuffing","Using passwords leaked from one site to break into your other accounts.","Why reusing passwords is dangerous"],
-["l1","Lecture 3","Stop ‚Äì Think ‚Äì Verify","Pause and check who really sent a message before you act on it.","Don't open the door to strangers"],
+["l1","Lecture 3","Stop – Think – Verify","Pause and check who really sent a message before you act on it.","Don't open the door to strangers"],
 // ---- Lecture 4
 ["l1","Lecture 4","Security assessment","Checking whether your security is actually set up right and working.","A safety inspection"],
-["l1","Lecture 4","Vulnerability assessment","A quick automatic scan that lists weak spots. It doesn't try to break in.","A blood test ¬∑ finds which doors are unlocked"],
-["l1","Lecture 4","Penetration test","An expert, with permission, actually tries to break in to see how bad it is.","A stress test ¬∑ checks if someone can walk through the unlocked door"],
+["l1","Lecture 4","Vulnerability assessment","A quick automatic scan that lists weak spots. It doesn't try to break in.","A blood test · finds which doors are unlocked"],
+["l1","Lecture 4","Penetration test","An expert, with permission, actually tries to break in to see how bad it is.","A stress test · checks if someone can walk through the unlocked door"],
 ["l1","Lecture 4","Security audit","Checking that rules and settings follow the official standards.","A yearly check-up with the doctor"],
 ["l1","Lecture 4","Black box testing","Testing with no inside information, like a real outside hacker.","Breaking into a house you've never seen"],
 ["l1","Lecture 4","White box testing","Testing with full inside information, like the plans and code.","Inspecting a house with the blueprints in hand"],
@@ -228,8 +228,8 @@ const C = [
 ["l5","Lecture 5","Cryptography","Using maths to scramble information so only the right people can read it.","Writing in a secret code"],
 ["l5","Lecture 5","Plaintext vs ciphertext","Plaintext is the normal readable message. Ciphertext is the scrambled version.","\"Hello\" vs \"Xq9#k\""],
 ["l5","Lecture 5","Non-repudiation","Proof you did something, so you can't deny it later.","Signing a receipt"],
-["l5","Lecture 5","Symmetric encryption","One key locks and unlocks. Very fast.","A house key ¬∑ AES, BitLocker"],
-["l5","Lecture 5","Asymmetric encryption","Two keys: a public one to lock and a private one to unlock. Slower.","A mailbox: anyone can drop letters in, only you can open it ¬∑ RSA, HTTPS"],
+["l5","Lecture 5","Symmetric encryption","One key locks and unlocks. Very fast.","A house key · AES, BitLocker"],
+["l5","Lecture 5","Asymmetric encryption","Two keys: a public one to lock and a private one to unlock. Slower.","A mailbox: anyone can drop letters in, only you can open it · RSA, HTTPS"],
 ["l5","Lecture 5","AES","The most popular one-key encryption. Protects laptops and WhatsApp.",""],
 ["l5","Lecture 5","RSA","The most common two-key encryption, used to swap keys safely at the start.","The door opener before switching to AES"],
 ["l5","Lecture 5","Hashing","Turning data into a fixed \"fingerprint\". Change one letter and the fingerprint totally changes. Can't be reversed.","The seal on a bottle cap: shows if it was opened"],
@@ -237,14 +237,14 @@ const C = [
 ["l5","Lecture 5","SHA-256","Today's standard fingerprint method for checking files haven't changed.","Also used by Bitcoin"],
 ["l5","Lecture 5","Rainbow table","A huge cheat sheet of pre-made fingerprints used to crack passwords fast.",""],
 ["l5","Lecture 5","Salting","Adding a random extra bit to each password before making its fingerprint, so cheat sheets stop working.","Two people with the same password get different fingerprints"],
-["l5","Lecture 5","Digital signature","A maths seal that proves who sent a file and that nobody changed it.","A tamper-proof wax seal with your stamp ¬∑ DocuSign"],
+["l5","Lecture 5","Digital signature","A maths seal that proves who sent a file and that nobody changed it.","A tamper-proof wax seal with your stamp · DocuSign"],
 ["l5","Lecture 5","e-Signature","Just a picture of your signature. Easy to copy, so not really secure.","Not the same as a digital signature"],
 ["l5","Lecture 5","PKI","The whole system that makes online identities trustworthy.","The whole MyKad system: JPN, the card, readers, laws"],
-["l5","Lecture 5","Certificate Authority (CA)","A trusted organisation that checks who a website is and gives it an ID certificate.","Like JPN issuing MyKad ¬∑ DigiCert, Let's Encrypt"],
+["l5","Lecture 5","Certificate Authority (CA)","A trusted organisation that checks who a website is and gives it an ID certificate.","Like JPN issuing MyKad · DigiCert, Let's Encrypt"],
 ["l5","Lecture 5","Digital certificate","A website's online ID card, proving it's the real site.","The padlock next to https://"],
 // ---- Lecture 6
 ["l5","Lecture 6","Access control","Deciding who can get into what.","Who gets which keys"],
-["l5","Lecture 6","Authentication","Proving who you are.","Showing your IC ¬∑ logging in"],
+["l5","Lecture 6","Authentication","Proving who you are.","Showing your IC · logging in"],
 ["l5","Lecture 6","Authorisation","What you're allowed to do once you're in.","A student can view grades; a lecturer can change them"],
 ["l5","Lecture 6","MFA","Using two or more different proofs to log in.","Password + code sent to your phone"],
 ["l5","Lecture 6","SSO","One login that opens many apps. Handy, but if stolen, everything's open.","A concert wristband for every stage"],
@@ -260,9 +260,9 @@ const C = [
 ["l5","Lecture 6","Business Continuity Plan (BCP)","Keeping the whole business running during and after a disaster.","Staff work from home while the office is flooded"],
 // ---- Lecture 7
 ["l5","Lecture 7","Cloud computing","Renting computers and storage over the internet instead of buying your own.","Pay-as-you-use, like electricity"],
-["l5","Lecture 7","IaaS","Rent bare virtual computers. You set up and manage everything on them.","Rent an empty kitchen ¬∑ AWS EC2"],
+["l5","Lecture 7","IaaS","Rent bare virtual computers. You set up and manage everything on them.","Rent an empty kitchen · AWS EC2"],
 ["l5","Lecture 7","PaaS","Rent a ready platform. You just bring your app.","Rent a furnished restaurant"],
-["l5","Lecture 7","SaaS","Use a finished app online. Nothing to install.","Just order the food ¬∑ Gmail"],
+["l5","Lecture 7","SaaS","Use a finished app online. Nothing to install.","Just order the food · Gmail"],
 ["l5","Lecture 7","Shared responsibility","The cloud company protects its buildings and machines. You protect your data and settings.","The airline maintains the plane; you wear your seatbelt"],
 ["l5","Lecture 7","Misconfiguration","A wrong setting that leaves data exposed. The biggest cloud danger.","Capital One 2019: one firewall mistake, 100M records stolen"],
 ["l5","Lecture 7","Multi-tenancy","Many customers share the same physical machines.","Flats in one building: thin walls are a risk"],
@@ -281,8 +281,8 @@ const C = [
 ["l5","Lecture 8","Dwell time","How long a hacker hides inside before being caught.",""],
 ["l5","Lecture 8","False positive","A false alarm: something normal flagged as dangerous.","A car alarm set off by wind"],
 ["l5","Lecture 8","LOLBins","Normal built-in tools that hackers misuse so they blend in.","A burglar using your own ladder"],
-["l5","Lecture 8","Patch management","Finding, testing and installing software fixes in an organised way.","Find ‚Üí check ‚Üí test ‚Üí approve ‚Üí install ‚Üí confirm"],
-["l5","Lecture 8","CVSS","A 0‚Äì10 score for how dangerous a security hole is. 9 or more: fix within days.",""],
+["l5","Lecture 8","Patch management","Finding, testing and installing software fixes in an organised way.","Find → check → test → approve → install → confirm"],
+["l5","Lecture 8","CVSS","A 0–10 score for how dangerous a security hole is. 9 or more: fix within days.",""],
 ["l5","Lecture 8","CVE","The worldwide list of known security holes, each with an ID number.",""],
 ["l5","Lecture 8","NAC","Checks a device is safe and updated before letting it on the network.","A bouncer checking you at the door"],
 ["l5","Lecture 8","Zero Trust","Never trust anything automatically, even inside. Always check.","Showing ID at every door, not just the front"],
@@ -291,13 +291,13 @@ const C = [
 ["l9","Lecture 9","OSI model","A 7-layer way of describing how networks work, from cables up to apps.",""],
 ["l9","Lecture 9","DMZ","A middle zone for public-facing servers, kept apart from the private network.","A bank's ATM lobby: public, but not the vault"],
 ["l9","Lecture 9","Trust zone","A part of the network grouped by how much it can be trusted.","Public street vs staff-only area"],
-["l9","Lecture 9","Firewall","Checks traffic going in and out and blocks what breaks the rules.","A security guard with a rulebook ¬∑ blocking port 23"],
+["l9","Lecture 9","Firewall","Checks traffic going in and out and blocks what breaks the rules.","A security guard with a rulebook · blocking port 23"],
 ["l9","Lecture 9","Reject vs drop","Reject blocks and tells the sender. Drop blocks silently.","\"Go away\" vs ignoring the knock"],
 ["l9","Lecture 9","Packet filtering firewall","Only checks the label (where from, where to). Fast but basic.","A toll booth that only checks your road-tax sticker"],
 ["l9","Lecture 9","Stateful firewall","Remembers ongoing conversations and checks each message fits.","A guard who remembers you came in earlier"],
-["l9","Lecture 9","IDS","Watches traffic and raises an alarm when something looks wrong.","A burglar alarm ¬∑ Snort"],
-["l9","Lecture 9","IPS","Watches traffic and also blocks the bad stuff automatically.","An alarm that also locks the door ¬∑ Suricata"],
-["l9","Lecture 9","VPN","A secret tunnel for your internet traffic so nobody can read it on the way.","A locked box for posting documents ¬∑ working from home"],
+["l9","Lecture 9","IDS","Watches traffic and raises an alarm when something looks wrong.","A burglar alarm · Snort"],
+["l9","Lecture 9","IPS","Watches traffic and also blocks the bad stuff automatically.","An alarm that also locks the door · Suricata"],
+["l9","Lecture 9","VPN","A secret tunnel for your internet traffic so nobody can read it on the way.","A locked box for posting documents · working from home"],
 ["l9","Lecture 9","WAF","A firewall for websites that blocks web tricks like SQL injection.",""],
 ["l9","Lecture 9","Network segmentation","Splitting the network into separate sections so one break-in can't spread everywhere.","Locked floors in an office building"],
 // ---- Lecture 10
@@ -314,7 +314,7 @@ const C = [
 ["l9","Lecture 10","BYOD","Bring Your Own Device: staff use their own phones for work.",""],
 // ---- Lecture 11
 ["l9","Lecture 11","Log","An automatic diary of what happened on a system: who, what, when, where.","\"Admin failed login 10 times at 2:47am\""],
-["l9","Lecture 11","SIEM","Collects logs from everywhere, spots suspicious patterns and raises alerts.","One screen instead of watching 500 CCTV feeds ¬∑ Splunk"],
+["l9","Lecture 11","SIEM","Collects logs from everywhere, spots suspicious patterns and raises alerts.","One screen instead of watching 500 CCTV feeds · Splunk"],
 ["l9","Lecture 11","SOAR","Automatically reacts to alerts by following a set plan.","Locks a hacked account instantly, no human needed"],
 ["l9","Lecture 11","Security event","Anything that happens on a system.","Antivirus blocks a file"],
 ["l9","Lecture 11","Security incident","An event that actually causes harm or breaks the rules.","The file ran and locked your data"],
@@ -325,7 +325,7 @@ const C = [
 ["l9","Lecture 11","Post-incident report","Write-up of the attack: summary, timeline, cause, damage, what was done, lessons.",""],
 // ---- Lecture 12
 ["l12","Lecture 12","Digital forensics","Collecting and studying digital evidence carefully so it can be used in court.","CSI for computers"],
-["l12","Lecture 12","Forensic steps","Copy ‚Üí collect ‚Üí pick what matters ‚Üí study it ‚Üí report.",""],
+["l12","Lecture 12","Forensic steps","Copy → collect → pick what matters → study it → report.",""],
 ["l12","Lecture 12","Imaging","Making an exact copy of a drive so you never touch the original.","Photographing a crime scene before anyone moves anything"],
 ["l12","Lecture 12","Write blocker","A device that stops anything being changed on the evidence drive.","Read-only gloves"],
 ["l12","Lecture 12","Chain of custody","A record of everyone who handled the evidence and when.","A signed sign-out sheet for evidence"],
@@ -337,14 +337,14 @@ const C = [
 // ---- Lecture 13
 ["l12","Lecture 13","Security governance","The rules and responsibilities that make sure security actually happens.","A school principal setting the rules"],
 ["l12","Lecture 13","Policy","The big must-follow rule: what and why.","\"We always serve safe food\""],
-["l12","Lecture 13","Standard","A specific must-follow requirement.","\"Chicken cooked to 75¬∞C\""],
+["l12","Lecture 13","Standard","A specific must-follow requirement.","\"Chicken cooked to 75°C\""],
 ["l12","Lecture 13","Procedure (SOP)","Step-by-step instructions.","The recipe"],
 ["l12","Lecture 13","Guideline","A helpful tip. Not compulsory.","\"Marinate overnight tastes better\""],
 ["l12","Lecture 13","ISO 27001","The international security standard. Pass the audit and you get a certificate.","A food hygiene certificate on the wall"],
 ["l12","Lecture 13","ISMS","The security system ISO 27001 asks you to build: find risks, decide, write rules, follow them, keep improving.","Like going to the gym: stop and it fades"],
 ["l12","Lecture 13","NIST CSF","A free US security guide with 5 steps: Identify, Protect, Detect, Respond, Recover. No certificate.","A free workout plan PDF"],
 ["l12","Lecture 13","Compliance","Following rules that the law forces on you. Not optional.","Speed limits"],
-["l12","Lecture 13","GDPR","Europe's strict privacy law. Applies anywhere Europeans' data is used. Huge fines.","Meta was fined ‚Ç¨1.2 billion (2023)"],
+["l12","Lecture 13","GDPR","Europe's strict privacy law. Applies anywhere Europeans' data is used. Huge fines.","Meta was fined €1.2 billion (2023)"],
 ["l12","Lecture 13","GDPR six rights","Be told, see your data, fix it, delete it, take it elsewhere, say stop.","Informed, Access, Rectification, Erasure, Portability, Object"],
 ["l12","Lecture 13","PDPA","Malaysia's (and Singapore's) privacy law: ask permission, use data only as promised, keep it safe.","The local cousin of GDPR"],
 ["l12","Lecture 13","Phishing simulation","The company sends fake scam emails to train staff safely.","Click it and you get a quick lesson"],
@@ -353,7 +353,7 @@ const C = [
 ["l12","Lecture 14","Asset","Anything valuable you need to protect.","Data, computers, people"],
 ["l12","Lecture 14","Threat","Something that could cause harm.","Hackers, viruses, floods"],
 ["l12","Lecture 14","Vulnerability","A weak spot that a threat could use.","A bug, a wrong setting, a weak password"],
-["l12","Lecture 14","Risk level","How likely √ó how bad. Fix the biggest first.","Shown on a risk matrix"],
+["l12","Lecture 14","Risk level","How likely × how bad. Fix the biggest first.","Shown on a risk matrix"],
 ["l12","Lecture 14","Avoid a risk","Stop doing the risky thing.","Don't keep customer data on a USB stick"],
 ["l12","Lecture 14","Reduce a risk","Add protection to make it less likely or less damaging.","Firewalls, updates, strong passwords"],
 ["l12","Lecture 14","Transfer a risk","Make someone else carry the cost.","Cyber insurance"],
@@ -363,10 +363,10 @@ const C = [
 ];
 const MED = [
 // hooks 0-13
-"Name the concept, explain what it does, then give a real-world example ‚Äî each part earns a mark.",
+"Name the concept, explain what it does, then give a real-world example — each part earns a mark.",
 "The 3 core security goals: Confidentiality (only authorised people see it), Integrity (data isn't altered), Availability (systems are up when needed).",
 "Cryptography protects Confidentiality, Integrity, Authentication (proving identity) and Non-repudiation (sender can't deny it).",
-"Incident response lifecycle: Preparation ‚Üí Detection & Analysis ‚Üí Containment, Eradication & Recovery ‚Üí Post-incident activity.",
+"Incident response lifecycle: Preparation → Detection & Analysis → Containment, Eradication & Recovery → Post-incident activity.",
 "Containment stops the attack spreading, Eradication removes the threat, Recovery restores normal operations.",
 "The NIST framework's 5 functions: Identify assets, Protect them, Detect attacks, Respond to incidents, Recover afterwards.",
 "DAC: the owner sets permissions. MAC: the system enforces security labels. RBAC: permissions follow your job role.",
@@ -376,7 +376,7 @@ const MED = [
 "Vulnerability scan finds weaknesses, penetration test exploits them to prove impact, audit checks compliance.",
 "IaaS: rent virtual servers. PaaS: rent a managed platform for your app. SaaS: use finished software online.",
 "Risk treatment options: Avoid, Reduce (mitigate), Transfer (e.g. insurance), Accept.",
-"Wi-Fi security protocols from weakest to strongest: Open ‚Üí WEP ‚Üí WPA ‚Üí WPA2 ‚Üí WPA3.",
+"Wi-Fi security protocols from weakest to strongest: Open → WEP → WPA → WPA2 → WPA3.",
 // L1 14-24
 "Protecting systems, networks and data from digital attacks and unauthorised access.",
 "Any possible malicious attempt to access, damage or disrupt digital assets.",
@@ -397,7 +397,7 @@ const MED = [
 "Malware that encrypts your files and demands a ransom payment, usually in cryptocurrency, for the decryption key.",
 "Malware that secretly monitors user activity and collects personal data.",
 "Malware or hardware that records keystrokes to capture passwords and other sensitive input.",
-"The stages of a malware attack: Infection ‚Üí Execution ‚Üí Spread ‚Üí Impact.",
+"The stages of a malware attack: Infection → Execution → Spread → Impact.",
 "Financial gain (cybercriminals), espionage (state actors), disruption (hacktivists) and sabotage.",
 "Ransomware that infected 200,000+ computers in 150 countries through an unpatched Windows SMB flaw, disrupting the UK NHS.",
 "A state-made worm spread via USB that sabotaged centrifuges at an Iranian nuclear facility.",
@@ -427,7 +427,7 @@ const MED = [
 // L5 57-73
 "Using mathematical algorithms and keys to convert readable data into an unreadable form, protecting it.",
 "Plaintext is the original readable data; ciphertext is the encrypted, unreadable output.",
-"Assurance that someone cannot deny sending a message or performing an action ‚Äî usually provided by digital signatures.",
+"Assurance that someone cannot deny sending a message or performing an action — usually provided by digital signatures.",
 "Encryption using one shared secret key for both encrypting and decrypting; fast, good for large data.",
 "Encryption using a key pair: a public key to encrypt and a private key to decrypt; slower, used for key exchange and signatures.",
 "The most widely used symmetric encryption standard, protecting disks, Wi-Fi and messaging apps.",
@@ -464,7 +464,7 @@ const MED = [
 "Platform as a Service: you deploy your application; the provider manages the underlying platform and infrastructure.",
 "Software as a Service: complete applications delivered over the internet with nothing to install or maintain.",
 "The provider secures the underlying infrastructure; the customer secures their own data, configurations and user access.",
-"Incorrect cloud settings that accidentally expose data ‚Äî the leading cause of cloud breaches.",
+"Incorrect cloud settings that accidentally expose data — the leading cause of cloud breaches.",
 "Multiple customers sharing the same physical hardware; weak isolation could let data leak between them.",
 "A software-emulated computer with its own operating system, giving strong isolation but using more resources.",
 "A lightweight package for an application that shares the host OS kernel; faster than a VM but less isolated.",
@@ -481,8 +481,8 @@ const MED = [
 "How long an attacker remains undetected inside a network.",
 "An alert triggered by normal, harmless activity mistakenly flagged as malicious.",
 "Legitimate built-in system tools (like PowerShell) abused by attackers to avoid detection.",
-"A structured process for fixes: Identify ‚Üí Evaluate ‚Üí Test ‚Üí Approve ‚Üí Deploy ‚Üí Verify.",
-"A 0‚Äì10 severity score for vulnerabilities; Critical (9.0‚Äì10) should be patched within 24‚Äì72 hours.",
+"A structured process for fixes: Identify → Evaluate → Test → Approve → Deploy → Verify.",
+"A 0–10 severity score for vulnerabilities; Critical (9.0–10) should be patched within 24–72 hours.",
 "A public catalogue of known vulnerabilities, each with a unique ID.",
 "Checks a device's security posture (patches, antivirus) before allowing it on the network; failing devices are quarantined.",
 "A security model of \"never trust, always verify\": every user and device is checked continuously, even inside the network.",
@@ -525,7 +525,7 @@ const MED = [
 "A formal write-up: executive summary, timeline, root cause, impact, actions taken, lessons and recommendations.",
 // L12 149-158
 "Collecting, preserving and analysing digital evidence in a way that is admissible in court.",
-"Imaging ‚Üí Preparation & extraction ‚Üí Identification ‚Üí Analysis ‚Üí Reporting.",
+"Imaging → Preparation & extraction → Identification → Analysis → Reporting.",
 "Creating an exact bit-by-bit copy of a storage device so the original evidence is never altered.",
 "A device that prevents any data being written to an evidence drive during examination.",
 "A documented record of who handled the evidence, when, and how it was stored.",
@@ -544,7 +544,7 @@ const MED = [
 "A systematic approach to managing security: identify risks, choose controls, document, operate, then monitor and improve.",
 "A free, flexible US cybersecurity framework (no certification) built on Identify, Protect, Detect, Respond, Recover.",
 "Meeting external legal, regulatory or industry requirements; it's mandatory.",
-"EU data protection law (2018) covering EU residents' data anywhere; fines up to ‚Ç¨20M or 4% of global revenue.",
+"EU data protection law (2018) covering EU residents' data anywhere; fines up to €20M or 4% of global revenue.",
 "Right to be informed, access, rectification, erasure (\"right to be forgotten\"), data portability and to object.",
 "Malaysia's personal data law: requires consent, purpose limitation, security, and rights to access and correct data.",
 "Sending staff fake phishing emails to test and train them; those who click receive immediate training.",
@@ -553,7 +553,7 @@ const MED = [
 "Anything of value to the organisation that needs protecting: data, systems, people.",
 "A potential cause of harm, such as hackers, malware or natural disasters.",
 "A weakness that a threat could exploit, such as a software bug or weak password.",
-"Risk = likelihood √ó impact, plotted on a risk matrix so the highest risks are treated first.",
+"Risk = likelihood × impact, plotted on a risk matrix so the highest risks are treated first.",
 "Eliminating the risk by not doing the risky activity at all.",
 "Applying controls (like patching or encryption) to lower a risk's likelihood or impact.",
 "Shifting the financial impact of a risk to a third party, such as through cyber insurance.",
@@ -562,25 +562,25 @@ const MED = [
 "An individual's right to control how their personal information is collected and used.",
 ];
 const HARD = [
-["NAME it ‚Üí SAY what it does ‚Üí GIVE a real, named example. 1 mark each part.",""],
-["Confidentiality (kept secret), Integrity (unchanged), Availability (up when needed).","Encryption ¬∑ hashing ¬∑ backups"],
+["NAME it → SAY what it does → GIVE a real, named example. 1 mark each part.",""],
+["Confidentiality (kept secret), Integrity (unchanged), Availability (up when needed).","Encryption · hashing · backups"],
 ["Confidentiality, Integrity, Authentication, Non-repudiation.",""],
-["Preparation ‚Üí Detection & Analysis ‚Üí Containment, Eradication & Recovery ‚Üí Post-incident activity.","NIST SP 800-61"],
-["Containment ‚Üí Eradication ‚Üí Recovery.",""],
-["Identify, Protect, Detect, Respond, Recover.","Know the house ‚Üí lock it ‚Üí alarm ‚Üí call police ‚Üí fix window"],
+["Preparation → Detection & Analysis → Containment, Eradication & Recovery → Post-incident activity.","NIST SP 800-61"],
+["Containment → Eradication → Recovery.",""],
+["Identify, Protect, Detect, Respond, Recover.","Know the house → lock it → alarm → call police → fix window"],
 ["DAC: owner decides. MAC: system labels decide. RBAC: your job role decides.",""],
 ["Something you know (password), have (phone OTP), are (fingerprint).",""],
 ["Virus, Worm, Trojan, Ransomware, Spyware.",""],
 ["Firewall, IDS/IPS, VPN.",""],
 ["Vulnerability scan, penetration test, security audit.",""],
-["IaaS ‚Üí PaaS ‚Üí SaaS.",""],
+["IaaS → PaaS → SaaS.",""],
 ["Avoid, Reduce, Transfer, Accept.",""],
-["Open ‚Üí WEP ‚Üí WPA ‚Üí WPA2 ‚Üí WPA3 (only WPA3 recommended).",""],
+["Open → WEP → WPA → WPA2 → WPA3 (only WPA3 recommended).",""],
 ["Protecting systems, networks and programs from digital attacks.","CISA: technologies, processes and practices that protect against attack, damage or unauthorised access"],
 ["Any potential malicious attack that seeks to unlawfully access, damage or disrupt digital assets (NIST/ENISA).",""],
 ["Centralised 24/7 team that monitors, detects, analyses and responds to threats in real time.",""],
 ["Sees the threat: monitors logs and alerts, detects and analyses.","\"3am logins from a new staff account look suspicious\""],
-["Stops the threat: contains damage, coordinates, recovers, finds root cause.","\"We've been hacked ‚Äî protect the backups!\""],
+["Stops the threat: contains damage, coordinates, recovers, finds root cause.","\"We've been hacked — protect the backups!\""],
 ["Prevents the threat: designs controls like MFA, access rules, firewalls.","\"Enforce MFA on all logins, no exceptions\""],
 ["Report a vulnerability privately to the vendor first so it can be fixed before going public.",""],
 ["Conclusions only from verified evidence, using repeatable, documented methods.",""],
@@ -594,10 +594,10 @@ const HARD = [
 ["Malware that encrypts files and demands payment (often Bitcoin) for the key.","WannaCry (2017), Ryuk (2018)"],
 ["Secretly monitors user activity and collects data; focuses on stealth, not damage.",""],
 ["Records keystrokes to capture passwords and confidential information.",""],
-["Infection ‚Üí Execution ‚Üí Spread ‚Üí Impact.",""],
+["Infection → Execution → Spread → Impact.",""],
 ["Financial gain, espionage (state actors), disruption (hacktivists), sabotage.",""],
 ["Ransomware that hit 200,000+ PCs in 150 countries via an unpatched Windows SMB flaw; disrupted the UK NHS.",""],
-["US‚ÄìIsraeli worm spread by USB that damaged centrifuges at Iran's Natanz nuclear facility.",""],
+["US–Israeli worm spread by USB that damaged centrifuges at Iran's Natanz nuclear facility.",""],
 ["Manipulating human psychology so people reveal information, send money or bypass security.","Exploits people, not technology"],
 ["Authority, urgency, familiarity, fear and trust.",""],
 ["Fake messages impersonating a trusted sender to steal credentials or details.","Fake bank email with a login link"],
@@ -619,11 +619,11 @@ const HARD = [
 ["Network scanner that finds devices, open ports and running services.",""],
 ["Inserting database commands into an input field so the database runs them.","' OR '1'='1 login bypass"],
 ["Injecting malicious script into a trusted web page so it runs in visitors' browsers and steals sessions.",""],
-["Protecting information with maths: plaintext ‚Üí ciphertext using an algorithm and a key.",""],
+["Protecting information with maths: plaintext → ciphertext using an algorithm and a key.",""],
 ["Plaintext is readable data; ciphertext is scrambled, unreadable data.",""],
 ["The sender cannot deny sending a message or doing an action.","Digital signature"],
-["One shared key encrypts and decrypts; very fast; for large data.","AES ¬∑ BitLocker disk encryption"],
-["Key pair: public key encrypts, private key decrypts; slower; for key exchange and signatures.","RSA ¬∑ HTTPS ¬∑ mailbox analogy"],
+["One shared key encrypts and decrypts; very fast; for large data.","AES · BitLocker disk encryption"],
+["Key pair: public key encrypts, private key decrypts; slower; for key exchange and signatures.","RSA · HTTPS · mailbox analogy"],
 ["Most popular symmetric encryption standard; protects disks and WhatsApp messages.",""],
 ["Asymmetric standard used to exchange secret keys before switching to AES.",""],
 ["One-way function giving a fixed-length \"digital fingerprint\"; any change gives a new hash. Used for integrity.","SHA-256 checksum"],
@@ -634,16 +634,16 @@ const HARD = [
 ["Hash of the message encrypted with the sender's private key; verified with their public key. Proves authenticity, integrity, non-repudiation.",""],
 ["An image of a handwritten or typed name; shows intent but has very low security. Not a digital signature.",""],
 ["Public Key Infrastructure: the whole system of rules, software, certificates and people for trusted digital identity.","Like the whole MyKad system"],
-["Trusted body that verifies identity and issues, signs and revokes digital certificates.","DigiCert, Let's Encrypt ¬∑ like JPN"],
+["Trusted body that verifies identity and issues, signs and revokes digital certificates.","DigiCert, Let's Encrypt · like JPN"],
 ["Electronic document from a CA that binds an identity to a public key.","HTTPS padlock"],
-["Controlling who can access what, when and why ‚Äî via authentication and authorisation.",""],
-["Proving who you are.","Showing your IC ¬∑ logging in"],
+["Controlling who can access what, when and why — via authentication and authorisation.",""],
+["Proving who you are.","Showing your IC · logging in"],
 ["Deciding what you are allowed to do after you log in.","Student views grades, lecturer enters them"],
 ["Multi-factor authentication: two or more different factor types.","Password + SMS OTP"],
 ["Single sign-on: one login for many systems. Convenient, but protect it with MFA.","Concert wristband"],
 ["Give users only the minimum access needed for their job.","Intern can only view project files"],
 ["Having access doesn't mean you should look; only access what your task requires.","HR shouldn't browse salaries"],
-["Identity lifecycle: create and assign role ‚Üí adjust on role change ‚Üí remove all access immediately on exit.",""],
+["Identity lifecycle: create and assign role → adjust on role change → remove all access immediately on exit.",""],
 ["Discretionary Access Control: the resource owner decides who gets access.","Google Drive file sharing"],
 ["Mandatory Access Control: the system enforces labels and clearances; users can't change them.","Military Secret / Top Secret"],
 ["Role-Based Access Control: permissions attach to job roles, not individuals.","Hospital nurse vs doctor"],
@@ -672,11 +672,11 @@ const HARD = [
 ["How long an intruder stays undetected inside a network.",""],
 ["A false alarm: normal activity flagged as a threat.",""],
 ["Living-off-the-land binaries: legitimate built-in tools misused by attackers to blend in.","PowerShell"],
-["Identify ‚Üí Evaluate ‚Üí Test ‚Üí Approve ‚Üí Deploy ‚Üí Verify.",""],
-["Common Vulnerability Scoring System, 0‚Äì10. Critical 9.0‚Äì10 ‚Üí patch in 24‚Äì72 hours.",""],
+["Identify → Evaluate → Test → Approve → Deploy → Verify.",""],
+["Common Vulnerability Scoring System, 0–10. Critical 9.0–10 → patch in 24–72 hours.",""],
 ["Common Vulnerabilities and Exposures: the global catalogue of known flaws.",""],
 ["Network Access Control: checks a device's posture before letting it on the network; failures go to quarantine.",""],
-["\"Never trust, always verify\" ‚Äî even internal devices, checked continuously.",""],
+["\"Never trust, always verify\" — even internal devices, checked continuously.",""],
 ["Protecting a network and its data in transit from unauthorised access, misuse and attacks.",""],
 ["7-layer framework standardising how networks communicate.",""],
 ["Buffer zone between the internal network and the internet for public servers.","Bank ATM lobby; web and email servers"],
@@ -691,7 +691,7 @@ const HARD = [
 ["Web Application Firewall: inspects layer-7 traffic to stop attacks like SQL injection.",""],
 ["Dividing a network into isolated segments to limit the blast radius and stop lateral movement.","Guest Wi-Fi vs finance network"],
 ["Passively listening to unencrypted wireless traffic without interfering.",""],
-["Attacker secretly sits between two parties, reading and possibly altering traffic.","Rogue caf√© Wi-Fi"],
+["Attacker secretly sits between two parties, reading and possibly altering traffic.","Rogue café Wi-Fi"],
 ["Fake Wi-Fi hotspot with a convincing name that routes your traffic through the attacker.","\"KLIA Free WiFi\""],
 ["Unauthorised fake wireless hotspot that captures data and credentials.",""],
 ["1999 Wi-Fi protocol; cracked in minutes. Never use.",""],
@@ -712,7 +712,7 @@ const HARD = [
 ["Blame-free review: timeline, root cause, lessons learned, plan updated.","Lessons-learned meeting"],
 ["Executive summary, timeline, root cause, impact, actions taken, lessons learned, recommendations.",""],
 ["Identifying, preserving and analysing digital evidence so it's admissible in court.",""],
-["Imaging ‚Üí Prep & extraction ‚Üí Identification ‚Üí Analysis ‚Üí Reporting & case review.",""],
+["Imaging → Prep & extraction → Identification → Analysis → Reporting & case review.",""],
 ["Exact sector-by-sector copy so the original is never touched.","dd, FTK Imager"],
 ["Hardware device that stops any writes to the evidence drive.",""],
 ["Documented record of every hand-off and storage of evidence, keeping it admissible.",""],
@@ -723,22 +723,22 @@ const HARD = [
 ["Registry keys proving a folder existed and was opened, even after deletion.",""],
 ["The rules, decisions and accountability that make security actually happen.","Like a school principal"],
 ["Top-level mandatory rule: what and why.","\"We always serve safe food\""],
-["Specific mandatory requirement that supports a policy.","\"Chicken cooked to 75¬∞C\""],
+["Specific mandatory requirement that supports a policy.","\"Chicken cooked to 75°C\""],
 ["Step-by-step instructions.","The recipe"],
 ["Recommendation, not mandatory.","\"Marinate overnight\""],
 ["International, certifiable information security standard; build an ISMS; auditor issues a certificate.",""],
-["Information Security Management System: identify ‚Üí decide ‚Üí document ‚Üí train & operate ‚Üí check & improve.",""],
+["Information Security Management System: identify → decide → document → train & operate → check & improve.",""],
 ["Free, flexible US framework, no certificate: Identify, Protect, Detect, Respond, Recover.",""],
 ["Following external rules required by law or industry; not optional.",""],
-["EU data protection law (2018) that follows EU residents' data anywhere; fines up to ‚Ç¨20M or 4% of global revenue.","Meta ‚Ç¨1.2B fine (2023)"],
+["EU data protection law (2018) that follows EU residents' data anywhere; fines up to €20M or 4% of global revenue.","Meta €1.2B fine (2023)"],
 ["Informed, Access, Rectification, Erasure (right to be forgotten), Portability, Object.",""],
-["Personal Data Protection Act (Malaysia, Singapore‚Ä¶): consent, purpose limitation, notification, security, access & correction, retention.",""],
+["Personal Data Protection Act (Malaysia, Singapore…): consent, purpose limitation, notification, security, access & correction, retention.",""],
 ["Company sends fake phishing emails to train staff safely; clickers get instant training.",""],
 ["Potential for harm when a threat exploits a vulnerability in an asset.","Zero risk is a myth"],
 ["Something valuable to protect.","Data, systems, people"],
 ["A potential source of harm.","Hackers, malware, natural disasters"],
 ["A weak point a threat can exploit.","Software bug, misconfiguration, weak password"],
-["Likelihood √ó impact, plotted on a risk matrix; treat high risks first.",""],
+["Likelihood × impact, plotted on a risk matrix; treat high risks first.",""],
 ["Removing the activity that causes the risk.","Don't store sensitive data on insecure devices"],
 ["Adding controls to lower likelihood or impact.","Firewalls, encryption, patching"],
 ["Shifting the financial impact to another party.","Cyber insurance, outsourcing"],
@@ -751,7 +751,7 @@ const PTS = {easy: 1, medium: 1.5, hard: 2};
 const mean = c => S.lvl === "hard" ? HARD[c.i][0] : S.lvl === "medium" ? MED[c.i] : c[3];
 const ex = c => S.lvl === "hard" ? HARD[c.i][1] : c[4];
 const exLabel = () => S.lvl === "hard" ? "Example" : "Think of it like";
-const FULL = {"SOC": "Security Operations Centre", "SQL injection": "SQL = Structured Query Language", "Nmap": "Network Mapper", "AES": "Advanced Encryption Standard", "RSA": "Rivest‚ÄìShamir‚ÄìAdleman (the 3 inventors' surnames)", "MD5": "Message Digest 5", "SHA-256": "Secure Hash Algorithm, 256-bit", "PKI": "Public Key Infrastructure", "MFA": "Multi-Factor Authentication", "SSO": "Single Sign-On", "DAC": "Discretionary Access Control", "MAC": "Mandatory Access Control", "RBAC": "Role-Based Access Control", "IaaS": "Infrastructure as a Service", "PaaS": "Platform as a Service", "SaaS": "Software as a Service", "IoT": "Internet of Things", "EDR": "Endpoint Detection and Response", "XDR": "Extended Detection and Response", "MTTD / MTTR": "Mean Time To Detect / Mean Time To Respond", "LOLBins": "Living-Off-the-Land Binaries", "CVSS": "Common Vulnerability Scoring System", "CVE": "Common Vulnerabilities and Exposures", "NAC": "Network Access Control", "OSI model": "Open Systems Interconnection model", "DMZ": "Demilitarised Zone", "IDS": "Intrusion Detection System", "IPS": "Intrusion Prevention System", "VPN": "Virtual Private Network", "WAF": "Web Application Firewall", "WEP": "Wired Equivalent Privacy", "WPA2": "Wi-Fi Protected Access 2", "WPA3": "Wi-Fi Protected Access 3", "WPS": "Wi-Fi Protected Setup", "MDM": "Mobile Device Management", "BYOD": "Bring Your Own Device", "SIEM": "Security Information and Event Management", "SOAR": "Security Orchestration, Automation and Response", "USBSTOR": "USB Storage (a Windows registry key)", "ISO 27001": "ISO = International Organization for Standardization", "ISMS": "Information Security Management System", "NIST CSF": "National Institute of Standards and Technology Cybersecurity Framework", "NIST CSF 5 steps": "National Institute of Standards and Technology Cybersecurity Framework", "GDPR": "General Data Protection Regulation", "PDPA": "Personal Data Protection Act", "Procedure (SOP)": "SOP = Standard Operating Procedure", "CIA triad": "Confidentiality, Integrity, Availability", "3 ways to control access": "DAC = Discretionary, MAC = Mandatory, RBAC = Role-Based Access Control", "3 network protectors": "IDS/IPS = Intrusion Detection/Prevention System ¬∑ VPN = Virtual Private Network", "3 cloud types": "IaaS = Infrastructure, PaaS = Platform, SaaS = Software as a Service", "Wi-Fi locks, old to new": "WEP = Wired Equivalent Privacy ¬∑ WPA = Wi-Fi Protected Access"};
+const FULL = {"SOC": "Security Operations Centre", "SQL injection": "SQL = Structured Query Language", "Nmap": "Network Mapper", "AES": "Advanced Encryption Standard", "RSA": "Rivest–Shamir–Adleman (the 3 inventors' surnames)", "MD5": "Message Digest 5", "SHA-256": "Secure Hash Algorithm, 256-bit", "PKI": "Public Key Infrastructure", "MFA": "Multi-Factor Authentication", "SSO": "Single Sign-On", "DAC": "Discretionary Access Control", "MAC": "Mandatory Access Control", "RBAC": "Role-Based Access Control", "IaaS": "Infrastructure as a Service", "PaaS": "Platform as a Service", "SaaS": "Software as a Service", "IoT": "Internet of Things", "EDR": "Endpoint Detection and Response", "XDR": "Extended Detection and Response", "MTTD / MTTR": "Mean Time To Detect / Mean Time To Respond", "LOLBins": "Living-Off-the-Land Binaries", "CVSS": "Common Vulnerability Scoring System", "CVE": "Common Vulnerabilities and Exposures", "NAC": "Network Access Control", "OSI model": "Open Systems Interconnection model", "DMZ": "Demilitarised Zone", "IDS": "Intrusion Detection System", "IPS": "Intrusion Prevention System", "VPN": "Virtual Private Network", "WAF": "Web Application Firewall", "WEP": "Wired Equivalent Privacy", "WPA2": "Wi-Fi Protected Access 2", "WPA3": "Wi-Fi Protected Access 3", "WPS": "Wi-Fi Protected Setup", "MDM": "Mobile Device Management", "BYOD": "Bring Your Own Device", "SIEM": "Security Information and Event Management", "SOAR": "Security Orchestration, Automation and Response", "USBSTOR": "USB Storage (a Windows registry key)", "ISO 27001": "ISO = International Organization for Standardization", "ISMS": "Information Security Management System", "NIST CSF": "National Institute of Standards and Technology Cybersecurity Framework", "NIST CSF 5 steps": "National Institute of Standards and Technology Cybersecurity Framework", "GDPR": "General Data Protection Regulation", "PDPA": "Personal Data Protection Act", "Procedure (SOP)": "SOP = Standard Operating Procedure", "CIA triad": "Confidentiality, Integrity, Availability", "3 ways to control access": "DAC = Discretionary, MAC = Mandatory, RBAC = Role-Based Access Control", "3 network protectors": "IDS/IPS = Intrusion Detection/Prevention System · VPN = Virtual Private Network", "3 cloud types": "IaaS = Infrastructure, PaaS = Platform, SaaS = Software as a Service", "Wi-Fi locks, old to new": "WEP = Wired Equivalent Privacy · WPA = Wi-Fi Protected Access"};
 const JARGON = [
 // [group, word, plain meaning, think of it like]
 ["Basics","Data","Any information stored on a computer: files, photos, messages, numbers.","Everything in your phone's storage"],
@@ -773,7 +773,7 @@ const JARGON = [
 ["Basics","Registry (Windows)","A hidden database where Windows keeps its settings and history.","Windows' secret diary"],
 ["Basics","Binary","A program file that a computer can run.","A ready-made dish, not the recipe"],
 ["Basics","Bit / byte","A bit is a single 0 or 1. A byte is 8 bits, enough for one letter.","Letters that build words"],
-["Basics","Hex (hexadecimal)","A way of writing numbers using 0‚Äì9 and A‚ÄìF; used to show computer data.","A shorthand for long numbers"],
+["Basics","Hex (hexadecimal)","A way of writing numbers using 0–9 and A–F; used to show computer data.","A shorthand for long numbers"],
 ["Basics","Real time","Happening right now, as it occurs.","Live TV, not a replay"],
 ["Basics","Automated","Done by a computer on its own, without a person.","An auto-reply email"],
 ["Basics","Manual","Done by a person by hand.","Cooking yourself vs a microwave meal"],
@@ -852,7 +852,7 @@ const JARGON = [
 ["Network","Segment / zone","A separate section of a network.","Different floors of a building"],
 ["Network","Layer / layer 7","One level of the OSI model. Layer 7 is the application layer: websites and apps.","Floors in a building, the top floor is apps"],
 ["Network","Access point","The device that creates the Wi-Fi signal.","The Wi-Fi router"],
-["Network","Hotspot","A place or device that offers Wi-Fi.","Caf√© Wi-Fi"],
+["Network","Hotspot","A place or device that offers Wi-Fi.","Café Wi-Fi"],
 ["Network","Unencrypted","Not scrambled, so anyone can read it.","A postcard"],
 ["Network","DNS","Domain Name System: turns names like google.com into IP addresses.","The internet's phone book"],
 ["Network","RADIUS server","A server that checks each person's Wi-Fi login in Enterprise mode.","A security guard checking IDs"],
@@ -874,7 +874,7 @@ const JARGON = [
 ["Defence","Triage","Quickly sorting alerts by how serious they are.","A&E deciding who to treat first"],
 ["Defence","Whitelisting","Only allowing approved programs to run; everything else is blocked.","A guest list at a party"],
 ["Defence","Antivirus","Software that finds and removes known malware.","A vaccine for your computer"],
-["Defence","Remotely wipe","Erasing a lost device's data from far away.","Find My iPhone ‚Üí Erase"],
+["Defence","Remotely wipe","Erasing a lost device's data from far away.","Find My iPhone → Erase"],
 ["Defence","Severity","How serious something is.","Small cut vs broken leg"],
 ["Defence","Splunk / QRadar / Sentinel","Popular SIEM products used by SOC teams.","Brands of CCTV systems"],
 ["Defence","Snort / Suricata","Popular free IDS/IPS tools.","Brands of burglar alarms"],
@@ -909,7 +909,7 @@ const JARGON = [
 ["Governance","Portability","Taking your data with you to another company.","Moving your number to a new phone company"],
 ["Governance","Purpose limitation","Data can only be used for the reason it was collected.","Using your phone number only for delivery"],
 ["Governance","Consent","Permission you clearly give.","Ticking 'I agree'"],
-["Governance","Likelihood √ó impact","How likely something is √ó how bad it would be = risk level.","Chance of rain √ó how wet you get"],
+["Governance","Likelihood × impact","How likely something is × how bad it would be = risk level.","Chance of rain × how wet you get"],
 ["Governance","Risk matrix","A grid plotting likelihood against impact to rank risks.","A traffic-light chart"],
 ["Governance","Outsourcing","Paying another company to do a job for you.","Hiring a cleaner"],
 ["Governance","NIST","US National Institute of Standards and Technology; writes security guidance.","The rulebook writers"],
@@ -919,11 +919,11 @@ const JARGON = [
 const fullOf = c => FULL[c[2]] ? `<span class="full">${esc(FULL[c[2]])}</span>` : "";
 const WORLDS = [
   {id:"hooks", name:"Exam hooks", sub:"The must-know lists", c:"#e68a00"},
-  {id:"l1", name:"Lectures 1‚Äì4", sub:"Threats, malware, scams", c:"#c62828"},
-  {id:"l5", name:"Lectures 5‚Äì8", sub:"Crypto, access, cloud, endpoints", c:"#e65100"},
-  {id:"l9", name:"Lectures 9‚Äì11", sub:"Networks, Wi-Fi, incidents", c:"#2e7d32"},
-  {id:"l12", name:"Lectures 12‚Äì14", sub:"Forensics, laws, risk", c:"#00838f"},
-  {id:"all", name:"Boss level", sub:"Everything mixed ¬∑ 20 questions", c:"#ad1457"},
+  {id:"l1", name:"Lectures 1–4", sub:"Threats, malware, scams", c:"#c62828"},
+  {id:"l5", name:"Lectures 5–8", sub:"Crypto, access, cloud, endpoints", c:"#e65100"},
+  {id:"l9", name:"Lectures 9–11", sub:"Networks, Wi-Fi, incidents", c:"#2e7d32"},
+  {id:"l12", name:"Lectures 12–14", sub:"Forensics, laws, risk", c:"#00838f"},
+  {id:"all", name:"Boss level", sub:"Everything mixed · 20 questions", c:"#ad1457"},
 ];
 const LEVELS = [[0,"Script kiddie"],[150,"Phishing spotter"],[400,"Firewall rookie"],[800,"SOC analyst"],[1400,"Incident responder"],[2200,"Pen tester"],[3200,"Security architect"],[4500,"CISO"]];
 const ROUND = 12, BOSS = 20, TIME = 15, KEY = "cyberQuest.v1";
@@ -939,9 +939,9 @@ const pool = id => C.filter(c => id === "all" || c[0] === id);
 function level(){
   let i = 0; while (i + 1 < LEVELS.length && S.xp >= LEVELS[i + 1][0]) i++;
   const lo = LEVELS[i][0], hi = LEVELS[i + 1] ? LEVELS[i + 1][0] : lo + 1000;
-  $("lvl").innerHTML = `Level ${i + 1} ¬∑ <b>${LEVELS[i][1]}</b> <span style="float:right;margin-left:12px">${S.xp} XP</span><div class="xp"><div style="width:${Math.min(100, (S.xp - lo) / (hi - lo) * 100)}%"></div></div>`;
+  $("lvl").innerHTML = `Level ${i + 1} · <b>${LEVELS[i][1]}</b> <span style="float:right;margin-left:12px">${S.xp} XP</span><div class="xp"><div style="width:${Math.min(100, (S.xp - lo) / (hi - lo) * 100)}%"></div></div>`;
 }
-const starsHtml = n => [1,2,3].map(k => `<span class="star ${k <= n ? "on" : ""}">‚òÖ</span>`).join("");
+const starsHtml = n => [1,2,3].map(k => `<span class="star ${k <= n ? "on" : ""}">★</span>`).join("");
 
 function home(){
   clearInterval(G.tick); clearTimeout(G.wait); B.stop();
@@ -949,14 +949,14 @@ function home(){
   if (S.mode === "notes") return notes();
   $("view").innerHTML = `
     <div class="modes"><button data-m="quiz" aria-pressed="${S.mode==="quiz"}">Quiz game</button><button data-m="flip" aria-pressed="${S.mode==="flip"}">Flip cards</button><button data-m="notes" aria-pressed="${S.mode==="notes"}">Notes</button></div>
-    <div class="modes lv"><span>Explanations:</span>${[["easy","Easy"],["medium","Medium"],["hard","Hard"]].map(([k,n]) => `<button data-l="${k}" aria-pressed="${S.lvl===k}">${n}${k==="easy"?"":" √ó"+PTS[k]}</button>`).join("")}</div>
+    <div class="modes lv"><span>Explanations:</span>${[["easy","Easy"],["medium","Medium"],["hard","Hard"]].map(([k,n]) => `<button data-l="${k}" aria-pressed="${S.lvl===k}">${n}${k==="easy"?"":" ×"+PTS[k]}</button>`).join("")}</div>
     <p class="sub">${{easy:"Easy: plain everyday words.",medium:"Medium: plain words plus the key technical terms.",hard:"Hard: full technical definitions, like the exam marking scheme."}[S.lvl]}</p>
     <p class="sub">${S.mode === "quiz" ? `Pick a world. ${ROUND} questions (Boss level: ${BOSS}), ${TIME} seconds each, 3 lives. You are the Knight: every right answer strikes the Dragon, 3 in a row is a double-damage special, and a wrong answer lets the Dragon breathe fire. You'll see why your pick was wrong.` : "Pick a world. Tap the card to flip it, then say if you knew it. Misses come back."}</p>
-    <div class="worlds">${WORLDS.map(w => `<button class="world" style="--c:${w.c}" data-w="${w.id}"><h3>${w.name}</h3><small>${w.sub} ¬∑ ${pool(w.id).length} cards</small>${S.mode === "quiz" ? `<span class="best">${S.best[w.id] ? "Best " + S.best[w.id] : "Not played"}</span><span class="stars">${starsHtml(S.stars[w.id] || 0)}</span>` : ""}</button>`).join("")}</div>`;
+    <div class="worlds">${WORLDS.map(w => `<button class="world" style="--c:${w.c}" data-w="${w.id}"><h3>${w.name}</h3><small>${w.sub} · ${pool(w.id).length} cards</small>${S.mode === "quiz" ? `<span class="best">${S.best[w.id] ? "Best " + S.best[w.id] : "Not played"}</span><span class="stars">${starsHtml(S.stars[w.id] || 0)}</span>` : ""}</button>`).join("")}</div>`;
 }
 
 // ---------------- battle: Knight (you) vs Monster Dragon ----------------
-// Correct ‚Üí Knight attacks ¬∑ Wrong/time-out ‚Üí Dragon breathes fire ¬∑ every 3rd correct in a row ‚Üí special (double damage)
+// Correct → Knight attacks · Wrong/time-out → Dragon breathes fire · every 3rd correct in a row → special (double damage)
 // Dragon HP = number of questions; Knight HP = your 3 lives. Whoever reaches 0 plays defeat, the other celebrates.
 const B = {spr: null, wait: [], el: null, K: null, D: null, hp: 0, max: 0, s: 1, timers: [], busy: 0};
 B.FR = {
@@ -1047,7 +1047,7 @@ B.gap = () => B.D.offsetLeft - B.K.offsetLeft;
 B.new = n => {
   B.stop(); B.max = B.hp = n; B.K = B.D = null;
   B.el = document.createElement("div"); B.el.className = "ba";
-  B.el.innerHTML = `<div class="ba-top"><div>Knight <small>(you)</small><div class="ba-hp k"><i></i></div></div><div class="ba-say">Here they come‚Ä¶</div><div class="r">Dragon <small class="ba-dn"></small><div class="ba-hp d"><i></i></div></div></div><div class="ba-ground"></div>`;
+  B.el.innerHTML = `<div class="ba-top"><div>Knight <small>(you)</small><div class="ba-hp k"><i></i></div></div><div class="ba-say">Here they come…</div><div class="r">Dragon <small class="ba-dn"></small><div class="ba-hp d"><i></i></div></div></div><div class="ba-ground"></div>`;
   B.hud();
 };
 // put the arena into the page (called after each re-render) and start the walk-in once
@@ -1107,7 +1107,7 @@ B.dragon = timeUp => {
   function hit(){
     B.hud(); B.pop("-1", K);
     K.classList.add("ba-flash"); setTimeout(() => K.classList.remove("ba-flash"), 200);
-    if (dead) { B.play(K, "defeat", {ms: 220, hold: true}); B.later(() => { B.play(D, "victory", {ms: 170, loop: true}); B.say("The Knight has fallen‚Ä¶"); }, 900); }
+    if (dead) { B.play(K, "defeat", {ms: 220, hold: true}); B.later(() => { B.play(D, "victory", {ms: 170, loop: true}); B.say("The Knight has fallen…"); }, 900); }
     else B.play(K, "hurt", {ms: 110});
   }
 };
@@ -1178,7 +1178,7 @@ const TELL = {
 "NotPetya (2017)":"fake ransomware that actually WIPED data",
 "WannaCry (2017)":"ransomware worm via Windows SMB; hit the UK NHS",
 "Stuxnet (2010)":"worm on USB that damaged Iran's nuclear centrifuges",
-"Mirai botnet (2016)":"hacked IoT devices with default passwords ‚Üí huge DDoS",
+"Mirai botnet (2016)":"hacked IoT devices with default passwords → huge DDoS",
 "Symmetric encryption":"ONE shared key for lock and unlock; fast",
 "Asymmetric encryption":"a KEY PAIR: public locks, private unlocks; slower",
 "AES":"the main SYMMETRIC algorithm",
@@ -1187,7 +1187,7 @@ const TELL = {
 "Salting":"adds a random value BEFORE hashing a password",
 "MD5":"OLD, BROKEN hash",
 "SHA-256":"CURRENT, safe hash (64 characters)",
-"Digital signature":"hash + sender's PRIVATE key ‚Üí proves who sent it",
+"Digital signature":"hash + sender's PRIVATE key → proves who sent it",
 "e-Signature":"just a picture/typed name; low security",
 "Digital certificate":"a document linking a website/identity to its PUBLIC key",
 "Certificate Authority (CA)":"the trusted ORGANISATION that issues certificates",
@@ -1236,7 +1236,7 @@ const TELL = {
 "Black box testing":"tester knows NOTHING beforehand",
 "White box testing":"tester knows EVERYTHING (code, diagrams)",
 "CVE":"the ID/CATALOGUE of known flaws",
-"CVSS":"the 0‚Äì10 SEVERITY SCORE",
+"CVSS":"the 0–10 SEVERITY SCORE",
 "Patch management":"the PROCESS of testing and installing fixes",
 "SOAR":"AUTOMATICALLY RESPONDS using playbooks",
 "Log":"one RECORD of an event",
@@ -1268,7 +1268,7 @@ const TELL = {
 "Guideline":"a SHOULD: advice, not mandatory",
 "ISO 27001":"international CERTIFIABLE standard",
 "ISMS":"the MANAGEMENT SYSTEM you build for ISO 27001",
-"NIST CSF":"free US framework, NO certificate: Identify‚ÜíRecover",
+"NIST CSF":"free US framework, NO certificate: Identify→Recover",
 "Compliance":"FOLLOWING laws/rules you must follow",
 "GDPR":"EU data law; huge fines",
 "PDPA":"MALAYSIA's personal data law",
@@ -1279,7 +1279,7 @@ const TELL = {
 "Threat":"the thing that could CAUSE harm (hacker, flood)",
 "Vulnerability":"the WEAKNESS that could be exploited",
 "Asset":"the VALUABLE thing you protect",
-"Risk level":"LIKELIHOOD √ó IMPACT",
+"Risk level":"LIKELIHOOD × IMPACT",
 "Avoid a risk":"STOP doing the risky thing",
 "Reduce a risk":"ADD controls to lower it",
 "Transfer a risk":"SHIFT the cost to someone else (insurance)",
@@ -1317,17 +1317,17 @@ function ask(){
   G.cur = {q, flip, opts, t: TIME, done: false};
   const prompt = flip ? mean(q) : q[2];
   $("view").innerHTML = `
-    <div class="hud"><button class="back" id="quit">‚Üê Worlds</button><span class="combo" id="combo"></span><span class="hearts">${[0,1,2].map(k => `<span class="heart ${k < G.lives ? "" : "off"}">‚ô•</span>`).join("")}</span><span class="score" id="score">${G.score}</span></div>
+    <div class="hud"><button class="back" id="quit">← Worlds</button><span class="combo" id="combo"></span><span class="hearts">${[0,1,2].map(k => `<span class="heart ${k < G.lives ? "" : "off"}">♥</span>`).join("")}</span><span class="score" id="score">${G.score}</span></div>
     <div id="arena"></div>
     <div class="timer"><div id="bar"></div></div>
     <div class="q" style="--c:${G.c}">
-      <div class="meta"><span>${esc(q[1])} ¬∑ ${S.lvl[0].toUpperCase() + S.lvl.slice(1)}</span><span>Question ${G.i + 1} of ${G.qs.length}</span></div>
+      <div class="meta"><span>${esc(q[1])} · ${S.lvl[0].toUpperCase() + S.lvl.slice(1)}</span><span>Question ${G.i + 1} of ${G.qs.length}</span></div>
       <p class="prompt ${flip ? "long" : ""}">${esc(prompt)}</p>${flip ? "" : fullOf(q)}
       <p class="ask">${flip ? "Which term matches this meaning?" : "What does this mean?"}</p>
       <div class="opts" style="--c:${G.c}">${opts.map((o, k) => `<button class="opt" data-o="${k}"><kbd>${"ABCD"[k]}</kbd><span>${esc(flip ? o[2] : mean(o))}</span></button>`).join("")}</div>
     </div>`;
   B.mount();
-  if (G.combo >= 2) { const el = $("combo"); el.textContent = `Combo √ó${Math.min(G.combo, 5)}`; el.classList.add("show"); }
+  if (G.combo >= 2) { const el = $("combo"); el.textContent = `Combo ×${Math.min(G.combo, 5)}`; el.classList.add("show"); }
   const t0 = Date.now();
   G.tick = setInterval(() => {
     const left = TIME - (Date.now() - t0) / 1000; G.cur.t = left;
@@ -1359,7 +1359,7 @@ function answer(k){
   else if (cur.flip) html += `<div class="why"><span class="tag x">Why your pick is wrong</span><p>You picked ${name(p)}. That means: ${esc(mean(p))}</p><p style="margin-top:6px">It doesn't match the description in the question.</p></div>`;
   else html += `<div class="why"><span class="tag x">Why your pick is wrong</span><p>The meaning you picked describes ${name(p)}, not ${esc(q[2])}.</p></div>`;
   html += `<div class="why"><span class="tag v">Why the answer is right</span><p>${name(q)} = ${esc(mean(q))}</p>${ex(q) ? `<span>${exLabel()}: ${esc(ex(q))}</span>` : ""}</div>`;
-  if (p && (TELL[p[2]] || TELL[q[2]])) html += `<div class="why"><span class="tag t">Tell them apart</span><p><b>${esc(q[2])}</b> ‚Üí ${esc(TELL[q[2]] || mean(q))}</p><p><b>${esc(p[2])}</b> ‚Üí ${esc(TELL[p[2]] || mean(p))}</p></div>`;
+  if (p && (TELL[p[2]] || TELL[q[2]])) html += `<div class="why"><span class="tag t">Tell them apart</span><p><b>${esc(q[2])}</b> → ${esc(TELL[q[2]] || mean(q))}</p><p><b>${esc(p[2])}</b> → ${esc(TELL[p[2]] || mean(p))}</p></div>`;
   box.innerHTML = html + `<button class="btn" id="next">Next</button>`;
   document.querySelector(".q").appendChild(box); $("next").focus({preventScroll: true});
   G.wait = setTimeout(() => box.isConnected && box.scrollIntoView({behavior: "smooth", block: "nearest"}), 1100);   // watch the attack first
@@ -1394,7 +1394,7 @@ function retryMisses(){
 // ---------------- notes ----------------
 const N = {tab: "jargon", q: "", f: "all"};
 const JG = {Basics:"#7986cb", Attacks:"#ef5350", Crypto:"#ba68c8", Access:"#f9a825", Network:"#42a5f5", Defence:"#43a047", Cloud:"#00acc1", Forensics:"#a1887f", Governance:"#ec407a"};
-const TOPIC = {"How to answer every question": "Basics", "CIA triad": "Basics", "Cybersecurity": "Basics", "Cyber threat": "Basics", "SOC": "Basics", "Security analyst": "Basics", "Incident responder": "Basics", "Network security engineer": "Basics", "Responsible disclosure": "Basics", "Evidence-based investigation": "Basics", "No-blame culture": "Basics", "Data breach": "Basics", "IoT": "Basics", "5 kinds of malware": "Attacks", "NotPetya (2017)": "Attacks", "Malware": "Attacks", "Virus": "Attacks", "Worm": "Attacks", "Trojan horse": "Attacks", "Ransomware": "Attacks", "Spyware": "Attacks", "Keylogger": "Attacks", "Malware lifecycle": "Attacks", "Why attackers do it": "Attacks", "WannaCry (2017)": "Attacks", "Stuxnet (2010)": "Attacks", "Social engineering": "Attacks", "Psychological triggers": "Attacks", "Phishing": "Attacks", "Spear phishing": "Attacks", "Vishing": "Attacks", "Smishing": "Attacks", "Pretexting": "Attacks", "Baiting": "Attacks", "Brute force attack": "Attacks", "Dictionary attack": "Attacks", "Credential stuffing": "Attacks", "Stop ‚Äì Think ‚Äì Verify": "Attacks", "SQL injection": "Attacks", "Cross-site scripting (XSS)": "Attacks", "Mirai botnet (2016)": "Attacks", "Cryptojacking": "Attacks", "LOLBins": "Attacks", "Eavesdropping": "Attacks", "Man-in-the-middle": "Attacks", "Evil twin": "Attacks", "Rogue access point": "Attacks", "4 goals of cryptography": "Crypto", "Cryptography": "Crypto", "Plaintext vs ciphertext": "Crypto", "Non-repudiation": "Crypto", "Symmetric encryption": "Crypto", "Asymmetric encryption": "Crypto", "AES": "Crypto", "RSA": "Crypto", "Hashing": "Crypto", "MD5": "Crypto", "SHA-256": "Crypto", "Rainbow table": "Crypto", "Salting": "Crypto", "Digital signature": "Crypto", "e-Signature": "Crypto", "PKI": "Crypto", "Certificate Authority (CA)": "Crypto", "Digital certificate": "Crypto", "3 ways to control access": "Access", "3 ways to prove it's you": "Access", "Access control": "Access", "Authentication": "Access", "Authorisation": "Access", "MFA": "Access", "SSO": "Access", "Least privilege": "Access", "Need-to-know": "Access", "Joiner / Mover / Leaver": "Access", "DAC": "Access", "MAC": "Access", "RBAC": "Access", "Defence-in-depth": "Access", "Mantrap": "Access", "NAC": "Access", "Zero Trust": "Access", "3 network protectors": "Network", "Wi-Fi locks, old to new": "Network", "Network security": "Network", "OSI model": "Network", "DMZ": "Network", "Trust zone": "Network", "Firewall": "Network", "Reject vs drop": "Network", "Packet filtering firewall": "Network", "Stateful firewall": "Network", "IDS": "Network", "IPS": "Network", "VPN": "Network", "WAF": "Network", "Network segmentation": "Network", "WEP": "Network", "WPA2": "Network", "WPA3": "Network", "Personal vs Enterprise Wi-Fi": "Network", "WPS": "Network", "3 security check-ups": "Defence", "4 steps of handling an attack": "Defence", "Stop it, remove it, restore it": "Defence", "Security assessment": "Defence", "Vulnerability assessment": "Defence", "Penetration test": "Defence", "Security audit": "Defence", "Black box testing": "Defence", "White box testing": "Defence", "Nmap": "Defence", "Endpoint": "Defence", "Workstation hardening": "Defence", "EDR": "Defence", "XDR": "Defence", "Telemetry": "Defence", "MTTD / MTTR": "Defence", "Dwell time": "Defence", "False positive": "Defence", "Patch management": "Defence", "CVSS": "Defence", "CVE": "Defence", "MDM": "Defence", "BYOD": "Defence", "Log": "Defence", "SIEM": "Defence", "SOAR": "Defence", "Security event": "Defence", "Security incident": "Defence", "Preparation": "Defence", "Detection & Analysis": "Defence", "Containment, Eradication & Recovery": "Defence", "Post-incident activity": "Defence", "Post-incident report": "Defence", "Phishing simulation": "Defence", "3 cloud types": "Cloud", "Cloud computing": "Cloud", "IaaS": "Cloud", "PaaS": "Cloud", "SaaS": "Cloud", "Shared responsibility": "Cloud", "Misconfiguration": "Cloud", "Multi-tenancy": "Cloud", "Virtual machine (VM)": "Cloud", "Container": "Cloud", "Digital forensics": "Forensics", "Forensic steps": "Forensics", "Imaging": "Forensics", "Write blocker": "Forensics", "Chain of custody": "Forensics", "File carving": "Forensics", "Magic number": "Forensics", "Live RAM analysis": "Forensics", "USBSTOR": "Forensics", "Shellbags": "Forensics", "NIST CSF 5 steps": "Governance", "4 ways to deal with a risk": "Governance", "Disaster Recovery (DR)": "Governance", "Business Continuity Plan (BCP)": "Governance", "Security governance": "Governance", "Policy": "Governance", "Standard": "Governance", "Procedure (SOP)": "Governance", "Guideline": "Governance", "ISO 27001": "Governance", "ISMS": "Governance", "NIST CSF": "Governance", "Compliance": "Governance", "GDPR": "Governance", "GDPR six rights": "Governance", "PDPA": "Governance", "Risk": "Governance", "Asset": "Governance", "Threat": "Governance", "Vulnerability": "Governance", "Risk level": "Governance", "Avoid a risk": "Governance", "Reduce a risk": "Governance", "Transfer a risk": "Governance", "Accept a risk": "Governance", "Personal data": "Governance", "Privacy": "Governance"};
+const TOPIC = {"How to answer every question": "Basics", "CIA triad": "Basics", "Cybersecurity": "Basics", "Cyber threat": "Basics", "SOC": "Basics", "Security analyst": "Basics", "Incident responder": "Basics", "Network security engineer": "Basics", "Responsible disclosure": "Basics", "Evidence-based investigation": "Basics", "No-blame culture": "Basics", "Data breach": "Basics", "IoT": "Basics", "5 kinds of malware": "Attacks", "NotPetya (2017)": "Attacks", "Malware": "Attacks", "Virus": "Attacks", "Worm": "Attacks", "Trojan horse": "Attacks", "Ransomware": "Attacks", "Spyware": "Attacks", "Keylogger": "Attacks", "Malware lifecycle": "Attacks", "Why attackers do it": "Attacks", "WannaCry (2017)": "Attacks", "Stuxnet (2010)": "Attacks", "Social engineering": "Attacks", "Psychological triggers": "Attacks", "Phishing": "Attacks", "Spear phishing": "Attacks", "Vishing": "Attacks", "Smishing": "Attacks", "Pretexting": "Attacks", "Baiting": "Attacks", "Brute force attack": "Attacks", "Dictionary attack": "Attacks", "Credential stuffing": "Attacks", "Stop – Think – Verify": "Attacks", "SQL injection": "Attacks", "Cross-site scripting (XSS)": "Attacks", "Mirai botnet (2016)": "Attacks", "Cryptojacking": "Attacks", "LOLBins": "Attacks", "Eavesdropping": "Attacks", "Man-in-the-middle": "Attacks", "Evil twin": "Attacks", "Rogue access point": "Attacks", "4 goals of cryptography": "Crypto", "Cryptography": "Crypto", "Plaintext vs ciphertext": "Crypto", "Non-repudiation": "Crypto", "Symmetric encryption": "Crypto", "Asymmetric encryption": "Crypto", "AES": "Crypto", "RSA": "Crypto", "Hashing": "Crypto", "MD5": "Crypto", "SHA-256": "Crypto", "Rainbow table": "Crypto", "Salting": "Crypto", "Digital signature": "Crypto", "e-Signature": "Crypto", "PKI": "Crypto", "Certificate Authority (CA)": "Crypto", "Digital certificate": "Crypto", "3 ways to control access": "Access", "3 ways to prove it's you": "Access", "Access control": "Access", "Authentication": "Access", "Authorisation": "Access", "MFA": "Access", "SSO": "Access", "Least privilege": "Access", "Need-to-know": "Access", "Joiner / Mover / Leaver": "Access", "DAC": "Access", "MAC": "Access", "RBAC": "Access", "Defence-in-depth": "Access", "Mantrap": "Access", "NAC": "Access", "Zero Trust": "Access", "3 network protectors": "Network", "Wi-Fi locks, old to new": "Network", "Network security": "Network", "OSI model": "Network", "DMZ": "Network", "Trust zone": "Network", "Firewall": "Network", "Reject vs drop": "Network", "Packet filtering firewall": "Network", "Stateful firewall": "Network", "IDS": "Network", "IPS": "Network", "VPN": "Network", "WAF": "Network", "Network segmentation": "Network", "WEP": "Network", "WPA2": "Network", "WPA3": "Network", "Personal vs Enterprise Wi-Fi": "Network", "WPS": "Network", "3 security check-ups": "Defence", "4 steps of handling an attack": "Defence", "Stop it, remove it, restore it": "Defence", "Security assessment": "Defence", "Vulnerability assessment": "Defence", "Penetration test": "Defence", "Security audit": "Defence", "Black box testing": "Defence", "White box testing": "Defence", "Nmap": "Defence", "Endpoint": "Defence", "Workstation hardening": "Defence", "EDR": "Defence", "XDR": "Defence", "Telemetry": "Defence", "MTTD / MTTR": "Defence", "Dwell time": "Defence", "False positive": "Defence", "Patch management": "Defence", "CVSS": "Defence", "CVE": "Defence", "MDM": "Defence", "BYOD": "Defence", "Log": "Defence", "SIEM": "Defence", "SOAR": "Defence", "Security event": "Defence", "Security incident": "Defence", "Preparation": "Defence", "Detection & Analysis": "Defence", "Containment, Eradication & Recovery": "Defence", "Post-incident activity": "Defence", "Post-incident report": "Defence", "Phishing simulation": "Defence", "3 cloud types": "Cloud", "Cloud computing": "Cloud", "IaaS": "Cloud", "PaaS": "Cloud", "SaaS": "Cloud", "Shared responsibility": "Cloud", "Misconfiguration": "Cloud", "Multi-tenancy": "Cloud", "Virtual machine (VM)": "Cloud", "Container": "Cloud", "Digital forensics": "Forensics", "Forensic steps": "Forensics", "Imaging": "Forensics", "Write blocker": "Forensics", "Chain of custody": "Forensics", "File carving": "Forensics", "Magic number": "Forensics", "Live RAM analysis": "Forensics", "USBSTOR": "Forensics", "Shellbags": "Forensics", "NIST CSF 5 steps": "Governance", "4 ways to deal with a risk": "Governance", "Disaster Recovery (DR)": "Governance", "Business Continuity Plan (BCP)": "Governance", "Security governance": "Governance", "Policy": "Governance", "Standard": "Governance", "Procedure (SOP)": "Governance", "Guideline": "Governance", "ISO 27001": "Governance", "ISMS": "Governance", "NIST CSF": "Governance", "Compliance": "Governance", "GDPR": "Governance", "GDPR six rights": "Governance", "PDPA": "Governance", "Risk": "Governance", "Asset": "Governance", "Threat": "Governance", "Vulnerability": "Governance", "Risk level": "Governance", "Avoid a risk": "Governance", "Reduce a risk": "Governance", "Transfer a risk": "Governance", "Accept a risk": "Governance", "Personal data": "Governance", "Privacy": "Governance"};
 function chips(){
   const list = Object.entries(JG).map(([k, c]) => [k, k, c]);
   return `<button data-nf="all" style="--c:#ffffff80" aria-pressed="${N.f === "all"}">All</button>` + list.map(([k, n, c]) => `<button data-nf="${k}" style="--c:${c}" aria-pressed="${N.f === k}">${esc(n)}</button>`).join("");
@@ -1403,7 +1403,7 @@ function notes(){
   $("view").innerHTML = `
     <div class="modes"><button data-m="quiz" aria-pressed="false">Quiz game</button><button data-m="flip" aria-pressed="false">Flip cards</button><button data-m="notes" aria-pressed="true">Notes</button></div>
     <p class="sub">All the technical words explained in plain English. Search for any word you don't get.</p>
-    <input class="search" id="nq" type="search" placeholder="Search, e.g. packet, hash, port‚Ä¶" value="${esc(N.q)}" aria-label="Search notes">
+    <input class="search" id="nq" type="search" placeholder="Search, e.g. packet, hash, port…" value="${esc(N.q)}" aria-label="Search notes">
     <div class="ntabs"><button data-n="jargon" aria-pressed="${N.tab==="jargon"}">Jargon buster (${JARGON.length})</button><button data-n="terms" aria-pressed="${N.tab==="terms"}">Exam terms (${C.length})</button></div>
     <div class="nlayout"><div class="chips" role="group" aria-label="Filter by topic">${chips()}</div><div id="nlist"></div></div>`;
   notesList();
@@ -1439,7 +1439,7 @@ function flipShow(){
   const c = F.q[0];
   if (!c) { $("view").innerHTML = `<div class="endc" style="--c:${F.c}"><h2>Deck cleared!</h2><div class="stars">${starsHtml(3)}</div><p>You knew all ${F.total} cards.</p><div class="btns"><button class="btn" id="home">Worlds</button></div></div>`; S.xp += F.total; save(); level(); return; }
   $("view").innerHTML = `
-    <div class="hud"><button class="back" id="quit">‚Üê Worlds</button><span class="score">${F.known} / ${F.total}</span></div>
+    <div class="hud"><button class="back" id="quit">← Worlds</button><span class="score">${F.known} / ${F.total}</span></div>
     <div class="timer"><div style="width:${F.known / F.total * 100}%;background:var(--ok)"></div></div>
     <button class="card" id="card" style="--c:${F.c}"><span class="t">${esc(c[2])}</span>${fullOf(c)}${F.open ? `<span class="m">${esc(mean(c))}${ex(c) ? `<em>${exLabel()}: ${esc(ex(c))}</em>` : ""}</span>` : `<small>Say the meaning out loud, then tap to check</small>`}</button>
     ${F.open ? `<div class="row2"><button class="btn bad" id="no">Not yet</button><button class="btn good" id="yes">Knew it</button></div>` : ""}`;
