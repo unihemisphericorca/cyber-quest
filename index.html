@@ -227,6 +227,60 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 .tf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
 .tf .btn{min-height:58px;font-size:19px}.tf .btn.bad{background:var(--bad);color:#fff}.tf .btn.good{background:var(--ok);color:#fff}
 @media (max-width:560px){.dash{grid-template-columns:1fr}.dclock{justify-self:center}}
+/* ---- my progress ---- */
+.modes{flex-wrap:wrap}
+.pg{margin-top:14px}
+.pcard{background:var(--panel);color:var(--pink);border-radius:20px;padding:clamp(16px,3vw,26px);margin:0 0 20px;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 0 0 2px var(--line)}
+.pcard h2{margin:0 0 6px}.pcard .soft{color:var(--muted);font-style:italic}
+.ptiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.ptiles div{background:var(--panel2);border-radius:14px;padding:12px;text-align:center}
+.ptiles b{display:block;font-size:28px;color:#7a3f1d}.ptiles small{color:var(--muted)}
+@media (max-width:640px){.ptiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ptable{overflow-x:auto}
+.pcard table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.pcard th{text-align:left;color:var(--muted);font-weight:400;font-size:13px;border-bottom:2px solid var(--line);padding:6px;white-space:nowrap}
+.pcard td{padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.pcard .n{text-align:right;font-variant-numeric:tabular-nums}
+.wn{font-weight:700}.wn i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.acc{display:flex;align-items:center;gap:8px;min-width:140px}
+.acc .bar{flex:1;height:10px;border-radius:5px;background:#e2cfae;overflow:hidden}.acc .bar div{height:100%;border-radius:5px}
+.acc span{width:40px;text-align:right}
+.pmodes{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.pmodes span{background:var(--panel2);border-radius:12px;padding:3px 10px;font-size:14px}
+.pmodes span:first-child{background:none;padding-left:0;color:var(--muted)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.pchips button{border:2px solid var(--line);background:#fffaf0;color:var(--pink);border-radius:16px;padding:4px 12px;font:600 14px var(--head);cursor:pointer;min-height:36px}
+.pchips button[aria-pressed=true]{background:var(--pink);color:var(--panel);border-color:var(--pink)}
+.pmiss{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;width:100%;padding:10px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--pink);font:inherit;text-align:left;cursor:pointer}
+.pmiss:hover{background:#fbf2e2}
+.pmiss .rk{font-weight:700;color:var(--muted);text-align:center}
+.pmiss .t b{font-size:17px}.pmiss .t small{display:block;color:var(--muted)}
+.pmiss .m{display:none;margin-top:4px;font-style:italic}.pmiss.open .m{display:block}
+.pmiss .r{text-align:right;white-space:nowrap}
+.dots{display:inline-flex;gap:3px;margin-right:8px;vertical-align:middle}
+.dots i{width:11px;height:11px;border-radius:50%}.dots .y{background:var(--ok)}.dots .x{background:var(--bad)}
+.cnt{color:var(--bad)}
+@media (max-width:520px){.pmiss{grid-template-columns:22px 1fr}.pmiss .r{grid-column:2;text-align:left}}
+.how{margin:8px 0 0;padding-left:20px}
+.ptwo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+@media (max-width:700px){.ptwo{grid-template-columns:1fr}}
+.ptwo label{font-weight:700;display:block;margin:8px 0 4px}
+.ptwo input,.ptwo textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px;font:15px var(--head);background:#fffaf0;color:var(--pink)}
+.ptwo textarea{height:92px;resize:vertical;font:13px/1.4 ui-monospace,Menlo,monospace;word-break:break-all}
+.perr{color:var(--bad);margin:8px 0 0}
+.pcard{--you:#d9822b;--fr:#5b8fb9}
+.vs{margin-top:16px}
+.vsh{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:6px}.vsh .a{color:var(--you)}.vsh .b{color:var(--fr)}
+.vrow{display:grid;grid-template-columns:1fr 130px 1fr;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.vrow .lbl{text-align:center;font-size:14px;color:var(--muted)}
+.vv{display:flex;gap:6px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}.vv.l{flex-direction:row-reverse}.vv b{width:52px;text-align:center}
+.half{flex:1;height:14px;background:#e2cfae;border-radius:7px;overflow:hidden;display:flex}.half.l{justify-content:flex-end}.half div{height:100%}
+.half.l div{background:var(--you)}.half.r div{background:var(--fr)}
+.win{color:var(--ok)}
+@media (max-width:520px){.pcard th:nth-child(5),.pcard td:nth-child(5){display:none}.pcard table{font-size:14px}.acc{min-width:110px}}
+@media (max-width:520px){.vrow{grid-template-columns:1fr 84px 1fr}.vv b{width:40px}}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}@media (max-width:600px){.verdict{grid-template-columns:1fr}}
+.verdict div{background:var(--panel2);border-radius:14px;padding:10px 14px}
+.both{margin-top:12px}.both span{display:inline-block;background:#f8e1d6;border-radius:12px;padding:3px 10px;margin:3px 4px 0 0}
 </style>
 </head>
 <body>
@@ -1028,8 +1082,9 @@ function home(){
   clearInterval(G.tick); clearTimeout(G.wait); B.stop();
   level();
   if (S.mode === "notes") return notes();
+  if (S.mode === "progress") return progress();
   $("view").innerHTML = `
-    <div class="modes"><button data-m="quiz" aria-pressed="${S.mode==="quiz"}">Quiz game</button><button data-m="flip" aria-pressed="${S.mode==="flip"}">Flip cards</button><button data-m="match" aria-pressed="${S.mode==="match"}">Match pairs</button><button data-m="dash" aria-pressed="${S.mode==="dash"}">True or False</button><button data-m="notes" aria-pressed="${S.mode==="notes"}">Notes</button></div>
+    ${MODES()}
     ${FUN.barHtml()}
     <div class="modes lv"><span>Explanations:</span>${[["easy","Easy"],["medium","Medium"],["hard","Hard"]].map(([k,n]) => `<button data-l="${k}" aria-pressed="${S.lvl===k}">${n}${k==="easy"?"":" ×"+PTS[k]}</button>`).join("")}</div>
     <p class="sub">${{easy:"Easy: plain everyday words.",medium:"Medium: plain words plus the key technical terms.",hard:"Hard: full technical definitions, like the exam marking scheme."}[S.lvl]}</p>
@@ -1415,7 +1470,7 @@ function matchEnd(){
   const box = document.createElement("div"); box.className = "endc mini-end"; box.style.setProperty("--c", M.c);
   box.innerHTML = `<h2>All ${M.n} pairs in ${M.flips} flips! 🎉</h2><p>+${xp} XP${isNew ? " · 🃏 New sticker: Match master" : ""}</p><div class="btns"><button class="btn" id="mAgain">Play again</button><button class="btn alt" id="home">Worlds</button></div>`;
   document.querySelector(".mini").appendChild(box); box.scrollIntoView({behavior: "smooth", block: "nearest"});
-  FUN.after(0);
+  H.round("match", M.id); FUN.after(0);
 }
 
 // ---------------- mini-game: True or False dash ----------------
@@ -1447,6 +1502,7 @@ function dashGo(){
 }
 function dashAnswer(say){
   if (!DQ.on) return; const ok = say === DQ.cur.truth; DQ.seen++;
+  H.answer(DQ.cur.c, DQ.id, ok);
   if (ok) { DQ.score++; DQ.streak++; DQ.best = Math.max(DQ.best, DQ.streak); sfx.good(); } else { DQ.streak = 0; sfx.bad(); }
   $("stmt").className = "stmt " + (ok ? "yes" : "no"); $("dscore").textContent = DQ.score;
   const c = DQ.cur.c;
@@ -1458,14 +1514,129 @@ function dashEnd(){
   const xp = DQ.score * 5, isNew = DQ.score >= 10 && FUN.give("dash"); S.xp += xp; save(); level(); sfx.win(); if (DQ.score >= 8) FUN.confetti(40);
   $("stmt").className = "stmt"; $("stmt").innerHTML = `<b>Time!</b> ${DQ.score} right out of ${DQ.seen}. Best streak: ${DQ.best} 🔥<br>+${xp} XP${isNew ? " · ⚡ New sticker: Dash 10+" : ""}`;
   $("flames").textContent = ""; $("dGo").hidden = false; $("dGo").textContent = "Dash again";
-  FUN.after(DQ.seen);
+  H.round("dash", DQ.id); FUN.after(DQ.seen);
 }
+
+// ---------------- history: every answer and round, for My progress + compare codes ----------------
+// S.h = {w: {world: [rounds, questions, right, lastMs]}, m: {mode: rounds}, c: {term: [seen, missed, "yxyxy" last 5, right-in-a-row]}}
+const H = {};
+H.get = () => { S.h = S.h || {}; S.h.w = S.h.w || {}; S.h.m = S.h.m || {}; S.h.c = S.h.c || {}; return S.h; };
+H.answer = (card, world, ok) => {
+  const h = H.get(), w = h.w[world] = h.w[world] || [0, 0, 0, 0], c = h.c[card[2]] = h.c[card[2]] || [0, 0, "", 0];
+  w[1]++; if (ok) w[2]++; w[3] = Date.now();
+  c[0]++; if (!ok) c[1]++; c[2] = (c[2] + (ok ? "y" : "x")).slice(-5); c[3] = ok ? c[3] + 1 : 0;
+  save();
+};
+H.round = (mode, world) => { const h = H.get(); (h.w[world] = h.w[world] || [0, 0, 0, Date.now()])[0]++; h.m[mode] = (h.m[mode] || 0) + 1; save(); };
+H.byTerm = Object.fromEntries(C.map(c => [c[2], c]));
+// tricky = missed at least once and not yet right 3 times in a row
+H.tricky = (world = "all") => Object.entries(H.get().c)
+  .filter(([t, v]) => v[1] > 0 && v[3] < 3 && H.byTerm[t] && (world === "all" || H.byTerm[t][0] === world))
+  .sort((a, b) => b[1][1] - a[1][1] || b[1][1] / b[1][0] - a[1][1] / a[1][0]);
+H.ago = ms => { if (!ms) return "Not yet"; const d = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(ms).setHours(0, 0, 0, 0)) / 864e5); return d <= 0 ? "Today" : d === 1 ? "Yesterday" : `${d} days ago`; };
+H.pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+H.total = r => Object.values(r).reduce((s, v) => [s[0] + v[0], s[1] + v[1], s[2] + v[2]], [0, 0, 0]);
+H.lvlName = xp => { let i = 0; while (i + 1 < LEVELS.length && xp >= LEVELS[i + 1][0]) i++; return `Level ${i + 1} · ${LEVELS[i][1]}`; };
+H.WN = Object.assign({practice: {name: "Tricky-card practice", c: "#8c7558"}}, W);
+H.ROWS = () => [...WORLDS.map(w => w.id), ...(H.get().w.practice ? ["practice"] : [])];
+H.filt = "all";
+
+// tabs shared by every screen
+const MODES = () => `<div class="modes">${[["quiz","Quiz game"],["flip","Flip cards"],["match","Match pairs"],["dash","True or False"],["notes","Notes"],["progress","My progress"]].map(([k, n]) => `<button data-m="${k}" aria-pressed="${S.mode === k}">${n}</button>`).join("")}</div>`;
+
+function progress(){
+  const h = H.get(), T = H.total(h.w);
+  const accColor = p => p >= 80 ? "var(--ok)" : p >= 65 ? "var(--yel)" : "var(--bad)";
+  $("view").innerHTML = `${MODES()}
+    <div class="pg">
+      <section class="pcard"><h2>How much have I practised?</h2>
+        ${T[1] ? "" : `<p class="soft">Nothing recorded yet. Play any mode and your progress shows up here.</p>`}
+        <div class="ptiles">${[[T[0], "rounds played"], [T[1], "questions answered"], [H.pct(T[2], T[1]) + "%", "answered right"], ["🔥 " + FUN.streak(), "day streak"]].map(([b, s]) => `<div><b>${b}</b><small>${s}</small></div>`).join("")}</div>
+        <div class="ptable"><table><thead><tr><th>World</th><th class="n">Times played</th><th class="n">Questions</th><th>Accuracy</th><th>Last played</th></tr></thead><tbody>
+        ${H.ROWS().map(id => { const [r, q, ok, last] = h.w[id] || [0, 0, 0, 0], p = H.pct(ok, q), w = H.WN[id];
+          return `<tr><td class="wn"><i style="background:${w.c}"></i>${esc(w.name)}</td><td class="n">${r}×</td><td class="n">${q}</td><td>${q ? `<div class="acc"><div class="bar"><div style="width:${p}%;background:${accColor(p)}"></div></div><span>${p}%</span></div>` : `<span class="soft">–</span>`}</td><td>${q ? H.ago(last) : "Not yet"}</td></tr>`; }).join("")}
+        </tbody></table></div>
+        <div class="pmodes"><span>By mode:</span>${[["quiz","⚔️ Quiz"],["flip","🃏 Flip cards"],["match","🧩 Match pairs"],["dash","⚡ True or False"]].map(([k, n]) => `<span>${n}: <b>${h.m[k] || 0}</b></span>`).join("")}</div>
+      </section>
+      <section class="pcard"><h2>Which questions do I keep getting wrong?</h2>
+        <p class="soft">Ranked by how often you miss them. Dots are your last 5 tries (green right, red wrong). Tap a card for its meaning. A card leaves the list once you get it right 3 times in a row.</p>
+        <div class="pchips">${[["all", "All worlds"], ...WORLDS.filter(w => w.id !== "all").map(w => [w.id, w.name])].map(([k, n]) => `<button data-pf="${k}" aria-pressed="${H.filt === k}">${esc(n)}</button>`).join("")}</div>
+        <div id="plist">${pList()}</div>
+        ${H.tricky().length ? `<div class="btns" style="justify-content:flex-start"><button class="btn" id="practise">⚔️ Practise my ${Math.min(10, H.tricky().length)} trickiest</button></div>` : ""}
+      </section>
+      <section class="pcard"><h2>Compare with a friend</h2>
+        <p class="soft">Your progress only lives in this browser, so you swap a short compare code (by WhatsApp, for example).</p>
+        <ol class="how"><li>Type your name and tap <b>Copy my code</b>.</li><li>Send it to your friend and ask for theirs.</li><li>Paste their code and tap <b>Compare</b>.</li></ol>
+        <div class="ptwo">
+          <div><label for="pname">Your name</label><input id="pname" maxlength="20" value="${esc(S.name || "")}" placeholder="Your name">
+            <label for="pmine">Your compare code</label><textarea id="pmine" readonly aria-label="Your compare code"></textarea>
+            <div class="btns" style="justify-content:flex-start"><button class="btn alt" id="pcopy">📋 Copy my code</button></div></div>
+          <div><label for="pfr">Your friend's code</label><textarea id="pfr" placeholder="Paste your friend's code here">${esc(S.friend || "")}</textarea>
+            <div class="btns" style="justify-content:flex-start"><button class="btn" id="pcmp">⚖️ Compare</button></div>
+            <p class="perr" id="perr"></p></div>
+        </div>
+        <div id="pvs"></div>
+        <p class="soft">The code only holds your name, XP, rounds and accuracy per world, streak, stickers and your 10 trickiest cards.</p>
+      </section>
+    </div>`;
+  $("pmine").value = H.code();
+  $("pname").addEventListener("input", () => { S.name = $("pname").value.trim(); save(); $("pmine").value = H.code(); });
+  if (S.friend) H.compare(true);
+}
+function pList(){
+  const list = H.tricky(H.filt);
+  if (!list.length) return `<p class="soft">${Object.keys(H.get().c).length ? "No tricky cards here. Nice!" : "No answers recorded yet."}</p>`;
+  return list.slice(0, 25).map(([t, v], i) => { const c = H.byTerm[t];
+    return `<button class="pmiss" data-pm="1"><span class="rk">${i + 1}</span><span class="t"><b>${esc(t)}</b><small>${esc(W[c[0]].name)}</small><span class="m">${esc(mean(c))}</span></span><span class="r"><span class="dots">${[...v[2]].map(d => `<i class="${d}"></i>`).join("")}</span>missed <b class="cnt">${v[1]}</b> of ${v[0]}</span></button>`; }).join("");
+}
+function practise(){
+  const qs = shuffle(H.tricky().slice(0, 10).map(([t]) => H.byTerm[t]));
+  if (!qs.length) return home();
+  Object.assign(G, {id: "practice", c: "#8c7558", qs, cosy: FUN.energy() === "low", time: {low: 0, mid: TIME, high: 10}[FUN.energy()], i: 0, score: 0, combo: 0, best: 0, lives: 3, right: 0, miss: [], tick: null});
+  B.new(qs.length); ask();
+}
+
+// compare code: "CQ1." + base64 of a small JSON summary
+H.mine = () => { const h = H.get();
+  return {n: S.name || "Me", xp: S.xp, streak: FUN.streak(), stickers: FUN.stickerCount(),
+    r: Object.fromEntries(Object.entries(h.w).filter(([k]) => W[k]).map(([k, v]) => [k, v.slice(0, 3)])),
+    miss: H.tricky().slice(0, 10).map(([t, v]) => [t, v[1], v[0]])}; };
+H.code = () => "CQ1." + btoa(unescape(encodeURIComponent(JSON.stringify(H.mine())))).replace(/=+$/, "");
+H.read = s => { s = String(s).trim().replace(/\s+/g, ""); if (!s.startsWith("CQ1.")) throw 0;
+  const o = JSON.parse(decodeURIComponent(escape(atob(s.slice(4)))));
+  if (typeof o.xp !== "number" || !o.r || typeof o.r !== "object") throw 0;
+  return {n: String(o.n || "Friend").slice(0, 20), xp: +o.xp || 0, streak: +o.streak || 0, stickers: +o.stickers || 0,
+    r: Object.fromEntries(Object.entries(o.r).filter(([k, v]) => W[k] && Array.isArray(v)).map(([k, v]) => [k, v.slice(0, 3).map(x => +x || 0)])),
+    miss: Array.isArray(o.miss) ? o.miss.slice(0, 10).filter(m => Array.isArray(m)).map(m => [String(m[0]), +m[1] || 0, +m[2] || 0]) : []}; };
+H.compare = quiet => {
+  const a = H.mine(); let b; $("perr").textContent = "";
+  try { b = H.read($("pfr").value); } catch (e) { if (!quiet) $("perr").textContent = "That doesn't look like a Cyber Quest compare code. Ask your friend to copy it again."; $("pvs").innerHTML = ""; return; }
+  S.friend = $("pfr").value.trim(); save();
+  const ta = H.total(a.r), tb = H.total(b.r), acc = (o, id) => o.r[id] ? H.pct(o.r[id][2], o.r[id][1]) : 0;
+  const row = (label, va, vb, max, fmt = v => v) => `<div class="vrow"><div class="vv l"><b class="${va > vb ? "win" : ""}">${fmt(va)}</b><div class="half l"><div style="width:${max ? va / max * 100 : 0}%"></div></div></div><div class="lbl">${esc(label)}</div><div class="vv"><b class="${vb > va ? "win" : ""}">${fmt(vb)}</b><div class="half r"><div style="width:${max ? vb / max * 100 : 0}%"></div></div></div></div>`;
+  let x = `<div class="vsh"><span class="a">${esc(a.n)}</span><span class="b">${esc(b.n)}</span></div>`;
+  x += row("XP", a.xp, b.xp, Math.max(a.xp, b.xp)) + row("Rounds played", ta[0], tb[0], Math.max(ta[0], tb[0]))
+    + row("Overall accuracy", H.pct(ta[2], ta[1]), H.pct(tb[2], tb[1]), 100, v => v + "%") + row("Day streak", a.streak, b.streak, Math.max(a.streak, b.streak, 1)) + row("Stickers", a.stickers, b.stickers, 9);
+  x += `<p class="soft" style="margin:12px 0 2px">Accuracy by world</p>` + WORLDS.map(w => row(w.name, acc(a, w.id), acc(b, w.id), 100, v => v + "%")).join("");
+  const strong = (p, q) => WORLDS.filter(w => p.r[w.id] && acc(p, w.id) - acc(q, w.id) >= 5).map(w => esc(w.name));
+  const sa = strong(a, b), sb = strong(b, a), bm = new Set(b.miss.map(m => m[0])), both = a.miss.filter(m => bm.has(m[0])).map(m => m[0]);
+  x += `<div class="verdict"><div><b style="color:var(--you)">${esc(a.n)}</b> could teach: ${sa.length ? sa.join(", ") : "nothing yet, keep going!"}</div><div><b style="color:var(--fr)">${esc(b.n)}</b> could teach: ${sb.length ? sb.join(", ") : "nothing yet, keep going!"}</div></div>`;
+  x += `<div class="both"><b>Cards you both find tricky</b> (good ones to study together):<br>${both.length ? both.map(t => `<span>${esc(t)}</span>`).join("") : "None in common."}</div>`;
+  x += `<p><b>${esc(a.n)}</b> is ${H.lvlName(a.xp)}. <b>${esc(b.n)}</b> is ${H.lvlName(b.xp)}.</p>`;
+  $("pvs").innerHTML = `<div class="vs">${x}</div>`;
+};
+H.copy = async () => { const t = $("pmine"); t.select(); try { await navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand("copy"); } FUN.toast("📋 Code copied. Send it to your friend!"); };
+
+H.mix = (p, n) => {   // up to a quarter of a round (max 3) are your tricky cards from this world
+  const inPool = new Set(p), tr = shuffle(H.tricky().map(([t]) => H.byTerm[t]).filter(c => inPool.has(c))).slice(0, Math.min(3, Math.floor(n / 4)));
+  return shuffle([...tr, ...shuffle(p.filter(c => !tr.includes(c))).slice(0, n - tr.length)]);
+};
 
 // ---------------- quiz ----------------
 const G = {};
 function start(id){
   const p = pool(id);
-  Object.assign(G, {id, c: W[id].c, qs: shuffle(p.slice()).slice(0, FUN.energy() === "low" ? 5 : id === "all" ? BOSS : ROUND), cosy: FUN.energy() === "low", time: {low: 0, mid: TIME, high: 10}[FUN.energy()], i: 0, score: 0, combo: 0, best: 0, lives: 3, right: 0, miss: [], tick: null});
+  Object.assign(G, {id, c: W[id].c, qs: H.mix(p, FUN.energy() === "low" ? 5 : id === "all" ? BOSS : ROUND), cosy: FUN.energy() === "low", time: {low: 0, mid: TIME, high: 10}[FUN.energy()], i: 0, score: 0, combo: 0, best: 0, lives: 3, right: 0, miss: [], tick: null});
   B.new(G.qs.length); ask();
 }
 // Close-but-wrong options: look-alike pairs first, then same topic, then similar wording.
@@ -1687,7 +1858,7 @@ function ask(){
 function answer(k){
   const cur = G.cur; if (!cur || cur.done) return; cur.done = true; clearInterval(G.tick);
   const ok = k >= 0 && cur.opts[k] === cur.q;
-  const right = cur.opts.indexOf(cur.q);
+  const right = cur.opts.indexOf(cur.q); H.answer(cur.q, G.id, ok);
   document.querySelectorAll(".opt").forEach((b, n) => { b.disabled = true; if (n === right) b.classList.add("ok"); else if (n === k) b.classList.add("bad"); else b.classList.add("dim"); });
   if (ok) {
     G.combo++; G.right++; G.best = Math.max(G.best, G.combo);
@@ -1736,7 +1907,7 @@ function end(){
   B.mount();
   if (G.lives > 0 && B.hp > 0) B.say(`The Dragon escaped with ${B.hp} HP. Streaks of 3 do double damage!`);
   if (G.lives > 0 && B.hp <= 0) { sfx.win(); FUN.confetti(40); setTimeout(() => B.ready(FUN.chest), 900); }
-  FUN.after(G.i);
+  H.round("quiz", G.id); FUN.after(G.i);
 }
 function retryMisses(){
   const m = G.miss.slice();
@@ -1754,7 +1925,7 @@ function chips(){
 }
 function notes(){
   $("view").innerHTML = `
-    <div class="modes"><button data-m="quiz" aria-pressed="false">Quiz game</button><button data-m="flip" aria-pressed="false">Flip cards</button><button data-m="notes" aria-pressed="true">Notes</button></div>
+    ${MODES()}
     <p class="sub">All the technical words explained in plain English. Search for any word you don't get.</p>
     <input class="search" id="nq" type="search" placeholder="Search, e.g. packet, hash, port…" value="${esc(N.q)}" aria-label="Search notes">
     <div class="ntabs"><button data-n="jargon" aria-pressed="${N.tab==="jargon"}">Jargon buster (${JARGON.length})</button><button data-n="terms" aria-pressed="${N.tab==="terms"}">Exam terms (${C.length})</button></div>
@@ -1790,7 +1961,7 @@ const F = {};
 function flipStart(id){ Object.assign(F, {id, c: W[id].c, q: shuffle(pool(id).slice()), known: 0, total: pool(id).length, open: false}); flipShow(); }
 function flipShow(){
   const c = F.q[0];
-  if (!c) { $("view").innerHTML = `<div class="endc" style="--c:${F.c}"><h2>Deck cleared!</h2><div class="stars">${starsHtml(3)}</div><p>You knew all ${F.total} cards.</p><div class="btns"><button class="btn" id="home">Worlds</button></div></div>`; S.xp += F.total; save(); level(); FUN.after(0); return; }
+  if (!c) { $("view").innerHTML = `<div class="endc" style="--c:${F.c}"><h2>Deck cleared!</h2><div class="stars">${starsHtml(3)}</div><p>You knew all ${F.total} cards.</p><div class="btns"><button class="btn" id="home">Worlds</button></div></div>`; S.xp += F.total; save(); level(); H.round("flip", F.id); FUN.after(0); return; }
   $("view").innerHTML = `
     <div class="hud"><button class="back" id="quit">← Worlds</button><span class="score">${F.known} / ${F.total}</span></div>
     <div class="timer"><div style="width:${F.known / F.total * 100}%;background:var(--ok)"></div></div>
@@ -1801,6 +1972,11 @@ function flipShow(){
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.tile) { matchFlip(t); return; }
+  if (t.dataset.pf) { H.filt = t.dataset.pf; document.querySelectorAll("[data-pf]").forEach(b => b.setAttribute("aria-pressed", b === t)); $("plist").innerHTML = pList(); return; }
+  if (t.dataset.pm) { t.classList.toggle("open"); return; }
+  if (t.id === "practise") { practise(); return; }
+  if (t.id === "pcopy") { H.copy(); return; }
+  if (t.id === "pcmp") { H.compare(); return; }
   if (t.id === "sndBtn") { S.sound = S.sound === false; save(); t.textContent = S.sound ? "🔊" : "🔇"; if (S.sound) sfx.flip(); return; }
   if (t.id === "bookBtn") { const b = $("book"); b.hidden = !b.hidden; return; }
   if (t.id === "rested" || t.id === "skipRest") { FUN.closeCamp(t.id === "rested"); return; }
@@ -1816,12 +1992,12 @@ document.addEventListener("click", e => {
   else if (t.dataset.w) { ({quiz: start, flip: flipStart, match: matchStart, dash: dashStart}[S.mode] || start)(t.dataset.w); }
   else if (t.dataset.o) answer(+t.dataset.o);
   else if (t.id === "quit" || t.id === "home") { clearInterval(DQ.timer); DQ.timer = null; DQ.on = false; home(); }
-  else if (t.id === "again") start(G.id);
+  else if (t.id === "again") G.id === "practice" ? practise() : start(G.id);
   else if (t.id === "retry") retryMisses();
   else if (t.id === "next") ask();
   else if (t.id === "card") { F.open = !F.open; flipShow(); }
-  else if (t.id === "yes") { F.q.shift(); F.known++; F.open = false; flipShow(); }
-  else if (t.id === "no") { const c = F.q.shift(); F.q.splice(Math.min(3, F.q.length), 0, c); F.open = false; flipShow(); }
+  else if (t.id === "yes") { H.answer(F.q[0], F.id, true); F.q.shift(); F.known++; F.open = false; flipShow(); }
+  else if (t.id === "no") { H.answer(F.q[0], F.id, false); const c = F.q.shift(); F.q.splice(Math.min(3, F.q.length), 0, c); F.open = false; flipShow(); }
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && $("camp")) return FUN.closeCamp(false);
