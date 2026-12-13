@@ -251,6 +251,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 .pchips button[aria-pressed=true]{background:var(--pink);color:var(--panel);border-color:var(--pink)}
 .pmiss{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;width:100%;padding:10px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--pink);font:inherit;text-align:left;cursor:pointer}
 .pmiss:hover{background:#fbf2e2}
+.pmore{display:block;margin:14px auto 0}
 .pmiss .rk{font-weight:700;color:var(--muted);text-align:center}
 .pmiss .t b{font-size:17px}.pmiss .t small{display:block;color:var(--muted)}
 .pmiss .m{display:none;margin-top:4px;font-style:italic}.pmiss.open .m{display:block}
@@ -1568,7 +1569,7 @@ H.total = r => Object.values(r).reduce((s, v) => [s[0] + v[0], s[1] + v[1], s[2]
 H.lvlName = xp => { let i = 0; while (i + 1 < LEVELS.length && xp >= LEVELS[i + 1][0]) i++; return `Level ${i + 1} · ${LEVELS[i][1]}`; };
 H.WN = Object.assign({practice: {name: "Tricky-card practice", c: "#8c7558"}}, W);
 H.ROWS = () => [...WORLDS.map(w => w.id), ...(H.get().w.practice ? ["practice"] : [])];
-H.filt = "all";
+H.filt = "all"; H.more = false;
 
 // tabs shared by every screen
 const MODES = () => `<div class="modes">${[["quiz","Quiz game"],["flip","Flip cards"],["match","Match pairs"],["dash","True or False"],["notes","Notes"],["progress","My progress"]].map(([k, n]) => `<button data-m="${k}" aria-pressed="${S.mode === k}">${n}</button>`).join("")}</div>`;
@@ -1632,8 +1633,10 @@ function coverHtml(){
 function pList(){
   const list = H.tricky(H.filt);
   if (!list.length) return `<p class="soft">${Object.keys(H.get().c).length ? "No tricky cards here. Nice!" : "No answers recorded yet."}</p>`;
-  return list.slice(0, 25).map(([t, v], i) => { const c = H.byTerm[t];
-    return `<button class="pmiss" data-pm="1"><span class="rk">${i + 1}</span><span class="t"><b>${esc(t)}</b><small>${esc(W[c[0]].name)}</small><span class="m">${esc(mean(c))}</span></span><span class="r"><span class="dots">${[...v[2]].map(d => `<i class="${d}"></i>`).join("")}</span>missed <b class="cnt">${v[1]}</b> of ${v[0]}</span></button>`; }).join("");
+  const all = list.slice(0, 25), shown = H.more ? all : all.slice(0, 5);
+  return shown.map(([t, v], i) => { const c = H.byTerm[t];
+    return `<button class="pmiss" data-pm="1"><span class="rk">${i + 1}</span><span class="t"><b>${esc(t)}</b><small>${esc(W[c[0]].name)}</small><span class="m">${esc(mean(c))}</span></span><span class="r"><span class="dots">${[...v[2]].map(d => `<i class="${d}"></i>`).join("")}</span>missed <b class="cnt">${v[1]}</b> of ${v[0]}</span></button>`; }).join("")
+    + (all.length > 5 ? `<button class="btn alt pmore" id="pmore" aria-expanded="${H.more}">${H.more ? "Show less" : `Show ${all.length - 5} more`}</button>` : "");
 }
 function practise(){
   const qs = shuffle(H.tricky().slice(0, 10).map(([t]) => H.byTerm[t]));
@@ -2047,7 +2050,8 @@ function flipShow(){
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.tile) { matchFlip(t); return; }
-  if (t.dataset.pf) { H.filt = t.dataset.pf; document.querySelectorAll("[data-pf]").forEach(b => b.setAttribute("aria-pressed", b === t)); $("plist").innerHTML = pList(); return; }
+  if (t.id === "pmore") { H.more = !H.more; $("plist").innerHTML = pList(); if (H.more) $("pmore").focus({preventScroll: true}); return; }
+  if (t.dataset.pf) { H.filt = t.dataset.pf; H.more = false; document.querySelectorAll("[data-pf]").forEach(b => b.setAttribute("aria-pressed", b === t)); $("plist").innerHTML = pList(); return; }
   if (t.dataset.pm) { t.classList.toggle("open"); return; }
   if (t.id === "practise") { practise(); return; }
   if (t.id === "pcopy") { H.copy(); return; }
