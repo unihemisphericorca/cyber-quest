@@ -103,6 +103,18 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 .note p{margin:4px 0 0}
 .note .lbl{font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6b8790;margin-right:6px}
 .note em{display:block;margin-top:4px;color:#6b8790;font-style:normal}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+.chips button{min-height:34px;padding:0 12px;border-radius:17px;border:2px solid var(--c);background:none;color:#fff;font:600 13px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chips button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chips button[aria-pressed=true]{background:var(--c);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.chips button[aria-pressed=true]::before{background:#fff}
+.nlayout{display:grid;grid-template-columns:160px 1fr;gap:18px;align-items:start}
+.nlayout .chips{flex-direction:column;align-items:stretch;position:sticky;top:12px;margin-top:18px}
+.nlayout .chips button{justify-content:flex-start;min-height:40px}
+.nlayout #nlist>.ngroup:first-child{margin-top:12px}
+@media (max-width:640px){.nlayout{grid-template-columns:1fr}.nlayout .chips{flex-direction:row;flex-wrap:wrap;position:static;margin-top:0}.nlayout .chips button{min-height:34px}}
+.ngroup{display:flex;align-items:center;gap:8px}
+.ngroup::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c)}
 .nempty{color:var(--soft);text-align:center;padding:24px}
 </style>
 </head>
@@ -879,10 +891,10 @@ const WORLDS = [
   {id:"l5", name:"Lectures 5–8", sub:"Crypto, access, cloud, endpoints", c:"#e65100"},
   {id:"l9", name:"Lectures 9–11", sub:"Networks, Wi-Fi, incidents", c:"#2e7d32"},
   {id:"l12", name:"Lectures 12–14", sub:"Forensics, laws, risk", c:"#00838f"},
-  {id:"all", name:"Boss level", sub:"Everything mixed", c:"#ad1457"},
+  {id:"all", name:"Boss level", sub:"Everything mixed · 20 questions", c:"#ad1457"},
 ];
 const LEVELS = [[0,"Script kiddie"],[150,"Phishing spotter"],[400,"Firewall rookie"],[800,"SOC analyst"],[1400,"Incident responder"],[2200,"Pen tester"],[3200,"Security architect"],[4500,"CISO"]];
-const ROUND = 12, TIME = 15, KEY = "cyberQuest.v1";
+const ROUND = 12, BOSS = 20, TIME = 15, KEY = "cyberQuest.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const W = Object.fromEntries(WORLDS.map(w => [w.id, w]));
@@ -907,7 +919,7 @@ function home(){
     <div class="modes"><button data-m="quiz" aria-pressed="${S.mode==="quiz"}">Quiz game</button><button data-m="flip" aria-pressed="${S.mode==="flip"}">Flip cards</button><button data-m="notes" aria-pressed="${S.mode==="notes"}">Notes</button></div>
     <div class="modes lv"><span>Explanations:</span>${[["easy","Easy"],["medium","Medium"],["hard","Hard"]].map(([k,n]) => `<button data-l="${k}" aria-pressed="${S.lvl===k}">${n}${k==="easy"?"":" ×"+PTS[k]}</button>`).join("")}</div>
     <p class="sub">${{easy:"Easy: plain everyday words.",medium:"Medium: plain words plus the key technical terms.",hard:"Hard: full technical definitions, like the exam marking scheme."}[S.lvl]}</p>
-    <p class="sub">${S.mode === "quiz" ? `Pick a world. ${ROUND} questions, ${TIME} seconds each, 3 lives. Answer fast and keep your streak for big combos. Get one wrong and you'll see a simple explanation.` : "Pick a world. Tap the card to flip it, then say if you knew it. Misses come back."}</p>
+    <p class="sub">${S.mode === "quiz" ? `Pick a world. ${ROUND} questions (Boss level: ${BOSS}), ${TIME} seconds each, 3 lives. Answer fast and keep your streak for big combos. Get one wrong and you'll see a simple explanation.` : "Pick a world. Tap the card to flip it, then say if you knew it. Misses come back."}</p>
     <div class="worlds">${WORLDS.map(w => `<button class="world" style="--c:${w.c}" data-w="${w.id}"><h3>${w.name}</h3><small>${w.sub} · ${pool(w.id).length} cards</small>${S.mode === "quiz" ? `<span class="best">${S.best[w.id] ? "Best " + S.best[w.id] : "Not played"}</span><span class="stars">${starsHtml(S.stars[w.id] || 0)}</span>` : ""}</button>`).join("")}</div>`;
 }
 
@@ -915,7 +927,7 @@ function home(){
 const G = {};
 function start(id){
   const p = pool(id);
-  Object.assign(G, {id, c: W[id].c, qs: shuffle(p.slice()).slice(0, ROUND), i: 0, score: 0, combo: 0, best: 0, lives: 3, right: 0, miss: [], tick: null});
+  Object.assign(G, {id, c: W[id].c, qs: shuffle(p.slice()).slice(0, id === "all" ? BOSS : ROUND), i: 0, score: 0, combo: 0, best: 0, lives: 3, right: 0, miss: [], tick: null});
   ask();
 }
 function ask(){
@@ -986,14 +998,20 @@ function retryMisses(){
 }
 
 // ---------------- notes ----------------
-const N = {tab: "jargon", q: ""};
+const N = {tab: "jargon", q: "", f: "all"};
+const JG = {Basics:"#7986cb", Attacks:"#ef5350", Crypto:"#ba68c8", Access:"#f9a825", Network:"#42a5f5", Defence:"#43a047", Cloud:"#00acc1", Forensics:"#a1887f", Governance:"#ec407a"};
+const TOPIC = {"How to answer every question": "Basics", "CIA triad": "Basics", "Cybersecurity": "Basics", "Cyber threat": "Basics", "SOC": "Basics", "Security analyst": "Basics", "Incident responder": "Basics", "Network security engineer": "Basics", "Responsible disclosure": "Basics", "Evidence-based investigation": "Basics", "No-blame culture": "Basics", "Data breach": "Basics", "IoT": "Basics", "5 kinds of malware": "Attacks", "NotPetya (2017)": "Attacks", "Malware": "Attacks", "Virus": "Attacks", "Worm": "Attacks", "Trojan horse": "Attacks", "Ransomware": "Attacks", "Spyware": "Attacks", "Keylogger": "Attacks", "Malware lifecycle": "Attacks", "Why attackers do it": "Attacks", "WannaCry (2017)": "Attacks", "Stuxnet (2010)": "Attacks", "Social engineering": "Attacks", "Psychological triggers": "Attacks", "Phishing": "Attacks", "Spear phishing": "Attacks", "Vishing": "Attacks", "Smishing": "Attacks", "Pretexting": "Attacks", "Baiting": "Attacks", "Brute force attack": "Attacks", "Dictionary attack": "Attacks", "Credential stuffing": "Attacks", "Stop – Think – Verify": "Attacks", "SQL injection": "Attacks", "Cross-site scripting (XSS)": "Attacks", "Mirai botnet (2016)": "Attacks", "Cryptojacking": "Attacks", "LOLBins": "Attacks", "Eavesdropping": "Attacks", "Man-in-the-middle": "Attacks", "Evil twin": "Attacks", "Rogue access point": "Attacks", "4 goals of cryptography": "Crypto", "Cryptography": "Crypto", "Plaintext vs ciphertext": "Crypto", "Non-repudiation": "Crypto", "Symmetric encryption": "Crypto", "Asymmetric encryption": "Crypto", "AES": "Crypto", "RSA": "Crypto", "Hashing": "Crypto", "MD5": "Crypto", "SHA-256": "Crypto", "Rainbow table": "Crypto", "Salting": "Crypto", "Digital signature": "Crypto", "e-Signature": "Crypto", "PKI": "Crypto", "Certificate Authority (CA)": "Crypto", "Digital certificate": "Crypto", "3 ways to control access": "Access", "3 ways to prove it's you": "Access", "Access control": "Access", "Authentication": "Access", "Authorisation": "Access", "MFA": "Access", "SSO": "Access", "Least privilege": "Access", "Need-to-know": "Access", "Joiner / Mover / Leaver": "Access", "DAC": "Access", "MAC": "Access", "RBAC": "Access", "Defence-in-depth": "Access", "Mantrap": "Access", "NAC": "Access", "Zero Trust": "Access", "3 network protectors": "Network", "Wi-Fi locks, old to new": "Network", "Network security": "Network", "OSI model": "Network", "DMZ": "Network", "Trust zone": "Network", "Firewall": "Network", "Reject vs drop": "Network", "Packet filtering firewall": "Network", "Stateful firewall": "Network", "IDS": "Network", "IPS": "Network", "VPN": "Network", "WAF": "Network", "Network segmentation": "Network", "WEP": "Network", "WPA2": "Network", "WPA3": "Network", "Personal vs Enterprise Wi-Fi": "Network", "WPS": "Network", "3 security check-ups": "Defence", "4 steps of handling an attack": "Defence", "Stop it, remove it, restore it": "Defence", "Security assessment": "Defence", "Vulnerability assessment": "Defence", "Penetration test": "Defence", "Security audit": "Defence", "Black box testing": "Defence", "White box testing": "Defence", "Nmap": "Defence", "Endpoint": "Defence", "Workstation hardening": "Defence", "EDR": "Defence", "XDR": "Defence", "Telemetry": "Defence", "MTTD / MTTR": "Defence", "Dwell time": "Defence", "False positive": "Defence", "Patch management": "Defence", "CVSS": "Defence", "CVE": "Defence", "MDM": "Defence", "BYOD": "Defence", "Log": "Defence", "SIEM": "Defence", "SOAR": "Defence", "Security event": "Defence", "Security incident": "Defence", "Preparation": "Defence", "Detection & Analysis": "Defence", "Containment, Eradication & Recovery": "Defence", "Post-incident activity": "Defence", "Post-incident report": "Defence", "Phishing simulation": "Defence", "3 cloud types": "Cloud", "Cloud computing": "Cloud", "IaaS": "Cloud", "PaaS": "Cloud", "SaaS": "Cloud", "Shared responsibility": "Cloud", "Misconfiguration": "Cloud", "Multi-tenancy": "Cloud", "Virtual machine (VM)": "Cloud", "Container": "Cloud", "Digital forensics": "Forensics", "Forensic steps": "Forensics", "Imaging": "Forensics", "Write blocker": "Forensics", "Chain of custody": "Forensics", "File carving": "Forensics", "Magic number": "Forensics", "Live RAM analysis": "Forensics", "USBSTOR": "Forensics", "Shellbags": "Forensics", "NIST CSF 5 steps": "Governance", "4 ways to deal with a risk": "Governance", "Disaster Recovery (DR)": "Governance", "Business Continuity Plan (BCP)": "Governance", "Security governance": "Governance", "Policy": "Governance", "Standard": "Governance", "Procedure (SOP)": "Governance", "Guideline": "Governance", "ISO 27001": "Governance", "ISMS": "Governance", "NIST CSF": "Governance", "Compliance": "Governance", "GDPR": "Governance", "GDPR six rights": "Governance", "PDPA": "Governance", "Risk": "Governance", "Asset": "Governance", "Threat": "Governance", "Vulnerability": "Governance", "Risk level": "Governance", "Avoid a risk": "Governance", "Reduce a risk": "Governance", "Transfer a risk": "Governance", "Accept a risk": "Governance", "Personal data": "Governance", "Privacy": "Governance"};
+function chips(){
+  const list = Object.entries(JG).map(([k, c]) => [k, k, c]);
+  return `<button data-nf="all" style="--c:#ffffff80" aria-pressed="${N.f === "all"}">All</button>` + list.map(([k, n, c]) => `<button data-nf="${k}" style="--c:${c}" aria-pressed="${N.f === k}">${esc(n)}</button>`).join("");
+}
 function notes(){
   $("view").innerHTML = `
     <div class="modes"><button data-m="quiz" aria-pressed="false">Quiz game</button><button data-m="flip" aria-pressed="false">Flip cards</button><button data-m="notes" aria-pressed="true">Notes</button></div>
     <p class="sub">All the technical words explained in plain English. Search for any word you don't get.</p>
     <input class="search" id="nq" type="search" placeholder="Search, e.g. packet, hash, port…" value="${esc(N.q)}" aria-label="Search notes">
     <div class="ntabs"><button data-n="jargon" aria-pressed="${N.tab==="jargon"}">Jargon buster (${JARGON.length})</button><button data-n="terms" aria-pressed="${N.tab==="terms"}">Exam terms (${C.length})</button></div>
-    <div id="nlist"></div>`;
+    <div class="nlayout"><div class="chips" role="group" aria-label="Filter by topic">${chips()}</div><div id="nlist"></div></div>`;
   notesList();
   const inp = $("nq");
   inp.addEventListener("input", () => { N.q = inp.value; notesList(); });
@@ -1002,16 +1020,16 @@ function notesList(){
   const q = N.q.trim().toLowerCase(), hit = (...a) => !q || a.join(" ").toLowerCase().includes(q);
   let html = "", last = "";
   if (N.tab === "jargon") {
-    JARGON.filter(j => hit(j[1], j[2], j[3])).forEach(j => {
-      if (j[0] !== last) { html += `<h3 class="ngroup">${esc(j[0])}</h3>`; last = j[0]; }
-      html += `<div class="note"><b>${esc(j[1])}</b><p>${esc(j[2])}</p>${j[3] ? `<em>Think of it like: ${esc(j[3])}</em>` : ""}</div>`;
+    JARGON.filter(j => (N.f === "all" || j[0] === N.f) && hit(j[1], j[2], j[3])).forEach(j => {
+      if (j[0] !== last) { html += `<h3 class="ngroup" style="--c:${JG[j[0]]};color:${JG[j[0]]}">${esc(j[0])}</h3>`; last = j[0]; }
+      html += `<div class="note" style="--c:${JG[j[0]]}"><b>${esc(j[1])}</b><p>${esc(j[2])}</p>${j[3] ? `<em>Think of it like: ${esc(j[3])}</em>` : ""}</div>`;
     });
   } else {
-    WORLDS.filter(w => w.id !== "all").forEach(w => {
-      const cs = pool(w.id).filter(c => hit(c[2], FULL[c[2]] || "", c[3], MED[c.i], HARD[c.i][0]));
+    Object.keys(JG).filter(g => N.f === "all" || g === N.f).forEach(g => {
+      const cs = C.filter(c => TOPIC[c[2]] === g && hit(c[2], FULL[c[2]] || "", c[3], MED[c.i], HARD[c.i][0]));
       if (!cs.length) return;
-      html += `<h3 class="ngroup" style="color:${w.c}">${esc(w.name)}</h3>`;
-      html += cs.map(c => `<div class="note" style="--c:${w.c}"><b>${esc(c[2])}</b>${fullOf(c)}
+      html += `<h3 class="ngroup" style="--c:${JG[g]};color:${JG[g]}">${esc(g)}</h3>`;
+      html += cs.map(c => `<div class="note" style="--c:${JG[g]}"><b>${esc(c[2])}</b>${fullOf(c)}
         <p><span class="lbl">Plain</span>${esc(c[3])}</p>
         <p><span class="lbl">Exam wording</span>${esc(HARD[c.i][0])}</p>
         ${HARD[c.i][1] || c[4] ? `<em>Example: ${esc(HARD[c.i][1] || c[4])}</em>` : ""}</div>`).join("");
@@ -1037,6 +1055,7 @@ document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.m) { S.mode = t.dataset.m; save(); home(); }
   else if (t.dataset.n) { N.tab = t.dataset.n; notes(); }
+  else if (t.dataset.nf) { N.f = t.dataset.nf; notes(); }
   else if (t.dataset.l) { S.lvl = t.dataset.l; save(); home(); }
   else if (t.dataset.w) { S.mode === "quiz" ? start(t.dataset.w) : flipStart(t.dataset.w); }
   else if (t.dataset.o) answer(+t.dataset.o);
