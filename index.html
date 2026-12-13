@@ -50,13 +50,13 @@ p.sub{color:var(--soft);margin:6px 0 16px}
 .timer div{height:100%;background:var(--yel);width:100%}
 .q{background:var(--panel);color:var(--pink);border-radius:20px;padding:clamp(20px,4vw,34px);border-top:10px solid var(--c);box-shadow:0 8px 0 rgba(0,0,0,.2)}
 .q .meta{display:flex;justify-content:space-between;font-weight:600;font-size:14px;color:var(--c)}
-.q .prompt{font:600 clamp(24px,4.6vw,38px)/1.15 Fredoka,sans-serif;margin:10px 0 4px}
-.q .prompt.long{font:500 clamp(18px,2.6vw,22px)/1.45 Inter,sans-serif}
-.q .ask{color:#6b8790;font-size:14px;margin:0}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.q .prompt{font:600 clamp(24px,4.6vw,38px)/1.15 Fredoka,sans-serif;margin:14px 0 6px}
+.q .prompt.long{font:500 clamp(19px,2.6vw,23px)/1.55 Inter,sans-serif;padding:14px 18px;border-radius:14px;background:rgba(127,127,127,.08)}
+.q .ask{color:#6b8790;font-size:15px;font-weight:600;margin:14px 0 0}
+.opts{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
 @media(max-width:620px){.opts{grid-template-columns:minmax(0,1fr)}}
-.opt{min-height:64px;border:0;border-radius:14px;padding:12px 16px;background:#fff;color:#18323a;font:500 16px/1.35 Inter,sans-serif;text-align:left;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.25);display:flex;gap:12px;align-items:center}
-.opt kbd{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:700 15px Fredoka,sans-serif;background:var(--c);color:#fff}
+.opt{min-height:64px;border:2px solid rgba(24,50,58,.12);border-radius:14px;padding:16px 20px;background:#fff;color:#18323a;font:500 17px/1.5 Inter,sans-serif;text-align:left;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.25);display:flex;gap:16px;align-items:center}
+.opt kbd{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font:700 15px Fredoka,sans-serif;background:var(--c);color:#fff}
 .opt.ok{background:var(--ok);color:#fff}.opt.bad{background:var(--bad);color:#fff;animation:shake .35s}
 .opt.dim{opacity:.45}
 .opt:disabled{cursor:default}
