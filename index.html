@@ -280,6 +280,13 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 .verdict{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}@media (max-width:600px){.verdict{grid-template-columns:1fr}}
 .verdict div{background:var(--panel2);border-radius:14px;padding:10px 14px}
 .both{margin-top:12px}.both span{display:inline-block;background:#f8e1d6;border-radius:12px;padding:3px 10px;margin:3px 4px 0 0}
+/* ---- pick all that fit ---- */
+.pickall{display:inline-block;margin-left:6px;background:var(--yel);color:#4a2a10;border-radius:10px;padding:1px 10px;font-size:14px}
+.opt.sel{border-color:var(--c);background:#fff1d6;box-shadow:0 0 0 2px var(--c),0 4px 0 #cdb48c}
+.opt.sel kbd{background:var(--ok)}
+.opt.ok.missed{outline:3px dashed var(--yel);outline-offset:2px}
+.checkbtn{display:block;width:100%;margin-top:16px}
+.checkbtn:disabled{opacity:.5;cursor:default}
 </style>
 </head>
 <body>
@@ -1486,8 +1493,10 @@ function dashStart(id){
     <div class="btns" style="margin-top:12px"><button class="btn" id="dGo">Start the dash</button></div></div>`;
 }
 function dashNext(){
-  const c = DQ.cards[Math.floor(Math.random() * DQ.cards.length)], truth = Math.random() < .5;
-  const m = truth ? mean(c) : mean(tricky(c, false)[Math.floor(Math.random() * 2)]);
+  const c = DQ.cards[Math.floor(Math.random() * DQ.cards.length)]; let truth = Math.random() < .5;
+  const wrongs = tricky(c, false).filter(o => !isKind(c, o) && !isKind(o, c));
+  const m = truth || !wrongs.length ? mean(c) : mean(wrongs[Math.floor(Math.random() * Math.min(2, wrongs.length))]);
+  if (!truth && !wrongs.length) truth = true;
   DQ.cur = {c, truth}; $("stmt").className = "stmt"; $("stmt").innerHTML = `<b>${esc(c[2])}</b> means: ${esc(m)}`;
 }
 function dashGo(){
@@ -1814,6 +1823,19 @@ const TELL = {
 };
 const LG = {}; LOOKALIKE.forEach((g, k) => g.forEach(t => (LG[t] = LG[t] || []).push(k)));
 const words = t => new Set(String(t).toLowerCase().match(/[a-z0-9]{3,}/g) || []);
+const KIND = {   // child → the broader group it belongs to; if both are options, both answers fit
+  "AES": ["Symmetric encryption"], "RSA": ["Asymmetric encryption"], "MD5": ["Hashing"], "SHA-256": ["Hashing"],
+  "Virus": ["Malware"], "Worm": ["Malware"], "Trojan horse": ["Malware"], "Ransomware": ["Malware"], "Spyware": ["Malware"], "Keylogger": ["Spyware"],
+  "Phishing": ["Social engineering"], "Spear phishing": ["Phishing"], "Vishing": ["Phishing"], "Smishing": ["Phishing"], "Pretexting": ["Social engineering"], "Baiting": ["Social engineering"],
+  "Dictionary attack": ["Brute force attack"], "Evil twin": ["Rogue access point"],
+  "Packet filtering firewall": ["Firewall"], "Stateful firewall": ["Firewall"], "WAF": ["Firewall"],
+  "IaaS": ["Cloud computing"], "PaaS": ["Cloud computing"], "SaaS": ["Cloud computing"],
+  "DAC": ["Access control"], "MAC": ["Access control"], "RBAC": ["Access control"], "MFA": ["Authentication"],
+  "Vulnerability assessment": ["Security assessment"], "Penetration test": ["Security assessment"], "Security audit": ["Security assessment"],
+  "Data breach": ["Security incident"], "Security incident": ["Security event"], "DMZ": ["Network segmentation"],
+};
+// is `o` a broader group that `q` belongs to (directly or further up)?
+const isKind = (q, o, seen = new Set()) => (KIND[typeof q === "string" ? q : q[2]] || []).some(t => !seen.has(t) && (seen.add(t), t === o[2] || isKind(t, o, seen)));
 function tricky(q, flip){
   const text = c => flip ? c[2] : mean(c), qw = words(text(q) + " " + q[2]), qg = LG[q[2]] || [];
   const seen = new Set([text(q)]);
@@ -1833,7 +1855,8 @@ function ask(){
   const q = G.qs[G.i], flip = Math.random() < .5;   // half the time show the meaning and ask for the term
   const others = tricky(q, flip);
   const opts = shuffle([q, ...others]);
-  G.cur = {q, flip, opts, t: G.time || 10, done: false};
+  const fits = opts.filter(o => o === q || isKind(q, o)), multi = fits.length > 1;
+  G.cur = {q, flip, opts, fits, multi, sel: new Set(), t: G.time || 10, done: false};
   const prompt = flip ? mean(q) : q[2];
   $("view").innerHTML = `
     <div class="hud"><button class="back" id="quit">← Worlds</button><span class="combo" id="combo"></span>${G.cosy ? `<span class="cosy">☕ Cosy mode</span>` : `<span class="hearts">${[0,1,2].map(k => `<span class="heart ${k < G.lives ? "" : "off"}">♥</span>`).join("")}</span>`}<span class="score" id="score">${G.score}</span></div>
@@ -1842,8 +1865,9 @@ function ask(){
     <div class="q" style="--c:${G.c}">
       <div class="meta"><span>${esc(q[1])} · ${S.lvl[0].toUpperCase() + S.lvl.slice(1)}</span><span>Question ${G.i + 1} of ${G.qs.length}</span></div>
       <p class="prompt ${flip ? "long" : ""}">${esc(prompt)}</p>${flip ? "" : fullOf(q)}
-      <p class="ask">${flip ? "Which term matches this meaning?" : "What does this mean?"}</p>
-      <div class="opts" style="--c:${G.c}">${opts.map((o, k) => `<button class="opt" data-o="${k}"><kbd>${"ABCD"[k]}</kbd><span>${esc(flip ? o[2] : mean(o))}</span></button>`).join("")}</div>
+      <p class="ask">${multi ? `${flip ? "Which terms fit this meaning?" : "Which meanings fit?"} <b class="pickall">Pick all that fit (${fits.length})</b>` : flip ? "Which term matches this meaning?" : "What does this mean?"}</p>
+      <div class="opts ${multi ? "multi" : ""}" style="--c:${G.c}">${opts.map((o, k) => `<button class="opt" data-o="${k}" ${multi ? 'aria-pressed="false"' : ""}><kbd>${"ABCD"[k]}</kbd><span>${esc(flip ? o[2] : mean(o))}</span></button>`).join("")}</div>
+      ${multi ? `<button class="btn checkbtn" id="check" disabled>Check answer</button>` : ""}
     </div>`;
   B.mount();
   if (G.combo >= 2) { const el = $("combo"); el.textContent = `Combo ×${Math.min(G.combo, 5)}`; el.classList.add("show"); }
@@ -1854,11 +1878,21 @@ function ask(){
     if (left <= 0) answer(-1);
   }, 100);
 }
+function pick(k){
+  const cur = G.cur; if (!cur || cur.done) return;
+  if (!cur.multi) return answer(k);
+  const b = document.querySelectorAll(".opt")[k]; if (!b) return;
+  cur.sel.has(k) ? cur.sel.delete(k) : cur.sel.add(k);
+  const on = cur.sel.has(k); b.classList.toggle("sel", on); b.setAttribute("aria-pressed", on); b.querySelector("kbd").textContent = on ? "✓" : "ABCD"[k];
+  $("check").disabled = !cur.sel.size; sfx.flip();
+}
 function answer(k){
   const cur = G.cur; if (!cur || cur.done) return; cur.done = true; clearInterval(G.tick);
-  const ok = k >= 0 && cur.opts[k] === cur.q;
-  const right = cur.opts.indexOf(cur.q); H.answer(cur.q, G.id, ok);
-  document.querySelectorAll(".opt").forEach((b, n) => { b.disabled = true; if (n === right) b.classList.add("ok"); else if (n === k) b.classList.add("bad"); else b.classList.add("dim"); });
+  const picked = cur.multi ? (k === -1 ? [] : [...cur.sel]) : k >= 0 ? [k] : [];
+  const fitIdx = cur.opts.map((o, n) => cur.fits.includes(o) ? n : -1).filter(n => n >= 0);
+  const ok = picked.length === fitIdx.length && picked.every(n => fitIdx.includes(n));
+  H.answer(cur.q, G.id, ok); $("check")?.remove();
+  document.querySelectorAll(".opt").forEach((b, n) => { b.disabled = true; if (fitIdx.includes(n)) b.classList.add("ok", ...(cur.multi && !picked.includes(n) ? ["missed"] : [])); else if (picked.includes(n)) b.classList.add("bad"); else b.classList.add("dim"); });
   if (ok) {
     G.combo++; G.right++; G.best = Math.max(G.best, G.combo);
     G.crit = Math.random() < .2;   // critical hit: bonus points, same damage
@@ -1872,13 +1906,16 @@ function answer(k){
   G.i++;
   if (ok) { const sp = G.combo % 3 === 0, dead = B.strike(sp, G.crit); G.wait = setTimeout(ask, dead ? 2300 : sp ? 1700 : 1250); return; }
   const box = document.createElement("div"); box.className = "learn";
-  const q = cur.q, p = k >= 0 ? cur.opts[k] : null;
+  const q = cur.q, wrong = picked.filter(n => !fitIdx.includes(n)).map(n => cur.opts[n]), p = wrong[0] || null;
+  const alsoFit = cur.fits.filter(o => o !== q), missed = fitIdx.filter(n => !picked.includes(n)).map(n => cur.opts[n]);
   const name = c => `<b>${esc(c[2])}</b>${FULL[c[2]] ? ` <small style="color:var(--muted)">(${esc(FULL[c[2]])})</small>` : ""}`;
   let html = "";
-  if (!p) html += `<div class="why"><span class="tag x">Time's up</span><p>No answer picked.</p></div>`;
+  if (!picked.length) html += `<div class="why"><span class="tag x">Time's up</span><p>No answer picked.</p></div>`;
+  else if (!p) html += `<div class="why"><span class="tag x">Not quite</span><p>You found ${picked.length} of ${fitIdx.length}. You missed ${missed.map(name).join(" and ")}.</p></div>`;
   else if (cur.flip) html += `<div class="why"><span class="tag x">Why your pick is wrong</span><p>You picked ${name(p)}. That means: ${esc(mean(p))}</p><p style="margin-top:6px">It doesn't match the description in the question.</p></div>`;
   else html += `<div class="why"><span class="tag x">Why your pick is wrong</span><p>The meaning you picked describes ${name(p)}, not ${esc(q[2])}.</p></div>`;
   html += `<div class="why"><span class="tag v">Why the answer is right</span><p>${name(q)} = ${esc(mean(q))}</p>${ex(q) ? `<span>${exLabel()}: ${esc(ex(q))}</span>` : ""}</div>`;
+  if (alsoFit.length) html += `<div class="why"><span class="tag v">Why more than one fits</span>${alsoFit.map(o => `<p><b>${esc(q[2])}</b> is a kind of <b>${esc(o[2])}</b>, so ${esc(o[2])} fits too.</p>`).join("")}</div>`;
   if (p && (TELL[p[2]] || TELL[q[2]])) html += `<div class="why"><span class="tag t">Tell them apart</span><p><b>${esc(q[2])}</b> → ${esc(TELL[q[2]] || mean(q))}</p><p><b>${esc(p[2])}</b> → ${esc(TELL[p[2]] || mean(p))}</p></div>`;
   box.innerHTML = html + `<button class="btn" id="next">Next</button>`;
   document.querySelector(".q").appendChild(box); $("next").focus({preventScroll: true});
@@ -1989,7 +2026,8 @@ document.addEventListener("click", e => {
   else if (t.dataset.nf) { N.f = t.dataset.nf; notes(); }
   else if (t.dataset.l) { S.lvl = t.dataset.l; save(); home(); }
   else if (t.dataset.w) { ({quiz: start, flip: flipStart, match: matchStart, dash: dashStart}[S.mode] || start)(t.dataset.w); }
-  else if (t.dataset.o) answer(+t.dataset.o);
+  else if (t.dataset.o) pick(+t.dataset.o);
+  else if (t.id === "check") answer(-2);
   else if (t.id === "quit" || t.id === "home") { clearInterval(DQ.timer); DQ.timer = null; DQ.on = false; home(); }
   else if (t.id === "again") G.id === "practice" ? practise() : start(G.id);
   else if (t.id === "retry") retryMisses();
@@ -2002,7 +2040,8 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape" && $("camp")) return FUN.closeCamp(false);
   if (DQ.on && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); return dashAnswer(e.key === "ArrowRight"); }
   const k = "abcd".indexOf(e.key.toLowerCase());
-  if (k >= 0 && document.querySelector(".opt")) answer(k);
+  if (e.key === "Enter" && $("check") && !$("check").disabled) { e.preventDefault(); return answer(-2); }
+  if (k >= 0 && document.querySelector(".opt")) pick(k);
   else if (e.key === " " && $("card")) { e.preventDefault(); $("card").click(); }
 });
 home();
