@@ -164,13 +164,76 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 .hero small{display:block;color:var(--muted);font-size:13px;line-height:1.35;min-height:36px}
 .hero .hsp{display:inline-block;margin-top:6px;font-size:12px;background:var(--pink);color:var(--panel);border-radius:10px;padding:2px 9px}
 @media (max-width:700px){.heroes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ---- fun ---- */
+.topr{display:flex;gap:10px;align-items:center}
+.sndbtn{width:44px;height:44px;border-radius:50%;border:2px solid rgba(246,234,214,.35);background:rgba(255,255,255,.08);font-size:20px;cursor:pointer}
+.funbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+.streak{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.streak span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:var(--soft);font:600 12px var(--head)}
+.streak span.on{background:#ffd27a;font-size:16px}
+.streak b{margin-left:6px;color:var(--yel);font:600 15px var(--head)}
+.bookbtn{min-height:38px;border-radius:19px;border:2px solid var(--yel);background:none;color:var(--ink);font:700 14px var(--head);padding:0 14px;cursor:pointer}
+.book{background:var(--panel);color:var(--pink);border-radius:16px;padding:14px 12px 26px;margin:8px 0;box-shadow:inset 0 0 0 2px var(--line)}
+.stickers{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:22px 8px}
+.st{width:min(100%,62px);aspect-ratio:1;justify-self:center;border-radius:50%;display:grid;place-items:center;font-size:26px;background:#e2cfae;color:#b89c74;position:relative}
+.st small{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:84px;margin-top:3px;font-size:10px;line-height:1.2;color:var(--muted);text-align:center}
+.st.got{background:radial-gradient(circle at 35% 30%,#fff3cf,#f2b544);box-shadow:0 3px 0 #c98f1d}
+@media (max-width:700px){.stickers{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 8px}}
+.energy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.en{border:2px solid var(--line);background:var(--panel);color:var(--pink);border-radius:16px;padding:10px 12px;text-align:left;cursor:pointer;font:inherit;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.en[aria-pressed=true]{border-color:var(--yel);background:#fff4dc;box-shadow:0 0 0 3px rgba(242,181,68,.55),0 5px 0 rgba(0,0,0,.25)}
+.en .ic{font-size:26px;float:right}.en b{display:block;font:700 18px var(--head)}.en small{color:var(--muted)}
+.en ul{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.4}
+@media (max-width:640px){.energy{grid-template-columns:1fr}.en ul{display:none}}
+.cosy{font:700 15px var(--head);background:#ffd27a;color:var(--pink);border-radius:14px;padding:4px 12px}
+.float.critf{color:#ffcf3f;font-size:52px;-webkit-text-stroke:2px #7a3f1d}
+.ba-crit{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font:900 40px var(--head);color:#ffcf3f;-webkit-text-stroke:2px #7a3f1d;text-shadow:0 4px 0 #7a3f1d;z-index:6;animation:critp .9s forwards;pointer-events:none;white-space:nowrap}
+@keyframes critp{0%{transform:translate(-50%,-50%) scale(.3) rotate(-8deg)}25%{transform:translate(-50%,-50%) scale(1.15) rotate(-4deg)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%)}}
+.ba-bubble{position:absolute;right:4%;top:8px;max-width:52%;background:#fff;border:2px solid var(--pink);border-radius:14px;padding:6px 10px;font:italic 14px/1.35 var(--head);color:var(--pink);z-index:4;animation:pop .25s}
+.ba-bubble::after{content:"";position:absolute;bottom:-11px;right:34px;border:9px solid transparent;border-top-color:var(--pink);border-bottom:0}
+.ba-chest{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font-size:54px;cursor:pointer;z-index:4;border:0;background:none;padding:0;animation:chestdrop .6s cubic-bezier(.3,1.6,.5,1),chestwiggle 1.2s .8s ease-in-out infinite}
+.ba-chest:hover{filter:drop-shadow(0 0 12px rgba(255,200,60,.9))}
+@keyframes chestdrop{from{transform:translate(-50%,-200px)}}
+@keyframes chestwiggle{0%,100%{transform:translateX(-50%) rotate(0)}25%{transform:translateX(-50%) rotate(-6deg)}75%{transform:translateX(-50%) rotate(6deg)}}
+.loot{margin:12px 0 0;background:#fff4dc;border:2px dashed var(--yel);border-radius:14px;padding:10px 14px;text-align:left;animation:pop .3s}
+.loot span{display:block;color:var(--muted);margin-top:4px}
+.conf{position:fixed;width:10px;height:14px;top:-20px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--pink);color:var(--panel);padding:10px 18px;border-radius:20px;font:700 15px var(--head);z-index:100;animation:pop .3s}
+.camp{position:fixed;inset:0;background:rgba(20,14,10,.75);display:grid;place-items:center;z-index:90;padding:16px}
+.campc{background:var(--panel);color:var(--pink);border-radius:22px;padding:26px;max-width:440px;text-align:center;box-shadow:inset 0 0 0 2px var(--line)}
+.campc .soft,.mini .soft{color:var(--muted)}
+.breath{width:130px;height:130px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle,#ffd27a,#f2a03d 60%,#c0692b);display:grid;place-items:center;font:700 15px var(--head);color:#4a2a10;animation:breathe 12s ease-in-out infinite;box-shadow:0 0 30px rgba(242,160,61,.6)}
+@keyframes breathe{0%,100%{transform:scale(.7)}33%,50%{transform:scale(1)}}
+.mini{background:var(--panel);color:var(--pink);border-radius:20px;padding:clamp(18px,3vw,28px);border-top:10px solid var(--c);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 0 0 2px var(--line)}
+.mini h2{color:var(--c)}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+@media (max-width:640px){.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{position:relative;min-height:118px;perspective:600px;cursor:pointer;border:0;background:none;padding:0}
+.tile .in{position:absolute;inset:0;transition:transform .35s;transform-style:preserve-3d}
+.tile.open .in,.tile.done .in{transform:rotateY(180deg)}
+.tile .f,.tile .bk{position:absolute;inset:0;border-radius:12px;display:grid;place-items:center;padding:8px;backface-visibility:hidden;text-align:center;overflow:auto}
+.tile .f{background:var(--pink) repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 8px,transparent 8px 16px);color:var(--yel);font-size:28px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.tile .bk{background:#fffaf0;border:2px solid var(--line);transform:rotateY(180deg);font-size:13px;line-height:1.3;color:var(--pink)}
+.tile .bk.term{font:700 16px var(--head);color:#7a3f1d}
+.tile.done .bk{background:#e3f1d9;border-color:var(--ok)}
+.tile.bad .bk{background:#f8e1d6;border-color:var(--bad)}
+.mini-end{margin-top:16px;padding:18px;box-shadow:inset 0 0 0 2px var(--line)}
+.dash{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin-top:10px}
+.stmt{min-height:120px;background:#fffaf0;border:2px solid var(--line);border-radius:14px;padding:16px 18px;font-size:19px;transition:background .2s}
+.stmt b{color:#7a3f1d}.stmt.yes{background:#e3f1d9}.stmt.no{background:#f8e1d6}
+.dclock{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:700 28px var(--head);background:conic-gradient(var(--yel) var(--p,100%),#e2cfae 0);box-shadow:inset 0 0 0 8px var(--panel)}
+.flames{font-size:18px;min-height:30px;margin-top:8px}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.tf .btn{min-height:58px;font-size:19px}.tf .btn.bad{background:var(--bad);color:#fff}.tf .btn.good{background:var(--ok);color:#fff}
+@media (max-width:560px){.dash{grid-template-columns:1fr}.dclock{justify-self:center}}
 </style>
 </head>
 <body>
 <div class="wrap" id="app">
   <div class="top">
     <h1>Cyber <span>Quest</span></h1>
-    <div class="lvl" id="lvl"></div>
+    <div class="topr"><button class="sndbtn" id="sndBtn" aria-label="Sound on or off"></button><div class="lvl" id="lvl"></div></div>
   </div>
   <div id="view"></div>
 </div>
@@ -948,7 +1011,7 @@ const ROUND = 12, BOSS = 20, TIME = 15, KEY = "cyberQuest.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const W = Object.fromEntries(WORLDS.map(w => [w.id, w]));
-let S = {xp:0, best:{}, stars:{}, mode:"quiz", lvl:"easy"};
+let S = {xp:0, best:{}, stars:{}, mode:"quiz", lvl:"easy", energy:"mid", sound:true, stickers:{}, days:[]};
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -966,13 +1029,15 @@ function home(){
   level();
   if (S.mode === "notes") return notes();
   $("view").innerHTML = `
-    <div class="modes"><button data-m="quiz" aria-pressed="${S.mode==="quiz"}">Quiz game</button><button data-m="flip" aria-pressed="${S.mode==="flip"}">Flip cards</button><button data-m="notes" aria-pressed="${S.mode==="notes"}">Notes</button></div>
+    <div class="modes"><button data-m="quiz" aria-pressed="${S.mode==="quiz"}">Quiz game</button><button data-m="flip" aria-pressed="${S.mode==="flip"}">Flip cards</button><button data-m="match" aria-pressed="${S.mode==="match"}">Match pairs</button><button data-m="dash" aria-pressed="${S.mode==="dash"}">True or False</button><button data-m="notes" aria-pressed="${S.mode==="notes"}">Notes</button></div>
+    ${FUN.barHtml()}
     <div class="modes lv"><span>Explanations:</span>${[["easy","Easy"],["medium","Medium"],["hard","Hard"]].map(([k,n]) => `<button data-l="${k}" aria-pressed="${S.lvl===k}">${n}${k==="easy"?"":" ×"+PTS[k]}</button>`).join("")}</div>
     <p class="sub">${{easy:"Easy: plain everyday words.",medium:"Medium: plain words plus the key technical terms.",hard:"Hard: full technical definitions, like the exam marking scheme."}[S.lvl]}</p>
-    <p class="sub">${S.mode === "quiz" ? `Pick a world. ${ROUND} questions (Boss level: ${BOSS}), ${TIME} seconds each, 3 lives. Your hero fights the Dragon: every right answer is an attack, 3 in a row is a double-damage special, and a wrong answer lets the Dragon breathe fire. You'll see why your pick was wrong.` : "Pick a world. Tap the card to flip it, then say if you knew it. Misses come back."}</p>
+    <p class="sub">${S.mode === "quiz" ? `Pick your energy, your hero and a world. Your hero fights the Dragon: every right answer is an attack, 3 in a row is a double-damage special, and a wrong answer lets the Dragon breathe fire. You'll see why your pick was wrong.` : {flip: "Pick a world. Tap the card to flip it, then say if you knew it. Misses come back.", match: "Pick a world. Flip two cards to match a term with its meaning. Relaxed: no timer, no losing.", dash: "Pick a world. 30 seconds of true or false: one tap per answer, streaks light the flames."}[S.mode]}</p>
+    ${S.mode === "quiz" ? FUN.energyHtml() : ""}
     ${S.mode === "quiz" ? `<h3 class="pickh">Choose your hero</h3><div class="heroes" id="heroPick"></div>` : ""}
     <div class="worlds">${WORLDS.map(w => `<button class="world" style="--c:${w.c}" data-w="${w.id}"><h3>${w.name}</h3><small>${w.sub} · ${pool(w.id).length} cards</small>${S.mode === "quiz" ? `<span class="best">${S.best[w.id] ? "Best " + S.best[w.id] : "Not played"}</span><span class="stars">${starsHtml(S.stars[w.id] || 0)}</span>` : ""}</button>`).join("")}</div>`;
-  B.picker();
+  B.picker(); $("sndBtn").textContent = S.sound === false ? "🔇" : "🔊";
 }
 
 // ---------------- battle: your hero vs Monster Dragon ----------------
@@ -1095,6 +1160,11 @@ B.play = (a, anim, {ms = 110, loop = false, hold = false, onFrame, done} = {}) =
 };
 B.idle = a => B.play(a, "idle", {ms: 170, loop: true});
 B.cheer = a => { B.play(a, "victory", {ms: 170, loop: true}); if (a.kind === "m" || a.kind === "e") a.classList.add("ba-cheer"); };
+B.bubble = t => { const g = B.el && B.el.querySelector(".ba-ground"); if (!g || !g.isConnected) return; g.querySelector(".ba-bubble")?.remove(); const b = document.createElement("div"); b.className = "ba-bubble"; b.textContent = t; g.appendChild(b); setTimeout(() => b.remove(), 2800); };
+B.pickOne = a => a[Math.floor(Math.random() * a.length)];
+B.TAUNT = ["Rawr! Close one, but my scales stay shiny.", "Ha! Even dragons mix those two up sometimes.", "Phew, toasty! Read the explanation, then come back swinging.", "Missed me! Have a sip of water and try again.", "Hehe. You'll get me next time, hero."];
+B.OUCH = ["Ow! Who taught you that?!", "Okay, okay, you know your stuff!", "Hey! That actually hurt!", "Not the tail!"];
+B.COSY = ["*yawn* You woke me up… no harm done.", "Zzz… huh? Wrong one, but I'm too sleepy to fight.", "Five more minutes… try that one again later."];
 B.say = t => { const el = B.el && B.el.querySelector(".ba-say"); if (el) el.textContent = t; };
 B.hud = () => {
   if (!B.el) return;
@@ -1142,7 +1212,7 @@ B.enter = () => {
   B.later(() => { [B.K, B.D].forEach(a => { a.mover.style.transition = ""; B.idle(a); }); B.say("Answer right to attack!"); }, 1350);
 };
 // Hero attacks. Returns true if the Dragon is defeated.
-B.strike = special => {
+B.strike = (special, crit) => {
   const h = B.HEROES[B.who], dmg = special ? 2 : 1; B.hp -= dmg; const dead = B.hp <= 0;
   B.say(dead ? "Final blow!" : special ? `Special: ${h.sp}! Double damage!` : `Correct! The ${h.name} attacks.`);
   if (!B.K) { B.hud(); return dead; }
@@ -1172,7 +1242,9 @@ B.strike = special => {
   }
   function hit(){
     B.hud(); B.pop("-" + dmg, D);
-    if (special) { g.classList.remove("quake"); void g.offsetWidth; g.classList.add("quake"); }
+    if (special || crit) { g.classList.remove("quake"); void g.offsetWidth; g.classList.add("quake"); }
+    if (crit) { const c = document.createElement("div"); c.className = "ba-crit"; c.textContent = "CRITICAL HIT!"; g.appendChild(c); setTimeout(() => c.remove(), 900); }
+    else if (!dead && Math.random() < .35) B.later(() => B.bubble(B.pickOne(B.OUCH)), 250);
     D.classList.add("ba-flash"); setTimeout(() => D.classList.remove("ba-flash"), 200);
     if (dead) { B.play(D, "defeat", {ms: 220, hold: true}); B.later(() => { B.cheer(K); B.say("The Dragon is defeated!"); }, 700); }
     else B.play(D, "hurt", {ms: 120});
@@ -1182,7 +1254,7 @@ B.strike = special => {
 // Dragon attacks (G.lives already reduced)
 B.dragon = timeUp => {
   const dead = G.lives <= 0, name = B.HEROES[B.who].name;
-  B.say(timeUp ? "Too slow! The Dragon breathes fire." : "Wrong! The Dragon breathes fire.");
+  B.say(G.cosy ? "Oops! The Dragon wakes up…" : timeUp ? "Too slow! The Dragon breathes fire." : "Wrong! The Dragon breathes fire."); sfx.roar();
   if (!B.K) { B.hud(); return; }
   const K = B.K, D = B.D;
   B.stop();
@@ -1190,9 +1262,10 @@ B.dragon = timeUp => {
   B.play(D, "prep", {ms: 110, hold: true, done: () => {
     D.mover.style.transform = `translateX(${-Math.max(0, B.gap() - 180 * B.s)}px)`;
     B.play(D, "attack", {ms: 100, hold: true, onFrame: i => { if (i === 3) hit(); },
-      done: () => { D.mover.style.transform = "none"; if (!dead) B.idle(D); }});
+      done: () => { D.mover.style.transform = "none"; if (!dead) { B.idle(D); if (!G.cosy) B.bubble(B.pickOne(B.TAUNT)); } }});
   }});
   function hit(){
+    if (G.cosy) { B.bubble(B.pickOne(B.COSY)); return; }
     B.hud(); B.pop("-1", K);
     K.classList.add("ba-flash"); setTimeout(() => K.classList.remove("ba-flash"), 200);
     if (dead) { B.play(K, "defeat", {ms: 220, hold: true}); B.later(() => { B.cheer(D); B.say(`The ${name} has fallen…`); }, 900); }
@@ -1200,11 +1273,199 @@ B.dragon = timeUp => {
   }
 };
 
+// ---------------- fun: sound, confetti, energy, stickers, streak, campfire, mini-games ----------------
+const FUN = {rounds: 0, answered: 0, ac: null};
+FUN.tone = (f, d = .12, type = "sine", v = .07, when = 0) => {
+  if (S.sound === false) return;
+  try {
+    FUN.ac = FUN.ac || new (window.AudioContext || window.webkitAudioContext)();
+    const t = FUN.ac.currentTime + when, o = FUN.ac.createOscillator(), g = FUN.ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g).connect(FUN.ac.destination); o.start(t); o.stop(t + d);
+  } catch (e) {}
+};
+const sfx = {
+  good: () => { FUN.tone(660, .1, "triangle"); FUN.tone(990, .14, "triangle", .06, .08); },
+  bad: () => { FUN.tone(220, .18, "sawtooth", .04); FUN.tone(160, .22, "sawtooth", .03, .1); },
+  flip: () => FUN.tone(520, .05, "square", .025),
+  crit: () => [523, 659, 784, 1046].forEach((f, i) => FUN.tone(f, .16, "triangle", .07, i * .06)),
+  win: () => [523, 659, 784, 1046, 1318].forEach((f, i) => FUN.tone(f, .22, "triangle", .07, i * .09)),
+  roar: () => { FUN.tone(110, .4, "sawtooth", .05); FUN.tone(90, .45, "square", .025, .05); },
+};
+FUN.confetti = (n = 60) => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cols = ["#f2b544","#e86a55","#7fc35f","#6fb3e0","#ba68c8","#fff3cf"];
+  for (let i = 0; i < n; i++) { const c = document.createElement("div"); c.className = "conf"; c.style.left = Math.random() * 100 + "vw"; c.style.background = cols[i % cols.length]; c.style.animationDuration = 1.6 + Math.random() * 1.6 + "s"; c.style.animationDelay = Math.random() * .4 + "s"; document.body.appendChild(c); setTimeout(() => c.remove(), 3800); }
+};
+
+// energy: Cosy (5 questions, no timer, no lives lost) · Normal · Fired up (10 s timer, crits pay triple)
+FUN.ENERGY = {
+  low:  {ic: "🪫", name: "Low battery", sub: "Cosy mode", pts: ["5 questions only", "No timer, no lives to lose", "A wrong answer just wakes the Dragon"]},
+  mid:  {ic: "🔋", name: "Normal", sub: "Classic", pts: [`${ROUND} questions, ${TIME} s each`, "3 hearts", "Full Dragon battle"]},
+  high: {ic: "⚡", name: "Fired up", sub: "Challenge", pts: ["Faster 10 s timer", "Critical hits pay triple points", "Try it on Boss level"]},
+};
+FUN.energy = () => FUN.ENERGY[S.energy] ? S.energy : "mid";
+FUN.energyHtml = () => `<h3 class="pickh">How much battery have you got today?</h3><div class="energy">${Object.entries(FUN.ENERGY).map(([k, e]) =>
+  `<button class="en" data-en="${k}" aria-pressed="${k === FUN.energy()}"><span class="ic">${e.ic}</span><b>${e.name}</b><small>${e.sub}</small><ul>${e.pts.map(p => `<li>${p}</li>`).join("")}</ul></button>`).join("")}</div>`;
+
+// stickers: one per world (beat its Dragon), plus mini-games and the campfire
+FUN.STICKERS = [
+  ["hooks", "🪝", "Exam hooks"], ["l1", "🧲", "Lectures 1–4"], ["l5", "🔐", "Lectures 5–8"], ["l9", "🌐", "Lectures 9–11"], ["l12", "🔍", "Lectures 12–14"],
+  ["all", "🐉", "Boss level"], ["match", "🃏", "Match master"], ["dash", "⚡", "Dash 10+"], ["rest", "🔥", "Campfire rest"],
+];
+FUN.HOW = {hooks: "Beat the Dragon in Exam hooks", l1: "Beat the Dragon in Lectures 1–4", l5: "Beat the Dragon in Lectures 5–8", l9: "Beat the Dragon in Lectures 9–11", l12: "Beat the Dragon in Lectures 12–14", all: "Beat the Boss level Dragon", match: "Clear a Match pairs board", dash: "Score 10+ in a True or False dash", rest: "Take a campfire break"};
+FUN.give = key => { S.stickers = S.stickers || {}; if (S.stickers[key]) return false; S.stickers[key] = Date.now(); save(); return true; };
+FUN.stickerCount = () => FUN.STICKERS.filter(([k]) => (S.stickers || {})[k]).length;
+FUN.bookHtml = () => `<div class="book" id="book" hidden><div class="stickers">${FUN.STICKERS.map(([k, ic, name]) => { const got = (S.stickers || {})[k];
+  return `<div class="st ${got ? "got" : ""}" title="${got ? name : FUN.HOW[k]}"><span>${got ? ic : "?"}</span><small>${got ? name : FUN.HOW[k]}</small></div>`; }).join("")}</div></div>`;
+
+// daily streak
+FUN.day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+FUN.studied = () => { S.days = S.days || []; const t = FUN.day(); if (!S.days.includes(t)) { S.days.push(t); S.days = S.days.slice(-60); save(); } };
+FUN.streak = () => {
+  const set = new Set(S.days || []), d = new Date(); let n = 0;
+  if (!set.has(FUN.day(d))) d.setDate(d.getDate() - 1);   // today not played yet: count up to yesterday
+  while (set.has(FUN.day(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+};
+FUN.barHtml = () => {
+  const set = new Set(S.days || []), days = [];
+  for (let k = 6; k >= 0; k--) { const d = new Date(); d.setDate(d.getDate() - k); days.push([set.has(FUN.day(d)), "SMTWTFS"[d.getDay()]]); }
+  const n = FUN.streak();
+  return `<div class="funbar"><div class="streak" title="Days you studied this week">${days.map(([on, l]) => `<span class="${on ? "on" : ""}">${on ? "🔥" : l}</span>`).join("")}<b>${n ? `${n}-day streak` : "Start a streak today"}</b></div>
+    <button class="bookbtn" id="bookBtn">🏅 Sticker book ${FUN.stickerCount()}/9</button></div>${FUN.bookHtml()}`;
+};
+
+// every finished round counts; every 3rd round suggests a campfire break
+FUN.after = (questions = 0) => {
+  FUN.studied(); FUN.rounds++; FUN.answered += questions;
+  if (FUN.rounds % 3 === 0) setTimeout(FUN.campfire, 2200);
+};
+FUN.campfire = () => {
+  if ($("camp")) return;
+  const d = document.createElement("div"); d.className = "camp"; d.id = "camp"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Campfire break");
+  d.innerHTML = `<div class="campc"><div class="breath" id="breath">Breathe in</div><h2>Campfire break 🔥</h2>
+    <p>You've finished ${FUN.rounds} rounds${FUN.answered ? ` and ${FUN.answered} questions` : ""} this session. Rest by the fire for a minute.</p>
+    <p class="soft">Follow the circle: in for 4 seconds, hold for 2, out for 6. Maybe grab some water too.</p>
+    <div class="btns"><button class="btn" id="rested">I'm rested, back to the quest</button><button class="btn alt" id="skipRest">Skip</button></div></div>`;
+  document.body.appendChild(d);
+  const BR = [["Breathe in", 4000], ["Hold", 2000], ["Breathe out", 6000]]; let i = 0;
+  const cyc = () => { const b = $("breath"); if (!b) return; b.textContent = BR[i][0]; FUN.bt = setTimeout(() => { i = (i + 1) % 3; cyc(); }, BR[i][1]); }; cyc();
+  $("rested").focus();
+};
+FUN.closeCamp = rested => {
+  clearTimeout(FUN.bt); $("camp")?.remove();
+  if (rested && FUN.give("rest")) { sfx.win(); FUN.confetti(30); FUN.toast("🔥 New sticker: Campfire rest"); }
+};
+FUN.toast = t => { const el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2600); };
+
+// treasure: a sticker for the world + a true cybersecurity fun fact
+FUN.FACTS = [
+  "The Morris worm (1988) was meant as an experiment, but it infected around 1 in 10 computers on the early internet.",
+  "AES-256 has 2^256 possible keys, a number 78 digits long. Guessing one would take far longer than the age of the universe.",
+  "Phishing is one of the most common ways attackers get in, because tricking a person is easier than breaking encryption.",
+  "The word 'firewall' comes from real walls in buildings that stop a fire spreading from one room to the next.",
+  "WannaCry (2017) was slowed down when a researcher registered a web address hidden in its code, which acted as a 'kill switch'.",
+  "Stuxnet spread through USB sticks to reach computers that weren't connected to the internet at all.",
+  "The Mirai botnet took over cameras and routers that still used factory-default passwords like 'admin'.",
+  "Salting means two people with the same password still get completely different hashes.",
+  "Multi-factor authentication blocks the vast majority of automated account-takeover attacks.",
+  "A 'zero-day' is called that because the developers have had zero days to fix it before attackers use it.",
+];
+FUN.chest = () => {
+  const g = B.el && B.el.querySelector(".ba-ground"); if (!g) return;
+  const c = document.createElement("button"); c.className = "ba-chest"; c.textContent = "🧰"; c.setAttribute("aria-label", "Open the treasure chest"); g.appendChild(c);
+  B.bubble("Fine, fine… you win. Take my treasure!");
+  c.onclick = () => {
+    c.textContent = "✨"; setTimeout(() => c.remove(), 500); FUN.confetti(); sfx.crit();
+    const st = FUN.STICKERS.find(([k]) => k === G.id), isNew = st && FUN.give(G.id);
+    S.xp += 50; save(); level();
+    const fact = FUN.FACTS[Math.floor(Math.random() * FUN.FACTS.length)];
+    const box = $("loot"); if (box) { box.innerHTML = `<b>${isNew ? `${st[1]} New sticker: ${st[2]}!` : "🧰 Treasure!"}</b> +50 bonus XP<br><span>💡 ${esc(fact)}</span>`; box.hidden = false; }
+  };
+};
+
+// ---------------- mini-game: Match pairs ----------------
+const M = {};
+function matchStart(id){
+  const seen = new Set(), pick = [];
+  for (const c of shuffle(pool(id).slice())) { const m = mean(c); if (pick.length < 6 && !seen.has(m) && !seen.has(c[2])) { pick.push(c); seen.add(m); seen.add(c[2]); } }
+  const tiles = []; pick.forEach((c, k) => tiles.push({k, text: c[2], term: true}, {k, text: mean(c), term: false}));
+  Object.assign(M, {id, c: W[id].c, open: [], pairs: 0, flips: 0, lock: false, n: pick.length});
+  $("view").innerHTML = `
+    <div class="hud"><button class="back" id="quit">← Worlds</button><span class="score" id="mstat">0 / ${M.n}</span></div>
+    <div class="mini" style="--c:${M.c}"><h2>Match pairs</h2><p class="soft">Flip two cards to find a term and its meaning. No timer, no losing. <span id="mflips">Flips: 0</span></p>
+    <div class="mgrid" id="mgrid">${shuffle(tiles).map(t => `<button class="tile" data-tile="${t.k}"><div class="in"><div class="f">?</div><div class="bk ${t.term ? "term" : ""}">${esc(t.text)}</div></div></button>`).join("")}</div></div>`;
+}
+function matchFlip(t){
+  if (M.lock || t.classList.contains("open") || t.classList.contains("done")) return;
+  t.classList.add("open"); M.open.push(t); M.flips++; sfx.flip(); $("mflips").textContent = `Flips: ${M.flips}`;
+  if (M.open.length < 2) return;
+  const [a, b] = M.open; M.open = [];
+  if (a.dataset.tile === b.dataset.tile) {
+    setTimeout(() => { a.classList.add("done"); b.classList.add("done"); sfx.good(); M.pairs++; $("mstat").textContent = `${M.pairs} / ${M.n}`; if (M.pairs === M.n) matchEnd(); }, 300);
+  } else {
+    M.lock = true;
+    setTimeout(() => { a.classList.add("bad"); b.classList.add("bad"); }, 350);
+    setTimeout(() => { a.classList.remove("open", "bad"); b.classList.remove("open", "bad"); M.lock = false; }, 1300);
+  }
+}
+function matchEnd(){
+  const xp = 30, isNew = FUN.give("match"); S.xp += xp; save(); level(); sfx.win(); FUN.confetti();
+  const box = document.createElement("div"); box.className = "endc mini-end"; box.style.setProperty("--c", M.c);
+  box.innerHTML = `<h2>All ${M.n} pairs in ${M.flips} flips! 🎉</h2><p>+${xp} XP${isNew ? " · 🃏 New sticker: Match master" : ""}</p><div class="btns"><button class="btn" id="mAgain">Play again</button><button class="btn alt" id="home">Worlds</button></div>`;
+  document.querySelector(".mini").appendChild(box); box.scrollIntoView({behavior: "smooth", block: "nearest"});
+  FUN.after(0);
+}
+
+// ---------------- mini-game: True or False dash ----------------
+const DQ = {};
+function dashStart(id){
+  clearInterval(DQ.timer);
+  Object.assign(DQ, {id, c: W[id].c, on: false, score: 0, streak: 0, best: 0, seen: 0, cards: pool(id)});
+  $("view").innerHTML = `
+    <div class="hud"><button class="back" id="quit">← Worlds</button><span class="score" id="dscore">0</span></div>
+    <div class="mini" style="--c:${DQ.c}"><h2>True or False dash</h2><p class="soft">30 seconds. Is the meaning right? Use the ← and → keys or the buttons.</p>
+    <div class="dash"><div class="stmt" id="stmt">Press <b>Start</b> when you're ready.</div><div class="dclock" id="dclock">30</div></div>
+    <div class="flames" id="flames"></div>
+    <div class="tf"><button class="btn bad" id="dF">✗ False</button><button class="btn good" id="dT">✓ True</button></div>
+    <div class="btns" style="margin-top:12px"><button class="btn" id="dGo">Start the dash</button></div></div>`;
+}
+function dashNext(){
+  const c = DQ.cards[Math.floor(Math.random() * DQ.cards.length)], truth = Math.random() < .5;
+  const m = truth ? mean(c) : mean(tricky(c, false)[Math.floor(Math.random() * 2)]);
+  DQ.cur = {c, truth}; $("stmt").className = "stmt"; $("stmt").innerHTML = `<b>${esc(c[2])}</b> means: ${esc(m)}`;
+}
+function dashGo(){
+  clearInterval(DQ.timer); Object.assign(DQ, {on: true, score: 0, streak: 0, best: 0, seen: 0, t0: Date.now()});
+  $("dGo").hidden = true; $("flames").textContent = ""; $("dscore").textContent = "0"; dashNext(); sfx.flip();
+  DQ.timer = setInterval(() => {
+    const el = $("dclock"); if (!el) return clearInterval(DQ.timer);
+    const left = Math.max(0, 30 - (Date.now() - DQ.t0) / 1000); el.textContent = Math.ceil(left); el.style.setProperty("--p", left / 30 * 100 + "%");
+    if (left <= 0) dashEnd();
+  }, 100);
+}
+function dashAnswer(say){
+  if (!DQ.on) return; const ok = say === DQ.cur.truth; DQ.seen++;
+  if (ok) { DQ.score++; DQ.streak++; DQ.best = Math.max(DQ.best, DQ.streak); sfx.good(); } else { DQ.streak = 0; sfx.bad(); }
+  $("stmt").className = "stmt " + (ok ? "yes" : "no"); $("dscore").textContent = DQ.score;
+  const c = DQ.cur.c;
+  $("flames").innerHTML = ok ? (DQ.streak > 1 ? "🔥".repeat(Math.min(DQ.streak, 12)) + (DQ.streak >= 5 ? " On fire!" : "") : "") : `That was ${DQ.cur.truth ? "true" : "false"}. <b>${esc(c[2])}</b> means: ${esc(mean(c))}`;
+  DQ.on = false; setTimeout(() => { if (DQ.timer && Date.now() - DQ.t0 < 30000) { DQ.on = true; dashNext(); } }, ok ? 250 : 1400);
+}
+function dashEnd(){
+  clearInterval(DQ.timer); DQ.timer = null; DQ.on = false;
+  const xp = DQ.score * 5, isNew = DQ.score >= 10 && FUN.give("dash"); S.xp += xp; save(); level(); sfx.win(); if (DQ.score >= 8) FUN.confetti(40);
+  $("stmt").className = "stmt"; $("stmt").innerHTML = `<b>Time!</b> ${DQ.score} right out of ${DQ.seen}. Best streak: ${DQ.best} 🔥<br>+${xp} XP${isNew ? " · ⚡ New sticker: Dash 10+" : ""}`;
+  $("flames").textContent = ""; $("dGo").hidden = false; $("dGo").textContent = "Dash again";
+  FUN.after(DQ.seen);
+}
+
 // ---------------- quiz ----------------
 const G = {};
 function start(id){
   const p = pool(id);
-  Object.assign(G, {id, c: W[id].c, qs: shuffle(p.slice()).slice(0, id === "all" ? BOSS : ROUND), i: 0, score: 0, combo: 0, best: 0, lives: 3, right: 0, miss: [], tick: null});
+  Object.assign(G, {id, c: W[id].c, qs: shuffle(p.slice()).slice(0, FUN.energy() === "low" ? 5 : id === "all" ? BOSS : ROUND), cosy: FUN.energy() === "low", time: {low: 0, mid: TIME, high: 10}[FUN.energy()], i: 0, score: 0, combo: 0, best: 0, lives: 3, right: 0, miss: [], tick: null});
   B.new(G.qs.length); ask();
 }
 // Close-but-wrong options: look-alike pairs first, then same topic, then similar wording.
@@ -1402,12 +1663,12 @@ function ask(){
   const q = G.qs[G.i], flip = Math.random() < .5;   // half the time show the meaning and ask for the term
   const others = tricky(q, flip);
   const opts = shuffle([q, ...others]);
-  G.cur = {q, flip, opts, t: TIME, done: false};
+  G.cur = {q, flip, opts, t: G.time || 10, done: false};
   const prompt = flip ? mean(q) : q[2];
   $("view").innerHTML = `
-    <div class="hud"><button class="back" id="quit">← Worlds</button><span class="combo" id="combo"></span><span class="hearts">${[0,1,2].map(k => `<span class="heart ${k < G.lives ? "" : "off"}">♥</span>`).join("")}</span><span class="score" id="score">${G.score}</span></div>
+    <div class="hud"><button class="back" id="quit">← Worlds</button><span class="combo" id="combo"></span>${G.cosy ? `<span class="cosy">☕ Cosy mode</span>` : `<span class="hearts">${[0,1,2].map(k => `<span class="heart ${k < G.lives ? "" : "off"}">♥</span>`).join("")}</span>`}<span class="score" id="score">${G.score}</span></div>
     <div id="arena"></div>
-    <div class="timer"><div id="bar"></div></div>
+    <div class="timer" ${G.time ? "" : "hidden"}><div id="bar"></div></div>
     <div class="q" style="--c:${G.c}">
       <div class="meta"><span>${esc(q[1])} · ${S.lvl[0].toUpperCase() + S.lvl.slice(1)}</span><span>Question ${G.i + 1} of ${G.qs.length}</span></div>
       <p class="prompt ${flip ? "long" : ""}">${esc(prompt)}</p>${flip ? "" : fullOf(q)}
@@ -1417,9 +1678,9 @@ function ask(){
   B.mount();
   if (G.combo >= 2) { const el = $("combo"); el.textContent = `Combo ×${Math.min(G.combo, 5)}`; el.classList.add("show"); }
   const t0 = Date.now();
-  G.tick = setInterval(() => {
-    const left = TIME - (Date.now() - t0) / 1000; G.cur.t = left;
-    $("bar").style.width = Math.max(0, left / TIME * 100) + "%";
+  if (G.time) G.tick = setInterval(() => {
+    const left = G.time - (Date.now() - t0) / 1000; G.cur.t = left;
+    $("bar").style.width = Math.max(0, left / G.time * 100) + "%";
     if (left <= 0) answer(-1);
   }, 100);
 }
@@ -1430,15 +1691,16 @@ function answer(k){
   document.querySelectorAll(".opt").forEach((b, n) => { b.disabled = true; if (n === right) b.classList.add("ok"); else if (n === k) b.classList.add("bad"); else b.classList.add("dim"); });
   if (ok) {
     G.combo++; G.right++; G.best = Math.max(G.best, G.combo);
-    const pts = Math.round((10 + Math.ceil(Math.max(0, cur.t))) * Math.min(G.combo, 5) * PTS[S.lvl]);
-    G.score += pts; $("score").textContent = G.score;
-    const f = document.createElement("div"); f.className = "float"; f.textContent = "+" + pts; document.body.appendChild(f); setTimeout(() => f.remove(), 900);
+    G.crit = Math.random() < .2;   // critical hit: bonus points, same damage
+    const pts = Math.round((10 + Math.ceil(Math.max(0, cur.t))) * Math.min(G.combo, 5) * PTS[S.lvl] * (G.crit ? (FUN.energy() === "high" ? 3 : 2) : 1));
+    G.score += pts; $("score").textContent = G.score; G.crit ? sfx.crit() : sfx.good();
+    const f = document.createElement("div"); f.className = "float" + (G.crit ? " critf" : ""); f.textContent = (G.crit ? "CRIT! +" : "+") + pts; document.body.appendChild(f); setTimeout(() => f.remove(), 900);
   } else {
-    G.combo = 0; G.lives--; G.miss.push(cur.q);
+    G.combo = 0; if (!G.cosy) G.lives--; G.miss.push(cur.q); sfx.bad();
     B.dragon(k < 0);
   }
   G.i++;
-  if (ok) { const sp = G.combo % 3 === 0, dead = B.strike(sp); G.wait = setTimeout(ask, dead ? 2300 : sp ? 1700 : 1250); return; }
+  if (ok) { const sp = G.combo % 3 === 0, dead = B.strike(sp, G.crit); G.wait = setTimeout(ask, dead ? 2300 : sp ? 1700 : 1250); return; }
   const box = document.createElement("div"); box.className = "learn";
   const q = cur.q, p = k >= 0 ? cur.opts[k] : null;
   const name = c => `<b>${esc(c[2])}</b>${FULL[c[2]] ? ` <small style="color:var(--muted)">(${esc(FULL[c[2]])})</small>` : ""}`;
@@ -1466,12 +1728,15 @@ function end(){
       <h2>${title}</h2>
       <div class="stars">${starsHtml(stars)}</div>
       <div class="big">${G.score}</div><div>${rec ? "New best score!" : "Best: " + S.best[G.id]}</div>
+      <div class="loot" id="loot" hidden></div>
       <div class="grid3"><div><b>${acc}%</b>accuracy</div><div><b>${G.best}</b>best streak</div><div><b>+${G.score}</b>XP</div></div>
       <div class="btns"><button class="btn" id="again">Play again</button>${G.miss.length ? `<button class="btn alt" id="retry">Replay my ${G.miss.length} misses</button>` : ""}<button class="btn alt" id="home">Worlds</button></div>
       ${G.miss.length ? `<div class="miss"><h3>Learn these</h3>${G.miss.map(m => `<div><b>${esc(m[2])}</b>${fullOf(m)}${esc(mean(m))}</div>`).join("")}</div>` : ""}
     </div>`;
   B.mount();
   if (G.lives > 0 && B.hp > 0) B.say(`The Dragon escaped with ${B.hp} HP. Streaks of 3 do double damage!`);
+  if (G.lives > 0 && B.hp <= 0) { sfx.win(); FUN.confetti(40); setTimeout(() => B.ready(FUN.chest), 900); }
+  FUN.after(G.i);
 }
 function retryMisses(){
   const m = G.miss.slice();
@@ -1525,7 +1790,7 @@ const F = {};
 function flipStart(id){ Object.assign(F, {id, c: W[id].c, q: shuffle(pool(id).slice()), known: 0, total: pool(id).length, open: false}); flipShow(); }
 function flipShow(){
   const c = F.q[0];
-  if (!c) { $("view").innerHTML = `<div class="endc" style="--c:${F.c}"><h2>Deck cleared!</h2><div class="stars">${starsHtml(3)}</div><p>You knew all ${F.total} cards.</p><div class="btns"><button class="btn" id="home">Worlds</button></div></div>`; S.xp += F.total; save(); level(); return; }
+  if (!c) { $("view").innerHTML = `<div class="endc" style="--c:${F.c}"><h2>Deck cleared!</h2><div class="stars">${starsHtml(3)}</div><p>You knew all ${F.total} cards.</p><div class="btns"><button class="btn" id="home">Worlds</button></div></div>`; S.xp += F.total; save(); level(); FUN.after(0); return; }
   $("view").innerHTML = `
     <div class="hud"><button class="back" id="quit">← Worlds</button><span class="score">${F.known} / ${F.total}</span></div>
     <div class="timer"><div style="width:${F.known / F.total * 100}%;background:var(--ok)"></div></div>
@@ -1535,14 +1800,22 @@ function flipShow(){
 
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.tile) { matchFlip(t); return; }
+  if (t.id === "sndBtn") { S.sound = S.sound === false; save(); t.textContent = S.sound ? "🔊" : "🔇"; if (S.sound) sfx.flip(); return; }
+  if (t.id === "bookBtn") { const b = $("book"); b.hidden = !b.hidden; return; }
+  if (t.id === "rested" || t.id === "skipRest") { FUN.closeCamp(t.id === "rested"); return; }
+  if (t.id === "dGo") { dashGo(); return; }
+  if (t.id === "dT" || t.id === "dF") { dashAnswer(t.id === "dT"); return; }
+  if (t.id === "mAgain") { matchStart(M.id); return; }
+  if (t.dataset.en) { S.energy = t.dataset.en; save(); home(); return; }
   if (t.dataset.hero) { S.hero = t.dataset.hero; B.justPicked = true; save(); home(); }
   else if (t.dataset.m) { S.mode = t.dataset.m; save(); home(); }
   else if (t.dataset.n) { N.tab = t.dataset.n; notes(); }
   else if (t.dataset.nf) { N.f = t.dataset.nf; notes(); }
   else if (t.dataset.l) { S.lvl = t.dataset.l; save(); home(); }
-  else if (t.dataset.w) { S.mode === "quiz" ? start(t.dataset.w) : flipStart(t.dataset.w); }
+  else if (t.dataset.w) { ({quiz: start, flip: flipStart, match: matchStart, dash: dashStart}[S.mode] || start)(t.dataset.w); }
   else if (t.dataset.o) answer(+t.dataset.o);
-  else if (t.id === "quit" || t.id === "home") home();
+  else if (t.id === "quit" || t.id === "home") { clearInterval(DQ.timer); DQ.timer = null; DQ.on = false; home(); }
   else if (t.id === "again") start(G.id);
   else if (t.id === "retry") retryMisses();
   else if (t.id === "next") ask();
@@ -1551,6 +1824,8 @@ document.addEventListener("click", e => {
   else if (t.id === "no") { const c = F.q.shift(); F.q.splice(Math.min(3, F.q.length), 0, c); F.open = false; flipShow(); }
 });
 document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && $("camp")) return FUN.closeCamp(false);
+  if (DQ.on && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); return dashAnswer(e.key === "ArrowRight"); }
   const k = "abcd".indexOf(e.key.toLowerCase());
   if (k >= 0 && document.querySelector(".opt")) answer(k);
   else if (e.key === " " && $("card")) { e.preventDefault(); $("card").click(); }
