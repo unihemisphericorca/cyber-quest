@@ -173,7 +173,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 .streak b{margin-left:6px;color:var(--yel);font:600 15px var(--head)}
 .bookbtn{min-height:38px;border-radius:19px;border:2px solid var(--yel);background:none;color:var(--ink);font:700 14px var(--head);padding:0 14px;cursor:pointer}
 .book{background:var(--panel);color:var(--pink);border-radius:16px;padding:14px 12px 26px;margin:8px 0;box-shadow:inset 0 0 0 2px var(--line)}
-.stickers{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:22px 8px}
+.stickers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px 8px}
 .st{width:min(100%,62px);aspect-ratio:1;justify-self:center;border-radius:50%;display:grid;place-items:center;font-size:26px;background:#e2cfae;color:#b89c74;position:relative}
 .st small{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:84px;margin-top:3px;font-size:10px;line-height:1.2;color:var(--muted);text-align:center}
 .st.got{background:radial-gradient(circle at 35% 30%,#fff3cf,#f2b544);box-shadow:0 3px 0 #c98f1d}
@@ -287,6 +287,25 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 .opt.ok.missed{outline:3px dashed var(--yel);outline-offset:2px}
 .checkbtn{display:block;width:100%;margin-top:16px}
 .checkbtn:disabled{opacity:.5;cursor:default}
+/* ---- coverage ---- */
+.covall.master{display:flex;gap:12px;align-items:center;background:var(--panel2);border-radius:14px;padding:10px 14px}
+.covall.master>div{flex:1}.trophy{font-size:34px;filter:grayscale(1) opacity(.45)}.covall.won .trophy{filter:none}
+.cbar.gold>*{background:linear-gradient(90deg,#f2b544,#e0902b)}
+.covall{font-size:17px;margin:4px 0 14px}.covall b{color:#7a3f1d}
+.cbar{display:block;height:12px;border-radius:6px;background:#e2cfae;overflow:hidden;margin-top:6px}.cbar>*{display:block;height:100%;border-radius:6px;background:var(--ok)}
+.cov{border-top:1px solid var(--line)}
+.cov summary{display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr 64px;gap:12px;align-items:center;padding:10px 4px;cursor:pointer;list-style:none}
+.cov summary::-webkit-details-marker{display:none}
+.cov summary::after{content:"";}
+.cov .cn{font-weight:700}.cov .cn i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:6px}
+.cov .cn::before{content:"▸";display:inline-block;width:14px;color:var(--muted);transition:transform .2s}
+.cov[open] .cn::before{transform:rotate(90deg)}
+.cov summary .cbar{margin:0}.cov summary .cbar>*{background:var(--c)}
+.cov .cc{text-align:right;font-variant-numeric:tabular-nums}
+.todo{display:flex;flex-wrap:wrap;gap:6px;padding:4px 4px 10px}
+.todo span{background:#fffaf0;border:1px solid var(--line);border-radius:12px;padding:3px 10px;font-size:14px}
+.cov .btn{margin:0 4px 12px}
+@media (max-width:520px){.cov summary{grid-template-columns:1fr 64px}.cov summary .cbar{grid-column:1 / -1;grid-row:2}}
 </style>
 </head>
 <body>
@@ -1097,7 +1116,7 @@ function home(){
     <p class="sub">${S.mode === "quiz" ? `Pick your energy, your hero and a world. Your hero fights the Dragon: every right answer is an attack, 3 in a row is a double-damage special, and a wrong answer lets the Dragon breathe fire. You'll see why your pick was wrong.` : {flip: "Pick a world. Tap the card to flip it, then say if you knew it. Misses come back.", match: "Pick a world. Flip two cards to match a term with its meaning. Relaxed: no timer, no losing.", dash: "Pick a world. 30 seconds of true or false: one tap per answer, streaks light the flames."}[S.mode]}</p>
     ${S.mode === "quiz" ? FUN.energyHtml() : ""}
     ${S.mode === "quiz" ? `<h3 class="pickh">Choose your hero</h3><div class="heroes" id="heroPick"></div>` : ""}
-    <div class="worlds">${WORLDS.map(w => `<button class="world" style="--c:${w.c}" data-w="${w.id}"><h3>${w.name}</h3><small>${w.sub} · ${pool(w.id).length} cards</small>${S.mode === "quiz" ? `<span class="best">${S.best[w.id] ? "Best " + S.best[w.id] : "Not played"}</span><span class="stars">${starsHtml(S.stars[w.id] || 0)}</span>` : ""}</button>`).join("")}</div>`;
+    <div class="worlds">${WORLDS.map(w => `<button class="world" style="--c:${w.c}" data-w="${w.id}"><h3>${w.name}</h3><small>${w.sub} · ${H.done(w.id).length} / ${pool(w.id).length} cards answered</small>${S.mode === "quiz" ? `<span class="best">${S.best[w.id] ? "Best " + S.best[w.id] : "Not played"}</span><span class="stars">${starsHtml(S.stars[w.id] || 0)}</span>` : ""}</button>`).join("")}</div>`;
   B.picker(); $("sndBtn").textContent = S.sound === false ? "🔇" : "🔊";
 }
 
@@ -1372,9 +1391,9 @@ FUN.energyHtml = () => `<h3 class="pickh">How much battery have you got today?</
 // stickers: one per world (beat its Dragon), plus mini-games and the campfire
 FUN.STICKERS = [
   ["hooks", "🪝", "Exam hooks"], ["l1", "🧲", "Lectures 1–4"], ["l5", "🔐", "Lectures 5–8"], ["l9", "🌐", "Lectures 9–11"], ["l12", "🔍", "Lectures 12–14"],
-  ["all", "🐉", "Boss level"], ["match", "🃏", "Match master"], ["dash", "⚡", "Dash 10+"], ["rest", "🔥", "Campfire rest"],
+  ["all", "🐉", "Boss level"], ["match", "🃏", "Match master"], ["dash", "⚡", "Dash 10+"], ["rest", "🔥", "Campfire rest"], ["master", "🏆", "Cyber master"],
 ];
-FUN.HOW = {hooks: "Beat the Dragon in Exam hooks", l1: "Beat the Dragon in Lectures 1–4", l5: "Beat the Dragon in Lectures 5–8", l9: "Beat the Dragon in Lectures 9–11", l12: "Beat the Dragon in Lectures 12–14", all: "Beat the Boss level Dragon", match: "Clear a Match pairs board", dash: "Score 10+ in a True or False dash", rest: "Take a campfire break"};
+FUN.HOW = {master: "Get every card right at least once", hooks: "Beat the Dragon in Exam hooks", l1: "Beat the Dragon in Lectures 1–4", l5: "Beat the Dragon in Lectures 5–8", l9: "Beat the Dragon in Lectures 9–11", l12: "Beat the Dragon in Lectures 12–14", all: "Beat the Boss level Dragon", match: "Clear a Match pairs board", dash: "Score 10+ in a True or False dash", rest: "Take a campfire break"};
 FUN.give = key => { S.stickers = S.stickers || {}; if (S.stickers[key]) return false; S.stickers[key] = Date.now(); save(); return true; };
 FUN.stickerCount = () => FUN.STICKERS.filter(([k]) => (S.stickers || {})[k]).length;
 FUN.bookHtml = () => `<div class="book" id="book" hidden><div class="stickers">${FUN.STICKERS.map(([k, ic, name]) => { const got = (S.stickers || {})[k];
@@ -1394,7 +1413,7 @@ FUN.barHtml = () => {
   for (let k = 6; k >= 0; k--) { const d = new Date(); d.setDate(d.getDate() - k); days.push([set.has(FUN.day(d)), "SMTWTFS"[d.getDay()]]); }
   const n = FUN.streak();
   return `<div class="funbar"><div class="streak" title="Days you studied this week">${days.map(([on, l]) => `<span class="${on ? "on" : ""}">${on ? "🔥" : l}</span>`).join("")}<b>${n ? `${n}-day streak` : "Start a streak today"}</b></div>
-    <button class="bookbtn" id="bookBtn">🏅 Sticker book ${FUN.stickerCount()}/9</button></div>${FUN.bookHtml()}`;
+    <button class="bookbtn" id="bookBtn">🏅 Sticker book ${FUN.stickerCount()}/${FUN.STICKERS.length}</button></div>${FUN.bookHtml()}`;
 };
 
 // every finished round counts; every 3rd round suggests a campfire break
@@ -1533,8 +1552,10 @@ H.answer = (card, world, ok) => {
   const h = H.get(), w = h.w[world] = h.w[world] || [0, 0, 0, 0], c = h.c[card[2]] = h.c[card[2]] || [0, 0, "", 0];
   w[1]++; if (ok) w[2]++; w[3] = Date.now();
   c[0]++; if (!ok) c[1]++; c[2] = (c[2] + (ok ? "y" : "x")).slice(-5); c[3] = ok ? c[3] + 1 : 0;
-  save();
+  save(); if (ok) H.master();
 };
+H.gotRight = c => { const v = H.get().c[c[2]]; return !!v && v[0] - v[1] > 0; };
+H.master = () => { if (C.every(H.gotRight) && FUN.give("master")) setTimeout(() => { sfx.win(); FUN.confetti(120); FUN.toast(`🏆 Achievement unlocked: Cyber master! You got all ${C.length} cards right.`); }, 600); };
 H.round = (mode, world) => { const h = H.get(); (h.w[world] = h.w[world] || [0, 0, 0, Date.now()])[0]++; h.m[mode] = (h.m[mode] || 0) + 1; save(); };
 H.byTerm = Object.fromEntries(C.map(c => [c[2], c]));
 // tricky = missed at least once and not yet right 3 times in a row
@@ -1566,6 +1587,7 @@ function progress(){
         </tbody></table></div>
         <div class="pmodes"><span>By mode:</span>${[["quiz","⚔️ Quiz"],["flip","🃏 Flip cards"],["match","🧩 Match pairs"],["dash","⚡ True or False"]].map(([k, n]) => `<span>${n}: <b>${h.m[k] || 0}</b></span>`).join("")}</div>
       </section>
+      ${coverHtml()}
       <section class="pcard"><h2>Which questions do I keep getting wrong?</h2>
         <p class="soft">Ranked by how often you miss them. Dots are your last 5 tries (green right, red wrong). Tap a card for its meaning. A card leaves the list once you get it right 3 times in a row.</p>
         <div class="pchips">${[["all", "All worlds"], ...WORLDS.filter(w => w.id !== "all").map(w => [w.id, w.name])].map(([k, n]) => `<button data-pf="${k}" aria-pressed="${H.filt === k}">${esc(n)}</button>`).join("")}</div>
@@ -1590,6 +1612,22 @@ function progress(){
   $("pmine").value = H.code();
   $("pname").addEventListener("input", () => { S.name = $("pname").value.trim(); save(); $("pmine").value = H.code(); });
   if (S.friend) H.compare(true);
+}
+// coverage: which cards have been answered at least once (quiz, flip cards, true or false)
+H.isDone = c => (H.get().c[c[2]] || [0])[0] > 0;
+H.done = id => pool(id).filter(H.isDone);
+H.todo = id => pool(id).filter(c => !H.isDone(c));
+function coverHtml(){
+  const all = pool("all"), d = all.filter(H.isDone).length;
+  return `<section class="pcard"><h2>Which cards have I answered?</h2>
+    <p class="soft">A card counts once you've answered it in Quiz, Flip cards or True or False. Tap a topic to see the cards you haven't reached yet.</p>
+    <div class="covall"><b>${d} of ${all.length}</b> cards answered · <b>${all.length - d}</b> to go<div class="cbar"><div style="width:${H.pct(d, all.length)}%"></div></div></div>
+    ${(() => { const r = all.filter(H.gotRight).length, got = (S.stickers || {}).master;
+      return `<div class="covall master ${got ? "won" : ""}"><span class="trophy">🏆</span><div><b>Cyber master:</b> ${got ? "unlocked! You've got every card right at least once." : `get every card right at least once. <b>${r} of ${all.length}</b> so far.`}<div class="cbar gold"><div style="width:${H.pct(r, all.length)}%"></div></div></div></div>`; })()}
+    ${WORLDS.filter(w => w.id !== "all").map(w => { const n = pool(w.id).length, todo = H.todo(w.id), k = n - todo.length;
+      return `<details class="cov" style="--c:${w.c}"><summary><span class="cn"><i></i>${esc(w.name)}</span><span class="cbar"><span style="width:${H.pct(k, n)}%"></span></span><span class="cc">${k} / ${n}</span></summary>
+        ${todo.length ? `<div class="todo">${todo.map(c => `<span>${esc(c[2])}</span>`).join("")}</div><button class="btn" data-new="${w.id}">▶ Play ${Math.min(todo.length, FUN.energy() === "low" ? 5 : ROUND)} unanswered cards</button>` : `<p class="soft">✓ You've answered every card in this topic.</p>`}</details>`; }).join("")}
+  </section>`;
 }
 function pList(){
   const list = H.tricky(H.filt);
@@ -1624,7 +1662,7 @@ H.compare = quiet => {
   const row = (label, va, vb, max, fmt = v => v) => `<div class="vrow"><div class="vv l"><b class="${va > vb ? "win" : ""}">${fmt(va)}</b><div class="half l"><div style="width:${max ? va / max * 100 : 0}%"></div></div></div><div class="lbl">${esc(label)}</div><div class="vv"><b class="${vb > va ? "win" : ""}">${fmt(vb)}</b><div class="half r"><div style="width:${max ? vb / max * 100 : 0}%"></div></div></div></div>`;
   let x = `<div class="vsh"><span class="a">${esc(a.n)}</span><span class="b">${esc(b.n)}</span></div>`;
   x += row("XP", a.xp, b.xp, Math.max(a.xp, b.xp)) + row("Rounds played", ta[0], tb[0], Math.max(ta[0], tb[0]))
-    + row("Overall accuracy", H.pct(ta[2], ta[1]), H.pct(tb[2], tb[1]), 100, v => v + "%") + row("Day streak", a.streak, b.streak, Math.max(a.streak, b.streak, 1)) + row("Stickers", a.stickers, b.stickers, 9);
+    + row("Overall accuracy", H.pct(ta[2], ta[1]), H.pct(tb[2], tb[1]), 100, v => v + "%") + row("Day streak", a.streak, b.streak, Math.max(a.streak, b.streak, 1)) + row("Stickers", a.stickers, b.stickers, FUN.STICKERS.length);
   x += `<p class="soft" style="margin:12px 0 2px">Accuracy by world</p>` + WORLDS.map(w => row(w.name, acc(a, w.id), acc(b, w.id), 100, v => v + "%")).join("");
   const strong = (p, q) => WORLDS.filter(w => p.r[w.id] && acc(p, w.id) - acc(q, w.id) >= 5).map(w => esc(w.name));
   const sa = strong(a, b), sb = strong(b, a), bm = new Set(b.miss.map(m => m[0])), both = a.miss.filter(m => bm.has(m[0])).map(m => m[0]);
@@ -1642,9 +1680,9 @@ H.mix = (p, n) => {   // up to a quarter of a round (max 3) are your tricky card
 
 // ---------------- quiz ----------------
 const G = {};
-function start(id){
-  const p = pool(id);
-  Object.assign(G, {id, c: W[id].c, qs: H.mix(p, FUN.energy() === "low" ? 5 : id === "all" ? BOSS : ROUND), cosy: FUN.energy() === "low", time: {low: 0, mid: TIME, high: 10}[FUN.energy()], i: 0, score: 0, combo: 0, best: 0, lives: 3, right: 0, miss: [], tick: null});
+function start(id, fresh){   // fresh: only cards you haven't answered yet
+  const p = pool(id), N = FUN.energy() === "low" ? 5 : id === "all" ? BOSS : ROUND, todo = fresh ? H.todo(id) : [];
+  Object.assign(G, {id, fresh: todo.length > 0, c: W[id].c, qs: todo.length ? shuffle(todo.slice()).slice(0, N) : H.mix(p, N), cosy: FUN.energy() === "low", time: {low: 0, mid: TIME, high: 10}[FUN.energy()], i: 0, score: 0, combo: 0, best: 0, lives: 3, right: 0, miss: [], tick: null});
   B.new(G.qs.length); ask();
 }
 // Close-but-wrong options: look-alike pairs first, then same topic, then similar wording.
@@ -1937,7 +1975,8 @@ function end(){
       <div class="big">${G.score}</div><div>${rec ? "New best score!" : "Best: " + S.best[G.id]}</div>
       <div class="loot" id="loot" hidden></div>
       <div class="grid3"><div><b>${acc}%</b>accuracy</div><div><b>${G.best}</b>best streak</div><div><b>+${G.score}</b>XP</div></div>
-      <div class="btns"><button class="btn" id="again">Play again</button>${G.miss.length ? `<button class="btn alt" id="retry">Replay my ${G.miss.length} misses</button>` : ""}<button class="btn alt" id="home">Worlds</button></div>
+      ${G.fresh ? `<p class="soft" style="margin-top:8px">${H.todo(G.id).length ? `${H.todo(G.id).length} cards in ${esc(W[G.id].name)} still to answer.` : `🎉 You've answered every card in ${esc(W[G.id].name)}!`}</p>` : ""}
+      <div class="btns"><button class="btn" id="again">${G.fresh && H.todo(G.id).length ? "Play more unanswered" : "Play again"}</button>${G.miss.length ? `<button class="btn alt" id="retry">Replay my ${G.miss.length} misses</button>` : ""}<button class="btn alt" id="home">Worlds</button></div>
       ${G.miss.length ? `<div class="miss"><h3>Learn these</h3>${G.miss.map(m => `<div><b>${esc(m[2])}</b>${fullOf(m)}${esc(mean(m))}</div>`).join("")}</div>` : ""}
     </div>`;
   B.mount();
@@ -2029,7 +2068,8 @@ document.addEventListener("click", e => {
   else if (t.dataset.o) pick(+t.dataset.o);
   else if (t.id === "check") answer(-2);
   else if (t.id === "quit" || t.id === "home") { clearInterval(DQ.timer); DQ.timer = null; DQ.on = false; home(); }
-  else if (t.id === "again") G.id === "practice" ? practise() : start(G.id);
+  else if (t.id === "again") G.id === "practice" ? practise() : start(G.id, G.fresh);
+  else if (t.dataset.new) start(t.dataset.new, true);
   else if (t.id === "retry") retryMisses();
   else if (t.id === "next") ask();
   else if (t.id === "card") { F.open = !F.open; flipShow(); }
