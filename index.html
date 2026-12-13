@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cybersecurity flashcards</title>
+<meta name="claude:search" content="A cybersecurity term quiz game for exam revision: pick a world, answer timed multiple-choice questions on terms and meanings, build combo streaks, keep three lives, earn stars and level up. Includes a flip-card mode and a review of missed cards. Like a Kahoot or Duolingo-style quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#0f4c5c,#082f39);--ink:#ffffff;--soft:light-dark(#cfe7ec,#9fc6cf);
+--panel:light-dark(#ffffff,#123e49);--pink:light-dark(#18323a,#eaf4f6);
+--yel:#ffb703;--cor:#fb5607;--ok:#2ec27e;--bad:#e5383b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Fredoka,Inter,sans-serif;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:18px max(4vw,16px) 32px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:700}
+h1 span{color:var(--yel)}
+.lvl{background:rgba(255,255,255,.12);border-radius:14px;padding:8px 14px;min-width:200px}
+.lvl b{font:600 18px Fredoka,sans-serif;color:var(--yel)}
+.xp{height:8px;background:rgba(255,255,255,.18);border-radius:4px;margin-top:6px;overflow:hidden}
+.xp div{height:100%;background:var(--yel);transition:width .5s}
+.modes{display:flex;gap:8px;margin:16px 0 4px}
+.modes button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid rgba(255,255,255,.35);background:none;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.modes button[aria-pressed=true]{background:#fff;color:#0f4c5c;border-color:#fff}
+p.sub{color:var(--soft);margin:6px 0 16px}
+.worlds{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.world{position:relative;text-align:left;border:0;border-radius:18px;padding:18px;min-height:150px;background:var(--c);color:#fff;cursor:pointer;font:inherit;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .12s}
+.world:hover{transform:translateY(-3px)}.world:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.world h3{font-size:24px;line-height:1.1}
+.world small{display:block;opacity:.9;margin-top:4px}
+.world .stars{position:absolute;right:16px;bottom:12px;font-size:24px;letter-spacing:2px}
+.world .best{position:absolute;left:18px;bottom:14px;font-weight:600}
+.star{color:rgba(255,255,255,.35)}.star.on{color:var(--yel)}
+/* game */
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.hearts{font-size:26px;letter-spacing:4px}
+.heart{color:var(--bad)}.heart.off{color:rgba(255,255,255,.2)}
+.score{font:700 30px Fredoka,sans-serif}
+.combo{font:600 16px Fredoka,sans-serif;background:var(--cor);padding:4px 12px;border-radius:14px;visibility:hidden}
+.combo.show{visibility:visible;animation:pop .3s}
+.timer{height:10px;background:rgba(255,255,255,.18);border-radius:5px;overflow:hidden;margin-bottom:14px}
+.timer div{height:100%;background:var(--yel);width:100%}
+.q{background:var(--panel);color:var(--pink);border-radius:20px;padding:clamp(20px,4vw,34px);border-top:10px solid var(--c);box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.q .meta{display:flex;justify-content:space-between;font-weight:600;font-size:14px;color:var(--c)}
+.q .prompt{font:600 clamp(24px,4.6vw,38px)/1.15 Fredoka,sans-serif;margin:10px 0 4px}
+.q .prompt.long{font:500 clamp(18px,2.6vw,22px)/1.45 Inter,sans-serif}
+.q .ask{color:#6b8790;font-size:14px;margin:0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:620px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{min-height:64px;border:0;border-radius:14px;padding:12px 16px;background:#fff;color:#18323a;font:500 16px/1.35 Inter,sans-serif;text-align:left;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.25);display:flex;gap:12px;align-items:center}
+.opt kbd{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:700 15px Fredoka,sans-serif;background:var(--c);color:#fff}
+.opt.ok{background:var(--ok);color:#fff}.opt.bad{background:var(--bad);color:#fff;animation:shake .35s}
+.opt.dim{opacity:.45}
+.opt:disabled{cursor:default}
+.float{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font:700 46px Fredoka,sans-serif;color:var(--yel);pointer-events:none;animation:rise .9s forwards;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.endc{background:var(--panel);color:var(--pink);border-radius:22px;padding:28px;text-align:center;border-top:10px solid var(--c)}
+.endc .stars{font-size:54px;letter-spacing:6px}
+.endc .big{font-size:56px;color:var(--c);line-height:1}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.grid3 div{background:rgba(127,127,127,.12);border-radius:12px;padding:10px}
+.grid3 b{display:block;font:700 26px Fredoka,sans-serif}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{min-height:50px;padding:0 22px;border-radius:14px;border:0;font:600 17px Fredoka,sans-serif;cursor:pointer;background:var(--yel);color:#18323a;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.btn.alt{background:#e3ecf0}
+.learn{margin-top:16px;padding:14px 16px;border-radius:12px;background:rgba(229,56,59,.1);border-left:6px solid var(--bad);font-size:17px}
+.learn span{display:block;margin-top:6px;color:#6b8790;font-size:15px}
+.learn .btn{display:block;margin-top:12px;width:100%}
+.full{display:block;font:500 15px/1.4 Inter,sans-serif;color:var(--c);margin:2px 0 6px}
+.learn .full,.miss .full{color:#6b8790;margin:0}
+.miss{text-align:left;margin-top:20px}
+.miss div{border-left:5px solid var(--bad);background:rgba(229,56,59,.08);padding:8px 12px;border-radius:6px;margin-bottom:8px}
+.miss b{display:block}
+/* flip mode */
+.card{width:100%;min-height:300px;border:0;border-radius:20px;background:var(--panel);color:var(--pink);border-top:10px solid var(--c);padding:30px;text-align:left;font:inherit;cursor:pointer;box-shadow:0 8px 0 rgba(0,0,0,.2);display:flex;flex-direction:column;justify-content:center}
+.card .t{font:600 clamp(28px,5vw,42px)/1.1 Fredoka,sans-serif}
+.card .m{font-size:20px;line-height:1.5;margin-top:14px}
+.card .m em{display:block;font-style:normal;color:#6b8790;font-size:15px;margin-top:8px}
+.card small{color:#6b8790;margin-top:16px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.row2 .btn.bad{background:var(--bad);color:#fff}.row2 .btn.good{background:var(--ok);color:#fff}
+.back{background:none;border:0;color:var(--soft);font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px;padding:0}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes rise{from{opacity:1;transform:translate(-50%,-50%)}to{opacity:0;transform:translate(-50%,-140%)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="top">
+    <h1>Cyber <span>Quest</span></h1>
+    <div class="lvl" id="lvl"></div>
+  </div>
+  <div id="view"></div>
+</div>
+<script>
+{
+const C = [
+// [deck, lecture, term, plain meaning, think-of-it-like / example]
+// ---- exam hooks
+["hooks","Memory hook","How to answer every question","Say its name, say what it does, then give a real example. Each part gets a mark.","Name → job → example"],
+["hooks","Memory hook","CIA triad","The 3 goals of security: keep it secret, keep it correct, keep it working.","\"Can I Access?\" = Confidentiality, Integrity, Availability"],
+["hooks","Memory hook","4 goals of cryptography","Secret, unchanged, prove who you are, and you can't deny you did it.","\"CIA + N\" = Confidentiality, Integrity, Authentication, Non-repudiation"],
+["hooks","Memory hook","4 steps of handling an attack","Get ready, spot it, stop and clean it, then learn from it.","\"Please Don't Cry, Pal\" = Preparation, Detection, Containment, Post-incident"],
+["hooks","Memory hook","Stop it, remove it, restore it","The middle step of handling an attack: stop it spreading, delete it, get things running again.","Containment → Eradication → Recovery"],
+["hooks","Memory hook","NIST CSF 5 steps","Know what you have, protect it, notice trouble, react, bounce back.","Know your house → lock it → alarm → call police → fix the window"],
+["hooks","Memory hook","3 ways to control access","The owner decides, the system's labels decide, or your job decides.","\"Dad, Military, Role\" = DAC, MAC, RBAC"],
+["hooks","Memory hook","3 ways to prove it's you","Something you know, something you have, something you are.","Password · phone code · fingerprint"],
+["hooks","Memory hook","5 kinds of malware","Virus, Worm, Trojan, Ransomware, Spyware.","\"V W T R S\""],
+["hooks","Memory hook","3 network protectors","A wall that blocks, an alarm that warns, a tunnel that hides.","Firewall · IDS/IPS · VPN"],
+["hooks","Memory hook","3 security check-ups","Quick scan, pretend attack, rule check.","Blood test · stress test · yearly check-up"],
+["hooks","Memory hook","3 cloud types","Rent the kitchen, rent the restaurant, or just order the food.","IaaS → PaaS → SaaS"],
+["hooks","Memory hook","4 ways to deal with a risk","Skip it, shrink it, pass it on, or live with it.","\"A R T A\" = Avoid, Reduce, Transfer, Accept"],
+["hooks","Memory hook","Wi-Fi locks, old to new","Each one is a stronger lock than the last. Only the newest is safe.","Open → WEP → WPA → WPA2 → WPA3"],
+// ---- Lecture 1
+["l1","Lecture 1","Cybersecurity","Keeping computers, networks and data safe from attacks.","Like locks and alarms, but for your digital stuff"],
+["l1","Lecture 1","Cyber threat","Anything that might try to break into, damage or mess up your digital things.","A burglar who might come"],
+["l1","Lecture 1","SOC","A team that watches a company's systems all day and night for attacks.","The security room with all the CCTV screens"],
+["l1","Lecture 1","Security analyst","The person who watches and spots something suspicious.","\"Something looks off…\""],
+["l1","Lecture 1","Incident responder","The person who rushes in to stop an attack and fix the damage.","The firefighter"],
+["l1","Lecture 1","Network security engineer","The person who designs the protection before anything happens.","The architect who designs the locks and doors"],
+["l1","Lecture 1","Responsible disclosure","If you find a security hole, tell the company quietly first so they can fix it.","Telling the shop owner their back door is broken, not posting it online"],
+["l1","Lecture 1","Evidence-based investigation","Only decide what happened based on proof you can check, not guesses.","A detective sticking to the evidence"],
+["l1","Lecture 1","No-blame culture","When someone makes a mistake, fix it and learn instead of shaming them.","People then report problems early"],
+["l1","Lecture 1","Data breach","When private information gets seen or stolen by people who shouldn't have it.","A customer list leaking online"],
+["l1","Lecture 1","NotPetya (2017)","Fake ransomware that just destroyed data. Paying didn't help. Cost $10 billion+.","Spread through a hacked accounting software update"],
+// ---- Lecture 2
+["l1","Lecture 2","Malware","Any bad software made to harm a computer or steal from it.","Short for \"malicious software\""],
+["l1","Lecture 2","Virus","Bad code that hides inside a normal file. It only spreads when you open it.","Like a flu that needs a handshake to pass on"],
+["l1","Lecture 2","Worm","Bad code that copies itself to other computers on its own, no clicks needed.","Like a flu spreading in a crowded room · ILOVEYOU (2000)"],
+["l1","Lecture 2","Trojan horse","Bad software pretending to be something useful, so you install it yourself.","A \"gift\" with soldiers hidden inside · fake free game"],
+["l1","Lecture 2","Ransomware","Locks up your files and demands money to unlock them.","A kidnapper holding your files hostage · WannaCry (2017)"],
+["l1","Lecture 2","Spyware","Secretly watches what you do and collects your information.","A hidden camera in your room"],
+["l1","Lecture 2","Keylogger","Secretly records every key you type, to steal passwords.","Someone reading over your shoulder as you type"],
+["l1","Lecture 2","Malware lifecycle","How malware attacks: gets in → switches on → spreads → causes damage.","Infection → Execution → Spread → Impact"],
+["l1","Lecture 2","Why attackers do it","Money, spying, causing chaos, or wrecking things on purpose.","Financial gain, espionage, disruption, sabotage"],
+["l1","Lecture 2","WannaCry (2017)","Ransomware that hit 200,000+ computers in 150 countries, including UK hospitals.","It used a Windows hole that hadn't been fixed"],
+["l1","Lecture 2","Stuxnet (2010)","A worm, carried in on USB sticks, that broke machines in Iran's nuclear site.","A cyber weapon made by countries"],
+// ---- Lecture 3
+["l1","Lecture 3","Social engineering","Tricking people, not computers, into giving away secrets or access.","A con artist sweet-talking you"],
+["l1","Lecture 3","Psychological triggers","Feelings scammers use to rush you: authority, urgency, familiarity, fear, trust.","\"Your boss needs this NOW!\""],
+["l1","Lecture 3","Phishing","A fake email pretending to be someone you trust, to steal your login.","Fishing with bait · fake bank email"],
+["l1","Lecture 3","Spear phishing","A fake email made just for you, using your real details.","A scam that knows your name and your boss's name"],
+["l1","Lecture 3","Vishing","A scam phone call.","\"Hi, I'm from your bank, tell me your code\""],
+["l1","Lecture 3","Smishing","A scam text message.","\"Your parcel is stuck, click here\""],
+["l1","Lecture 3","Pretexting","Making up a fake story and fake identity to get information.","\"Hi, I'm from IT, I need your password to fix your PC\""],
+["l1","Lecture 3","Baiting","Leaving a tempting trap for someone to pick up.","An infected USB stick left in the car park"],
+["l1","Lecture 3","Brute force attack","Guessing a password by trying every possible combination.","Trying every number on a padlock"],
+["l1","Lecture 3","Dictionary attack","Guessing passwords using a list of common words and passwords.","Trying \"password\", \"123456\", \"iloveyou\"…"],
+["l1","Lecture 3","Credential stuffing","Using passwords leaked from one site to break into your other accounts.","Why reusing passwords is dangerous"],
+["l1","Lecture 3","Stop – Think – Verify","Pause and check who really sent a message before you act on it.","Don't open the door to strangers"],
+// ---- Lecture 4
+["l1","Lecture 4","Security assessment","Checking whether your security is actually set up right and working.","A safety inspection"],
+["l1","Lecture 4","Vulnerability assessment","A quick automatic scan that lists weak spots. It doesn't try to break in.","A blood test · finds which doors are unlocked"],
+["l1","Lecture 4","Penetration test","An expert, with permission, actually tries to break in to see how bad it is.","A stress test · checks if someone can walk through the unlocked door"],
+["l1","Lecture 4","Security audit","Checking that rules and settings follow the official standards.","A yearly check-up with the doctor"],
+["l1","Lecture 4","Black box testing","Testing with no inside information, like a real outside hacker.","Breaking into a house you've never seen"],
+["l1","Lecture 4","White box testing","Testing with full inside information, like the plans and code.","Inspecting a house with the blueprints in hand"],
+["l1","Lecture 4","Nmap","A tool that finds which devices are on a network and which \"doors\" are open.","Binoculars to count a building's doors and windows"],
+["l1","Lecture 4","SQL injection","Typing sneaky commands into a website form so its database obeys you.","Adding \"and give me the secret recipe\" to your food order"],
+["l1","Lecture 4","Cross-site scripting (XSS)","Hiding bad code in a website so it runs on visitors' browsers and steals their info.","A poisoned notice pinned on a trusted noticeboard"],
+// ---- Lecture 5
+["l5","Lecture 5","Cryptography","Using maths to scramble information so only the right people can read it.","Writing in a secret code"],
+["l5","Lecture 5","Plaintext vs ciphertext","Plaintext is the normal readable message. Ciphertext is the scrambled version.","\"Hello\" vs \"Xq9#k\""],
+["l5","Lecture 5","Non-repudiation","Proof you did something, so you can't deny it later.","Signing a receipt"],
+["l5","Lecture 5","Symmetric encryption","One key locks and unlocks. Very fast.","A house key · AES, BitLocker"],
+["l5","Lecture 5","Asymmetric encryption","Two keys: a public one to lock and a private one to unlock. Slower.","A mailbox: anyone can drop letters in, only you can open it · RSA, HTTPS"],
+["l5","Lecture 5","AES","The most popular one-key encryption. Protects laptops and WhatsApp.",""],
+["l5","Lecture 5","RSA","The most common two-key encryption, used to swap keys safely at the start.","The door opener before switching to AES"],
+["l5","Lecture 5","Hashing","Turning data into a fixed \"fingerprint\". Change one letter and the fingerprint totally changes. Can't be reversed.","The seal on a bottle cap: shows if it was opened"],
+["l5","Lecture 5","MD5","An old fingerprint method that's now broken. Don't use it for passwords.",""],
+["l5","Lecture 5","SHA-256","Today's standard fingerprint method for checking files haven't changed.","Also used by Bitcoin"],
+["l5","Lecture 5","Rainbow table","A huge cheat sheet of pre-made fingerprints used to crack passwords fast.",""],
+["l5","Lecture 5","Salting","Adding a random extra bit to each password before making its fingerprint, so cheat sheets stop working.","Two people with the same password get different fingerprints"],
+["l5","Lecture 5","Digital signature","A maths seal that proves who sent a file and that nobody changed it.","A tamper-proof wax seal with your stamp · DocuSign"],
+["l5","Lecture 5","e-Signature","Just a picture of your signature. Easy to copy, so not really secure.","Not the same as a digital signature"],
+["l5","Lecture 5","PKI","The whole system that makes online identities trustworthy.","The whole MyKad system: JPN, the card, readers, laws"],
+["l5","Lecture 5","Certificate Authority (CA)","A trusted organisation that checks who a website is and gives it an ID certificate.","Like JPN issuing MyKad · DigiCert, Let's Encrypt"],
+["l5","Lecture 5","Digital certificate","A website's online ID card, proving it's the real site.","The padlock next to https://"],
+// ---- Lecture 6
+["l5","Lecture 6","Access control","Deciding who can get into what.","Who gets which keys"],
+["l5","Lecture 6","Authentication","Proving who you are.","Showing your IC · logging in"],
+["l5","Lecture 6","Authorisation","What you're allowed to do once you're in.","A student can view grades; a lecturer can change them"],
+["l5","Lecture 6","MFA","Using two or more different proofs to log in.","Password + code sent to your phone"],
+["l5","Lecture 6","SSO","One login that opens many apps. Handy, but if stolen, everything's open.","A concert wristband for every stage"],
+["l5","Lecture 6","Least privilege","Give people only the access they need for their job, nothing extra.","An intern can't delete the database"],
+["l5","Lecture 6","Need-to-know","Even if you can see something, only look if your job needs it.","HR shouldn't snoop on colleagues' salaries"],
+["l5","Lecture 6","Joiner / Mover / Leaver","Give access when people join, change it when they move jobs, remove it the day they leave.",""],
+["l5","Lecture 6","DAC","The owner of a file decides who can see it.","Sharing your Google Drive file with friends"],
+["l5","Lecture 6","MAC","The system decides using fixed security labels. Users can't change them.","Military \"Top Secret\" files"],
+["l5","Lecture 6","RBAC","Access depends on your job role, not on you personally.","Nurses and doctors see different patient records"],
+["l5","Lecture 6","Defence-in-depth","Many layers of protection, so if one fails the others still work.","Guard + locked door + password + rules"],
+["l5","Lecture 6","Mantrap","A small entry room with two doors. Only one can open at a time.","Bank entrance airlock"],
+["l5","Lecture 6","Disaster Recovery (DR)","Getting the computers and data back after something goes wrong.","Restoring from backup after a flood"],
+["l5","Lecture 6","Business Continuity Plan (BCP)","Keeping the whole business running during and after a disaster.","Staff work from home while the office is flooded"],
+// ---- Lecture 7
+["l5","Lecture 7","Cloud computing","Renting computers and storage over the internet instead of buying your own.","Pay-as-you-use, like electricity"],
+["l5","Lecture 7","IaaS","Rent bare virtual computers. You set up and manage everything on them.","Rent an empty kitchen · AWS EC2"],
+["l5","Lecture 7","PaaS","Rent a ready platform. You just bring your app.","Rent a furnished restaurant"],
+["l5","Lecture 7","SaaS","Use a finished app online. Nothing to install.","Just order the food · Gmail"],
+["l5","Lecture 7","Shared responsibility","The cloud company protects its buildings and machines. You protect your data and settings.","The airline maintains the plane; you wear your seatbelt"],
+["l5","Lecture 7","Misconfiguration","A wrong setting that leaves data exposed. The biggest cloud danger.","Capital One 2019: one firewall mistake, 100M records stolen"],
+["l5","Lecture 7","Multi-tenancy","Many customers share the same physical machines.","Flats in one building: thin walls are a risk"],
+["l5","Lecture 7","Virtual machine (VM)","A whole pretend computer running inside a real one. Strongly separated.","A separate house"],
+["l5","Lecture 7","Container","A lighter mini-space for an app that shares the main system. Faster but less separated.","A room in a shared flat"],
+["l5","Lecture 7","Cryptojacking","Hackers secretly use your computers to mine cryptocurrency. You pay the bill.",""],
+// ---- Lecture 8
+["l5","Lecture 8","Endpoint","Any device connected to a network.","Laptop, phone, card machine, smart camera"],
+["l5","Lecture 8","Workstation hardening","Making a computer harder to attack by closing what isn't needed and locking it down.","Changing the locks and blocking unused windows in a new flat"],
+["l5","Lecture 8","IoT","Everyday smart devices connected to the internet.","Smart fridge, smart lock, CCTV camera"],
+["l5","Lecture 8","Mirai botnet (2016)","Hackers took over ~600,000 smart devices with default passwords and used them to knock big websites offline.","Twitter and Netflix went down"],
+["l5","Lecture 8","EDR","Software on each device that watches for strange behaviour and can stop attacks.","A security guard for each laptop"],
+["l5","Lecture 8","XDR","Like EDR, but it joins up clues from devices, email, network and cloud.","A detective connecting all the clues"],
+["l5","Lecture 8","Telemetry","Devices automatically reporting what they're doing to a central place.","Giving a device a voice to report back"],
+["l5","Lecture 8","MTTD / MTTR","Average time to notice an attack / average time to stop it.","Smaller is better"],
+["l5","Lecture 8","Dwell time","How long a hacker hides inside before being caught.",""],
+["l5","Lecture 8","False positive","A false alarm: something normal flagged as dangerous.","A car alarm set off by wind"],
+["l5","Lecture 8","LOLBins","Normal built-in tools that hackers misuse so they blend in.","A burglar using your own ladder"],
+["l5","Lecture 8","Patch management","Finding, testing and installing software fixes in an organised way.","Find → check → test → approve → install → confirm"],
+["l5","Lecture 8","CVSS","A 0–10 score for how dangerous a security hole is. 9 or more: fix within days.",""],
+["l5","Lecture 8","CVE","The worldwide list of known security holes, each with an ID number.",""],
+["l5","Lecture 8","NAC","Checks a device is safe and updated before letting it on the network.","A bouncer checking you at the door"],
+["l5","Lecture 8","Zero Trust","Never trust anything automatically, even inside. Always check.","Showing ID at every door, not just the front"],
+// ---- Lecture 9
+["l9","Lecture 9","Network security","Protecting a network and the data moving through it.",""],
+["l9","Lecture 9","OSI model","A 7-layer way of describing how networks work, from cables up to apps.",""],
+["l9","Lecture 9","DMZ","A middle zone for public-facing servers, kept apart from the private network.","A bank's ATM lobby: public, but not the vault"],
+["l9","Lecture 9","Trust zone","A part of the network grouped by how much it can be trusted.","Public street vs staff-only area"],
+["l9","Lecture 9","Firewall","Checks traffic going in and out and blocks what breaks the rules.","A security guard with a rulebook · blocking port 23"],
+["l9","Lecture 9","Reject vs drop","Reject blocks and tells the sender. Drop blocks silently.","\"Go away\" vs ignoring the knock"],
+["l9","Lecture 9","Packet filtering firewall","Only checks the label (where from, where to). Fast but basic.","A toll booth that only checks your road-tax sticker"],
+["l9","Lecture 9","Stateful firewall","Remembers ongoing conversations and checks each message fits.","A guard who remembers you came in earlier"],
+["l9","Lecture 9","IDS","Watches traffic and raises an alarm when something looks wrong.","A burglar alarm · Snort"],
+["l9","Lecture 9","IPS","Watches traffic and also blocks the bad stuff automatically.","An alarm that also locks the door · Suricata"],
+["l9","Lecture 9","VPN","A secret tunnel for your internet traffic so nobody can read it on the way.","A locked box for posting documents · working from home"],
+["l9","Lecture 9","WAF","A firewall for websites that blocks web tricks like SQL injection.",""],
+["l9","Lecture 9","Network segmentation","Splitting the network into separate sections so one break-in can't spread everywhere.","Locked floors in an office building"],
+// ---- Lecture 10
+["l9","Lecture 10","Eavesdropping","Secretly listening to Wi-Fi traffic that isn't scrambled.","Someone overhearing your phone call on the bus"],
+["l9","Lecture 10","Man-in-the-middle","A hacker sits secretly between you and a website, reading or changing what's sent.","Someone opening your letters before passing them on"],
+["l9","Lecture 10","Evil twin","A fake Wi-Fi hotspot with a real-looking name.","\"KLIA Free WiFi\" vs the real \"KLIA_Free_WiFi\""],
+["l9","Lecture 10","Rogue access point","A fake or unauthorised Wi-Fi point set up to catch people's data.",""],
+["l9","Lecture 10","WEP","The oldest Wi-Fi lock (1999). Breaks in minutes.","A rusty padlock"],
+["l9","Lecture 10","WPA2","The common Wi-Fi lock (2004). OK, but weak passwords make it crackable.","A good deadbolt"],
+["l9","Lecture 10","WPA3","The newest and safest Wi-Fi lock (2018). Recommended.","A smart lock"],
+["l9","Lecture 10","Personal vs Enterprise Wi-Fi","Personal: everyone shares one password. Enterprise: each person has their own login.","Home router vs office Wi-Fi"],
+["l9","Lecture 10","WPS","A push-button Wi-Fi connect feature with a known weakness. Turn it off.",""],
+["l9","Lecture 10","MDM","Software companies use to control staff phones and wipe them if lost.",""],
+["l9","Lecture 10","BYOD","Bring Your Own Device: staff use their own phones for work.",""],
+// ---- Lecture 11
+["l9","Lecture 11","Log","An automatic diary of what happened on a system: who, what, when, where.","\"Admin failed login 10 times at 2:47am\""],
+["l9","Lecture 11","SIEM","Collects logs from everywhere, spots suspicious patterns and raises alerts.","One screen instead of watching 500 CCTV feeds · Splunk"],
+["l9","Lecture 11","SOAR","Automatically reacts to alerts by following a set plan.","Locks a hacked account instantly, no human needed"],
+["l9","Lecture 11","Security event","Anything that happens on a system.","Antivirus blocks a file"],
+["l9","Lecture 11","Security incident","An event that actually causes harm or breaks the rules.","The file ran and locked your data"],
+["l9","Lecture 11","Preparation","Getting ready before any attack: a plan, a team, tools and training.","Fire drills before a fire"],
+["l9","Lecture 11","Detection & Analysis","Noticing something's wrong and confirming it's a real attack.","Checking an alert: 200 failed logins in 2 minutes"],
+["l9","Lecture 11","Containment, Eradication & Recovery","Stop it spreading, remove it, then get back to normal.","Unplug the infected laptop, clean it, restore from backup"],
+["l9","Lecture 11","Post-incident activity","Afterwards, review what happened and improve. No blaming.","A lessons-learned meeting"],
+["l9","Lecture 11","Post-incident report","Write-up of the attack: summary, timeline, cause, damage, what was done, lessons.",""],
+// ---- Lecture 12
+["l12","Lecture 12","Digital forensics","Collecting and studying digital evidence carefully so it can be used in court.","CSI for computers"],
+["l12","Lecture 12","Forensic steps","Copy → collect → pick what matters → study it → report.",""],
+["l12","Lecture 12","Imaging","Making an exact copy of a drive so you never touch the original.","Photographing a crime scene before anyone moves anything"],
+["l12","Lecture 12","Write blocker","A device that stops anything being changed on the evidence drive.","Read-only gloves"],
+["l12","Lecture 12","Chain of custody","A record of everyone who handled the evidence and when.","A signed sign-out sheet for evidence"],
+["l12","Lecture 12","File carving","Recovering deleted files, which are still on the disk until written over.",""],
+["l12","Lecture 12","Magic number","The first few bytes of a file that reveal its real type, even if renamed.","Renaming .docx to .jpg doesn't fool it"],
+["l12","Lecture 12","Live RAM analysis","Grabbing what's in memory before the computer is switched off, because it disappears.",""],
+["l12","Lecture 12","USBSTOR","A Windows record of which USB sticks were plugged in.",""],
+["l12","Lecture 12","Shellbags","Windows records proving a folder existed and was opened, even if deleted.",""],
+// ---- Lecture 13
+["l12","Lecture 13","Security governance","The rules and responsibilities that make sure security actually happens.","A school principal setting the rules"],
+["l12","Lecture 13","Policy","The big must-follow rule: what and why.","\"We always serve safe food\""],
+["l12","Lecture 13","Standard","A specific must-follow requirement.","\"Chicken cooked to 75°C\""],
+["l12","Lecture 13","Procedure (SOP)","Step-by-step instructions.","The recipe"],
+["l12","Lecture 13","Guideline","A helpful tip. Not compulsory.","\"Marinate overnight tastes better\""],
+["l12","Lecture 13","ISO 27001","The international security standard. Pass the audit and you get a certificate.","A food hygiene certificate on the wall"],
+["l12","Lecture 13","ISMS","The security system ISO 27001 asks you to build: find risks, decide, write rules, follow them, keep improving.","Like going to the gym: stop and it fades"],
+["l12","Lecture 13","NIST CSF","A free US security guide with 5 steps: Identify, Protect, Detect, Respond, Recover. No certificate.","A free workout plan PDF"],
+["l12","Lecture 13","Compliance","Following rules that the law forces on you. Not optional.","Speed limits"],
+["l12","Lecture 13","GDPR","Europe's strict privacy law. Applies anywhere Europeans' data is used. Huge fines.","Meta was fined €1.2 billion (2023)"],
+["l12","Lecture 13","GDPR six rights","Be told, see your data, fix it, delete it, take it elsewhere, say stop.","Informed, Access, Rectification, Erasure, Portability, Object"],
+["l12","Lecture 13","PDPA","Malaysia's (and Singapore's) privacy law: ask permission, use data only as promised, keep it safe.","The local cousin of GDPR"],
+["l12","Lecture 13","Phishing simulation","The company sends fake scam emails to train staff safely.","Click it and you get a quick lesson"],
+// ---- Lecture 14
+["l12","Lecture 14","Risk","The chance something bad happens when a danger hits a weak spot.","Zero risk doesn't exist"],
+["l12","Lecture 14","Asset","Anything valuable you need to protect.","Data, computers, people"],
+["l12","Lecture 14","Threat","Something that could cause harm.","Hackers, viruses, floods"],
+["l12","Lecture 14","Vulnerability","A weak spot that a threat could use.","A bug, a wrong setting, a weak password"],
+["l12","Lecture 14","Risk level","How likely × how bad. Fix the biggest first.","Shown on a risk matrix"],
+["l12","Lecture 14","Avoid a risk","Stop doing the risky thing.","Don't keep customer data on a USB stick"],
+["l12","Lecture 14","Reduce a risk","Add protection to make it less likely or less damaging.","Firewalls, updates, strong passwords"],
+["l12","Lecture 14","Transfer a risk","Make someone else carry the cost.","Cyber insurance"],
+["l12","Lecture 14","Accept a risk","Live with a small risk because fixing it costs too much.","A minor issue on an unimportant test computer"],
+["l12","Lecture 14","Personal data","Any information that can identify a person.","Name, address, phone number, social media"],
+["l12","Lecture 14","Privacy","Your right to control your own personal information.",""],
+];
+const FULL = {"SOC": "Security Operations Centre", "SQL injection": "SQL = Structured Query Language", "Nmap": "Network Mapper", "AES": "Advanced Encryption Standard", "RSA": "Rivest–Shamir–Adleman (the 3 inventors' surnames)", "MD5": "Message Digest 5", "SHA-256": "Secure Hash Algorithm, 256-bit", "PKI": "Public Key Infrastructure", "MFA": "Multi-Factor Authentication", "SSO": "Single Sign-On", "DAC": "Discretionary Access Control", "MAC": "Mandatory Access Control", "RBAC": "Role-Based Access Control", "IaaS": "Infrastructure as a Service", "PaaS": "Platform as a Service", "SaaS": "Software as a Service", "IoT": "Internet of Things", "EDR": "Endpoint Detection and Response", "XDR": "Extended Detection and Response", "MTTD / MTTR": "Mean Time To Detect / Mean Time To Respond", "LOLBins": "Living-Off-the-Land Binaries", "CVSS": "Common Vulnerability Scoring System", "CVE": "Common Vulnerabilities and Exposures", "NAC": "Network Access Control", "OSI model": "Open Systems Interconnection model", "DMZ": "Demilitarised Zone", "IDS": "Intrusion Detection System", "IPS": "Intrusion Prevention System", "VPN": "Virtual Private Network", "WAF": "Web Application Firewall", "WEP": "Wired Equivalent Privacy", "WPA2": "Wi-Fi Protected Access 2", "WPA3": "Wi-Fi Protected Access 3", "WPS": "Wi-Fi Protected Setup", "MDM": "Mobile Device Management", "BYOD": "Bring Your Own Device", "SIEM": "Security Information and Event Management", "SOAR": "Security Orchestration, Automation and Response", "USBSTOR": "USB Storage (a Windows registry key)", "ISO 27001": "ISO = International Organization for Standardization", "ISMS": "Information Security Management System", "NIST CSF": "National Institute of Standards and Technology Cybersecurity Framework", "NIST CSF 5 steps": "National Institute of Standards and Technology Cybersecurity Framework", "GDPR": "General Data Protection Regulation", "PDPA": "Personal Data Protection Act", "Procedure (SOP)": "SOP = Standard Operating Procedure", "CIA triad": "Confidentiality, Integrity, Availability", "3 ways to control access": "DAC = Discretionary, MAC = Mandatory, RBAC = Role-Based Access Control", "3 network protectors": "IDS/IPS = Intrusion Detection/Prevention System · VPN = Virtual Private Network", "3 cloud types": "IaaS = Infrastructure, PaaS = Platform, SaaS = Software as a Service", "Wi-Fi locks, old to new": "WEP = Wired Equivalent Privacy · WPA = Wi-Fi Protected Access"};
+const fullOf = c => FULL[c[2]] ? `<span class="full">${esc(FULL[c[2]])}</span>` : "";
+const WORLDS = [
+  {id:"hooks", name:"Exam hooks", sub:"The must-know lists", c:"#e68a00"},
+  {id:"l1", name:"Lectures 1–4", sub:"Threats, malware, scams", c:"#c62828"},
+  {id:"l5", name:"Lectures 5–8", sub:"Crypto, access, cloud, endpoints", c:"#e65100"},
+  {id:"l9", name:"Lectures 9–11", sub:"Networks, Wi-Fi, incidents", c:"#2e7d32"},
+  {id:"l12", name:"Lectures 12–14", sub:"Forensics, laws, risk", c:"#00838f"},
+  {id:"all", name:"Boss level", sub:"Everything mixed", c:"#ad1457"},
+];
+const LEVELS = [[0,"Script kiddie"],[150,"Phishing spotter"],[400,"Firewall rookie"],[800,"SOC analyst"],[1400,"Incident responder"],[2200,"Pen tester"],[3200,"Security architect"],[4500,"CISO"]];
+const ROUND = 12, TIME = 15, KEY = "cyberQuest.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const W = Object.fromEntries(WORLDS.map(w => [w.id, w]));
+let S = {xp:0, best:{}, stars:{}, mode:"quiz"};
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pool = id => C.filter(c => id === "all" || c[0] === id);
+
+function level(){
+  let i = 0; while (i + 1 < LEVELS.length && S.xp >= LEVELS[i + 1][0]) i++;
+  const lo = LEVELS[i][0], hi = LEVELS[i + 1] ? LEVELS[i + 1][0] : lo + 1000;
+  $("lvl").innerHTML = `Level ${i + 1} · <b>${LEVELS[i][1]}</b> <span style="float:right;margin-left:12px">${S.xp} XP</span><div class="xp"><div style="width:${Math.min(100, (S.xp - lo) / (hi - lo) * 100)}%"></div></div>`;
+}
+const starsHtml = n => [1,2,3].map(k => `<span class="star ${k <= n ? "on" : ""}">★</span>`).join("");
+
+function home(){
+  clearInterval(G.tick);
+  level();
+  $("view").innerHTML = `
+    <div class="modes"><button data-m="quiz" aria-pressed="${S.mode==="quiz"}">Quiz game</button><button data-m="flip" aria-pressed="${S.mode==="flip"}">Flip cards</button></div>
+    <p class="sub">${S.mode === "quiz" ? `Pick a world. ${ROUND} questions, ${TIME} seconds each, 3 lives. Answer fast and keep your streak for big combos. Get one wrong and you'll see a simple explanation.` : "Pick a world. Tap the card to flip it, then say if you knew it. Misses come back."}</p>
+    <div class="worlds">${WORLDS.map(w => `<button class="world" style="--c:${w.c}" data-w="${w.id}"><h3>${w.name}</h3><small>${w.sub} · ${pool(w.id).length} cards</small>${S.mode === "quiz" ? `<span class="best">${S.best[w.id] ? "Best " + S.best[w.id] : "Not played"}</span><span class="stars">${starsHtml(S.stars[w.id] || 0)}</span>` : ""}</button>`).join("")}</div>`;
+}
+
+// ---------------- quiz ----------------
+const G = {};
+function start(id){
+  const p = pool(id);
+  Object.assign(G, {id, c: W[id].c, qs: shuffle(p.slice()).slice(0, ROUND), i: 0, score: 0, combo: 0, best: 0, lives: 3, right: 0, miss: [], tick: null});
+  ask();
+}
+function ask(){
+  clearInterval(G.tick);
+  if (G.i >= G.qs.length || G.lives <= 0) return end();
+  const q = G.qs[G.i], flip = Math.random() < .5;   // half the time show the meaning and ask for the term
+  const others = shuffle(pool(G.id === "all" ? "all" : G.id).filter(c => c !== q)).slice(0, 3);
+  const opts = shuffle([q, ...others]);
+  G.cur = {q, flip, opts, t: TIME, done: false};
+  const prompt = flip ? q[3] : q[2];
+  $("view").innerHTML = `
+    <div class="hud"><button class="back" id="quit">← Worlds</button><span class="combo" id="combo"></span><span class="hearts">${[0,1,2].map(k => `<span class="heart ${k < G.lives ? "" : "off"}">♥</span>`).join("")}</span><span class="score" id="score">${G.score}</span></div>
+    <div class="timer"><div id="bar"></div></div>
+    <div class="q" style="--c:${G.c}">
+      <div class="meta"><span>${esc(q[1])}</span><span>Question ${G.i + 1} of ${G.qs.length}</span></div>
+      <p class="prompt ${flip ? "long" : ""}">${esc(prompt)}</p>${flip ? "" : fullOf(q)}
+      <p class="ask">${flip ? "Which term matches this meaning?" : "What does this mean?"}</p>
+      <div class="opts" style="--c:${G.c}">${opts.map((o, k) => `<button class="opt" data-o="${k}"><kbd>${"ABCD"[k]}</kbd><span>${esc(flip ? o[2] : o[3])}</span></button>`).join("")}</div>
+    </div>`;
+  if (G.combo >= 2) { const el = $("combo"); el.textContent = `Combo ×${Math.min(G.combo, 5)}`; el.classList.add("show"); }
+  const t0 = Date.now();
+  G.tick = setInterval(() => {
+    const left = TIME - (Date.now() - t0) / 1000; G.cur.t = left;
+    $("bar").style.width = Math.max(0, left / TIME * 100) + "%";
+    if (left <= 0) answer(-1);
+  }, 100);
+}
+function answer(k){
+  const cur = G.cur; if (!cur || cur.done) return; cur.done = true; clearInterval(G.tick);
+  const ok = k >= 0 && cur.opts[k] === cur.q;
+  const right = cur.opts.indexOf(cur.q);
+  document.querySelectorAll(".opt").forEach((b, n) => { b.disabled = true; if (n === right) b.classList.add("ok"); else if (n === k) b.classList.add("bad"); else b.classList.add("dim"); });
+  if (ok) {
+    G.combo++; G.right++; G.best = Math.max(G.best, G.combo);
+    const pts = (10 + Math.ceil(Math.max(0, cur.t))) * Math.min(G.combo, 5);
+    G.score += pts; $("score").textContent = G.score;
+    const f = document.createElement("div"); f.className = "float"; f.textContent = "+" + pts; document.body.appendChild(f); setTimeout(() => f.remove(), 900);
+  } else {
+    G.combo = 0; G.lives--; G.miss.push(cur.q);
+  }
+  G.i++;
+  if (ok) { setTimeout(ask, 900); return; }
+  const box = document.createElement("div"); box.className = "learn";
+  box.innerHTML = `<b>${esc(cur.q[2])}</b>${fullOf(cur.q)} = ${esc(cur.q[3])}${cur.q[4] ? `<span>Think of it like: ${esc(cur.q[4])}</span>` : ""}<button class="btn" id="next">Next</button>`;
+  document.querySelector(".q").appendChild(box); $("next").focus();
+}
+function end(){
+  clearInterval(G.tick);
+  const n = G.i, acc = n ? Math.round(G.right / n * 100) : 0;
+  const stars = G.lives <= 0 ? (acc >= 50 ? 1 : 0) : acc >= 90 ? 3 : acc >= 70 ? 2 : 1;
+  const prevBest = S.best[G.id] || 0, rec = G.score > prevBest;
+  S.best[G.id] = Math.max(prevBest, G.score); S.stars[G.id] = Math.max(S.stars[G.id] || 0, stars); S.xp += G.score; save(); level();
+  const title = G.lives <= 0 ? "Out of lives!" : stars === 3 ? "Flawless hacker defence!" : stars === 2 ? "Great run!" : "Good start, go again!";
+  $("view").innerHTML = `
+    <div class="endc" style="--c:${G.c}">
+      <h2>${title}</h2>
+      <div class="stars">${starsHtml(stars)}</div>
+      <div class="big">${G.score}</div><div>${rec ? "New best score!" : "Best: " + S.best[G.id]}</div>
+      <div class="grid3"><div><b>${acc}%</b>accuracy</div><div><b>${G.best}</b>best streak</div><div><b>+${G.score}</b>XP</div></div>
+      <div class="btns"><button class="btn" id="again">Play again</button>${G.miss.length ? `<button class="btn alt" id="retry">Replay my ${G.miss.length} misses</button>` : ""}<button class="btn alt" id="home">Worlds</button></div>
+      ${G.miss.length ? `<div class="miss"><h3>Learn these</h3>${G.miss.map(m => `<div><b>${esc(m[2])}</b>${fullOf(m)}${esc(m[3])}</div>`).join("")}</div>` : ""}
+    </div>`;
+}
+function retryMisses(){
+  const m = G.miss.slice();
+  Object.assign(G, {qs: shuffle(m), i: 0, score: 0, combo: 0, best: 0, lives: 3, right: 0, miss: []});
+  ask();
+}
+
+// ---------------- flip cards ----------------
+const F = {};
+function flipStart(id){ Object.assign(F, {id, c: W[id].c, q: shuffle(pool(id).slice()), known: 0, total: pool(id).length, open: false}); flipShow(); }
+function flipShow(){
+  const c = F.q[0];
+  if (!c) { $("view").innerHTML = `<div class="endc" style="--c:${F.c}"><h2>Deck cleared!</h2><div class="stars">${starsHtml(3)}</div><p>You knew all ${F.total} cards.</p><div class="btns"><button class="btn" id="home">Worlds</button></div></div>`; S.xp += F.total; save(); level(); return; }
+  $("view").innerHTML = `
+    <div class="hud"><button class="back" id="quit">← Worlds</button><span class="score">${F.known} / ${F.total}</span></div>
+    <div class="timer"><div style="width:${F.known / F.total * 100}%;background:var(--ok)"></div></div>
+    <button class="card" id="card" style="--c:${F.c}"><span class="t">${esc(c[2])}</span>${fullOf(c)}${F.open ? `<span class="m">${esc(c[3])}${c[4] ? `<em>Example: ${esc(c[4])}</em>` : ""}</span>` : `<small>Say the meaning out loud, then tap to check</small>`}</button>
+    ${F.open ? `<div class="row2"><button class="btn bad" id="no">Not yet</button><button class="btn good" id="yes">Knew it</button></div>` : ""}`;
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.m) { S.mode = t.dataset.m; save(); home(); }
+  else if (t.dataset.w) { S.mode === "quiz" ? start(t.dataset.w) : flipStart(t.dataset.w); }
+  else if (t.dataset.o) answer(+t.dataset.o);
+  else if (t.id === "quit" || t.id === "home") home();
+  else if (t.id === "again") start(G.id);
+  else if (t.id === "retry") retryMisses();
+  else if (t.id === "next") ask();
+  else if (t.id === "card") { F.open = !F.open; flipShow(); }
+  else if (t.id === "yes") { F.q.shift(); F.known++; F.open = false; flipShow(); }
+  else if (t.id === "no") { const c = F.q.shift(); F.q.splice(Math.min(3, F.q.length), 0, c); F.open = false; flipShow(); }
+});
+document.addEventListener("keydown", e => {
+  const k = "abcd".indexOf(e.key.toLowerCase());
+  if (k >= 0 && document.querySelector(".opt")) answer(k);
+  else if (e.key === " " && $("card")) { e.preventDefault(); $("card").click(); }
+});
+home();
+}
+</script>
+</body>
+</html>
