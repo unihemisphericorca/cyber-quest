@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cybersecurity flashcards</title>
-<meta name="claude:search" content="A cybersecurity term quiz game for exam revision: pick a world, answer timed multiple-choice questions on terms and meanings, build combo streaks, keep three lives, earn stars and level up. Includes a flip-card mode and a review of missed cards. Like a Kahoot or Duolingo-style quiz.">
+<meta name="claude:search" content="A cybersecurity term quiz game for exam revision: pick a world, answer timed multiple-choice questions on terms and meanings, build combo streaks, keep three lives, earn stars and level up. Choose Easy, Medium or Hard explanations, from plain words to full technical definitions. Includes a flip-card mode and a review of missed cards. Like a Kahoot or Duolingo-style quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -27,6 +27,8 @@ h1 span{color:var(--yel)}
 .xp div{height:100%;background:var(--yel);transition:width .5s}
 .modes{display:flex;gap:8px;margin:16px 0 4px}
 .modes button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid rgba(255,255,255,.35);background:none;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.lv{align-items:center;flex-wrap:wrap;margin-top:8px}.lv span{color:var(--soft);font-weight:600;margin-right:4px}
+.modes.lv button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#18323a}
 .modes button[aria-pressed=true]{background:#fff;color:#0f4c5c;border-color:#fff}
 p.sub{color:var(--soft);margin:6px 0 16px}
 .worlds{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
@@ -303,6 +305,396 @@ const C = [
 ["l12","Lecture 14","Personal data","Any information that can identify a person.","Name, address, phone number, social media"],
 ["l12","Lecture 14","Privacy","Your right to control your own personal information.",""],
 ];
+const MED = [
+// hooks 0-13
+"Name the concept, explain what it does, then give a real-world example — each part earns a mark.",
+"The 3 core security goals: Confidentiality (only authorised people see it), Integrity (data isn't altered), Availability (systems are up when needed).",
+"Cryptography protects Confidentiality, Integrity, Authentication (proving identity) and Non-repudiation (sender can't deny it).",
+"Incident response lifecycle: Preparation → Detection & Analysis → Containment, Eradication & Recovery → Post-incident activity.",
+"Containment stops the attack spreading, Eradication removes the threat, Recovery restores normal operations.",
+"The NIST framework's 5 functions: Identify assets, Protect them, Detect attacks, Respond to incidents, Recover afterwards.",
+"DAC: the owner sets permissions. MAC: the system enforces security labels. RBAC: permissions follow your job role.",
+"Authentication factors: knowledge (password), possession (phone or token), inherence (biometrics like fingerprints).",
+"Main malware types: Virus, Worm, Trojan, Ransomware, Spyware.",
+"Firewall filters traffic, IDS/IPS detects (and blocks) intrusions, VPN creates an encrypted tunnel.",
+"Vulnerability scan finds weaknesses, penetration test exploits them to prove impact, audit checks compliance.",
+"IaaS: rent virtual servers. PaaS: rent a managed platform for your app. SaaS: use finished software online.",
+"Risk treatment options: Avoid, Reduce (mitigate), Transfer (e.g. insurance), Accept.",
+"Wi-Fi security protocols from weakest to strongest: Open → WEP → WPA → WPA2 → WPA3.",
+// L1 14-24
+"Protecting systems, networks and data from digital attacks and unauthorised access.",
+"Any possible malicious attempt to access, damage or disrupt digital assets.",
+"A 24/7 team that monitors, detects and responds to security threats in real time.",
+"Monitors logs and alerts, then analyses suspicious activity to spot threats early.",
+"Contains an active attack, coordinates the response, recovers systems and finds the root cause.",
+"Designs preventive security controls such as firewalls, access rules and MFA.",
+"Privately reporting a vulnerability to the vendor so it can be patched before it's made public.",
+"Drawing conclusions only from verified evidence, using documented, repeatable methods.",
+"Focusing on fixing problems and learning from mistakes instead of blaming individuals, so people report issues early.",
+"An incident where sensitive data is accessed or stolen without authorisation.",
+"Destructive wiper malware disguised as ransomware; data couldn't be recovered even if victims paid. Over $10B damage.",
+// L2 25-35
+"Malicious software designed to damage systems, steal data or gain unauthorised access.",
+"Malware that attaches to a legitimate file and spreads only when a user runs that file.",
+"Self-replicating malware that spreads across networks automatically, with no host file or user action.",
+"Malware disguised as legitimate software; it doesn't replicate but tricks users into installing it (often opening a backdoor).",
+"Malware that encrypts your files and demands a ransom payment, usually in cryptocurrency, for the decryption key.",
+"Malware that secretly monitors user activity and collects personal data.",
+"Malware or hardware that records keystrokes to capture passwords and other sensitive input.",
+"The stages of a malware attack: Infection → Execution → Spread → Impact.",
+"Financial gain (cybercriminals), espionage (state actors), disruption (hacktivists) and sabotage.",
+"Ransomware that infected 200,000+ computers in 150 countries through an unpatched Windows SMB flaw, disrupting the UK NHS.",
+"A state-made worm spread via USB that sabotaged centrifuges at an Iranian nuclear facility.",
+// L3 36-47
+"Manipulating people psychologically so they reveal information or bypass security.",
+"Emotional levers attackers exploit: authority, urgency, familiarity, fear and trust.",
+"Fraudulent messages impersonating a trusted sender to steal credentials or personal details.",
+"Phishing targeted at a specific person, using their personal details to look convincing.",
+"Voice phishing: scam phone calls, often with a spoofed caller ID.",
+"SMS phishing: scam text messages with malicious links.",
+"Inventing a believable scenario and false identity to persuade someone to share information.",
+"Luring victims with a tempting item, such as an infected USB drive left in public.",
+"Cracking a password by systematically trying every possible combination.",
+"Guessing passwords using lists of common words and previously leaked passwords.",
+"Reusing username/password pairs leaked from one breach to log into other sites.",
+"A habit: pause, think about the request, and verify the sender through another channel before acting.",
+// L4 48-56
+"Evaluating whether security controls are correctly implemented, working as intended and meeting requirements.",
+"An automated scan that identifies and ranks known weaknesses without exploiting them.",
+"An authorised, mostly manual simulated attack that exploits weaknesses to prove real-world impact.",
+"A formal review of configurations, policies and procedures against a security standard.",
+"Testing with no prior knowledge of the target, simulating an external attacker.",
+"Testing with full access to source code, documentation and network diagrams.",
+"A network scanning tool that discovers hosts, open ports and running services.",
+"Inserting malicious database commands into an input field so the database executes them.",
+"Injecting malicious script into a trusted website so it runs in other users' browsers and can steal session data.",
+// L5 57-73
+"Using mathematical algorithms and keys to convert readable data into an unreadable form, protecting it.",
+"Plaintext is the original readable data; ciphertext is the encrypted, unreadable output.",
+"Assurance that someone cannot deny sending a message or performing an action — usually provided by digital signatures.",
+"Encryption using one shared secret key for both encrypting and decrypting; fast, good for large data.",
+"Encryption using a key pair: a public key to encrypt and a private key to decrypt; slower, used for key exchange and signatures.",
+"The most widely used symmetric encryption standard, protecting disks, Wi-Fi and messaging apps.",
+"A widely used asymmetric algorithm, often used to securely exchange a symmetric key.",
+"A one-way function that produces a fixed-length digest; any change to the input gives a completely different hash. Used to check integrity.",
+"An older hash algorithm now considered broken due to collision attacks; unsafe for passwords.",
+"A current standard hash algorithm producing a 256-bit (64 hex character) digest; used for file integrity and Bitcoin.",
+"A precomputed table of hashes used to quickly reverse password hashes.",
+"Adding a unique random value to each password before hashing, so identical passwords produce different hashes and rainbow tables fail.",
+"A hash of a message encrypted with the sender's private key; anyone can verify it with the public key. Proves authenticity and integrity.",
+"An image or typed version of a signature; shows intent but provides little security.",
+"The system of policies, certificate authorities, certificates and software that manages public keys and trusted identities.",
+"A trusted organisation that verifies identities and issues, signs and revokes digital certificates.",
+"An electronic document issued by a CA that links an identity (like a website) to its public key.",
+// L6 74-88
+"Controlling who can access which resources, through authentication and authorisation.",
+"Verifying a user's identity, e.g. with a password, token or biometric.",
+"Determining what an authenticated user is permitted to do.",
+"Requiring two or more different types of authentication factor to log in.",
+"One authentication that gives access to multiple systems; convenient, but should be protected with MFA.",
+"Granting users only the minimum access rights needed to do their job.",
+"Accessing only the information your current task requires, even if you have wider permissions.",
+"Identity lifecycle: provision access when someone joins, adjust it when they change role, revoke it immediately when they leave.",
+"An access model where the resource owner decides who can access it.",
+"An access model where the system enforces access using security labels and clearances that users can't change.",
+"An access model where permissions are assigned to job roles, and users inherit them through their role.",
+"Using multiple layers of physical, technical and administrative controls so one failure doesn't expose everything.",
+"A physical security entrance with two interlocking doors; only one can be open at a time.",
+"The technical process of restoring IT systems and data after an outage or disaster.",
+"A broader plan to keep critical business operations running before, during and after a disruption.",
+// L7 89-98
+"Delivering computing resources (servers, storage, software) on demand over the internet, paying for what you use.",
+"Infrastructure as a Service: you rent virtual machines and manage the OS, applications and data yourself.",
+"Platform as a Service: you deploy your application; the provider manages the underlying platform and infrastructure.",
+"Software as a Service: complete applications delivered over the internet with nothing to install or maintain.",
+"The provider secures the underlying infrastructure; the customer secures their own data, configurations and user access.",
+"Incorrect cloud settings that accidentally expose data — the leading cause of cloud breaches.",
+"Multiple customers sharing the same physical hardware; weak isolation could let data leak between them.",
+"A software-emulated computer with its own operating system, giving strong isolation but using more resources.",
+"A lightweight package for an application that shares the host OS kernel; faster than a VM but less isolated.",
+"Attackers using stolen cloud credentials to mine cryptocurrency on your resources, leaving you with the bill.",
+// L8 99-114
+"Any device that connects to a network, such as laptops, phones, POS terminals or IoT sensors.",
+"Reducing a device's attack surface: disabling unused services and ports, encrypting the disk, using a firewall and screen lock.",
+"Internet-connected everyday devices that collect data and act automatically, like smart cameras and sensors.",
+"A 2016 botnet of ~600,000 IoT devices with default passwords, used for a massive DDoS attack on DNS provider Dyn.",
+"Endpoint Detection and Response: tools that continuously monitor device behaviour to detect, investigate and stop threats.",
+"Extended Detection and Response: correlates threat data across endpoints, network, cloud, email and identity.",
+"Automatic collection of data from devices, sent to a central system for monitoring.",
+"Average time taken to detect an incident, and average time taken to respond to it.",
+"How long an attacker remains undetected inside a network.",
+"An alert triggered by normal, harmless activity mistakenly flagged as malicious.",
+"Legitimate built-in system tools (like PowerShell) abused by attackers to avoid detection.",
+"A structured process for fixes: Identify → Evaluate → Test → Approve → Deploy → Verify.",
+"A 0–10 severity score for vulnerabilities; Critical (9.0–10) should be patched within 24–72 hours.",
+"A public catalogue of known vulnerabilities, each with a unique ID.",
+"Checks a device's security posture (patches, antivirus) before allowing it on the network; failing devices are quarantined.",
+"A security model of \"never trust, always verify\": every user and device is checked continuously, even inside the network.",
+// L9 115-127
+"Protecting a network and the data travelling across it from unauthorised access and attacks.",
+"A 7-layer reference model that describes how network communication works, from physical cables to applications.",
+"A separate network zone between the internet and the internal network, hosting public-facing servers.",
+"A network segment grouped by trust level and separated by a security boundary.",
+"A device or software that filters incoming and outgoing traffic based on rules, allowing or blocking it.",
+"Reject blocks traffic and sends an error back; drop silently discards it with no reply.",
+"A basic firewall that checks only packet headers: source/destination IP, port and protocol.",
+"A firewall that tracks active connections and only allows packets that belong to an approved session.",
+"Intrusion Detection System: monitors traffic and alerts administrators to suspicious activity.",
+"Intrusion Prevention System: detects malicious traffic and automatically blocks it.",
+"An encrypted tunnel across a public network that protects data in transit and hides your IP address.",
+"A firewall that inspects web (application-layer) traffic to block attacks like SQL injection and XSS.",
+"Dividing a network into isolated segments to limit how far an attacker can move (lateral movement).",
+// L10 128-138
+"Passively capturing unencrypted wireless traffic without interfering with it.",
+"An attacker secretly intercepts communication between two parties and can read or alter it.",
+"A rogue Wi-Fi access point that imitates a legitimate network name to intercept users' traffic.",
+"An unauthorised wireless access point connected to or imitating a network, used to capture data.",
+"An early Wi-Fi security protocol (1999) with weak encryption that can be cracked in minutes.",
+"The Wi-Fi standard since 2004; secure enough with a strong password but vulnerable to attacks like KRACK.",
+"The newest Wi-Fi standard (2018): protects against offline password guessing and encrypts open networks.",
+"Personal mode uses one shared password; Enterprise mode gives each user their own login, checked by a RADIUS server.",
+"A convenience feature for connecting devices with a button or PIN; it has a known vulnerability and should be disabled.",
+"Software that lets an organisation enforce security policies on mobile devices and remotely wipe them.",
+"A policy allowing employees to use personal devices for work, usually secured with MDM.",
+// L11 139-148
+"An automatically generated record of an event: who did what, when and from where.",
+"A system that collects logs from many sources, correlates events and raises security alerts.",
+"A platform that automates incident response using predefined playbooks, like locking a compromised account.",
+"Any observable occurrence on a system, such as a login or blocked file.",
+"An event that actually violates security policy or causes harm.",
+"Getting ready before incidents: an incident response plan, a trained team, tools like SIEM, and a communication plan.",
+"Identifying a possible incident and confirming it: its scope, entry point and severity.",
+"Isolate affected systems, remove the threat, then restore from clean backups.",
+"A blame-free review after an incident: timeline, root cause, lessons learned and plan updates.",
+"A formal write-up: executive summary, timeline, root cause, impact, actions taken, lessons and recommendations.",
+// L12 149-158
+"Collecting, preserving and analysing digital evidence in a way that is admissible in court.",
+"Imaging → Preparation & extraction → Identification → Analysis → Reporting.",
+"Creating an exact bit-by-bit copy of a storage device so the original evidence is never altered.",
+"A device that prevents any data being written to an evidence drive during examination.",
+"A documented record of who handled the evidence, when, and how it was stored.",
+"Recovering deleted files from raw disk data by searching for known file signatures.",
+"Fixed bytes at the start of a file that identify its real file type, regardless of its extension.",
+"Capturing volatile memory (running processes, keys, network connections) before a computer is powered off.",
+"A Windows registry key that records which USB storage devices have been connected.",
+"Windows registry entries that show a folder existed and was opened, even after it's deleted.",
+// L13 159-171
+"The framework of policies, roles and accountability that directs how an organisation manages security.",
+"A high-level, mandatory statement of what must be done and why.",
+"A specific, mandatory requirement that supports a policy.",
+"Detailed step-by-step instructions for carrying out a task.",
+"Recommended best practice that is advisory, not mandatory.",
+"An international, certifiable standard for information security; organisations build an ISMS and are audited for certification.",
+"A systematic approach to managing security: identify risks, choose controls, document, operate, then monitor and improve.",
+"A free, flexible US cybersecurity framework (no certification) built on Identify, Protect, Detect, Respond, Recover.",
+"Meeting external legal, regulatory or industry requirements; it's mandatory.",
+"EU data protection law (2018) covering EU residents' data anywhere; fines up to €20M or 4% of global revenue.",
+"Right to be informed, access, rectification, erasure (\"right to be forgotten\"), data portability and to object.",
+"Malaysia's personal data law: requires consent, purpose limitation, security, and rights to access and correct data.",
+"Sending staff fake phishing emails to test and train them; those who click receive immediate training.",
+// L14 172-182
+"The potential for loss when a threat exploits a vulnerability in an asset.",
+"Anything of value to the organisation that needs protecting: data, systems, people.",
+"A potential cause of harm, such as hackers, malware or natural disasters.",
+"A weakness that a threat could exploit, such as a software bug or weak password.",
+"Risk = likelihood × impact, plotted on a risk matrix so the highest risks are treated first.",
+"Eliminating the risk by not doing the risky activity at all.",
+"Applying controls (like patching or encryption) to lower a risk's likelihood or impact.",
+"Shifting the financial impact of a risk to a third party, such as through cyber insurance.",
+"Consciously accepting a low risk because the cost of treating it outweighs the benefit.",
+"Any information that can identify an individual, like name, address or phone number.",
+"An individual's right to control how their personal information is collected and used.",
+];
+const HARD = [
+["NAME it → SAY what it does → GIVE a real, named example. 1 mark each part.",""],
+["Confidentiality (kept secret), Integrity (unchanged), Availability (up when needed).","Encryption · hashing · backups"],
+["Confidentiality, Integrity, Authentication, Non-repudiation.",""],
+["Preparation → Detection & Analysis → Containment, Eradication & Recovery → Post-incident activity.","NIST SP 800-61"],
+["Containment → Eradication → Recovery.",""],
+["Identify, Protect, Detect, Respond, Recover.","Know the house → lock it → alarm → call police → fix window"],
+["DAC: owner decides. MAC: system labels decide. RBAC: your job role decides.",""],
+["Something you know (password), have (phone OTP), are (fingerprint).",""],
+["Virus, Worm, Trojan, Ransomware, Spyware.",""],
+["Firewall, IDS/IPS, VPN.",""],
+["Vulnerability scan, penetration test, security audit.",""],
+["IaaS → PaaS → SaaS.",""],
+["Avoid, Reduce, Transfer, Accept.",""],
+["Open → WEP → WPA → WPA2 → WPA3 (only WPA3 recommended).",""],
+["Protecting systems, networks and programs from digital attacks.","CISA: technologies, processes and practices that protect against attack, damage or unauthorised access"],
+["Any potential malicious attack that seeks to unlawfully access, damage or disrupt digital assets (NIST/ENISA).",""],
+["Centralised 24/7 team that monitors, detects, analyses and responds to threats in real time.",""],
+["Sees the threat: monitors logs and alerts, detects and analyses.","\"3am logins from a new staff account look suspicious\""],
+["Stops the threat: contains damage, coordinates, recovers, finds root cause.","\"We've been hacked — protect the backups!\""],
+["Prevents the threat: designs controls like MFA, access rules, firewalls.","\"Enforce MFA on all logins, no exceptions\""],
+["Report a vulnerability privately to the vendor first so it can be fixed before going public.",""],
+["Conclusions only from verified evidence, using repeatable, documented methods.",""],
+["Fix the problem and learn; hold people accountable without shaming them.",""],
+["Unauthorised access to sensitive information, often leading to identity theft and financial loss.",""],
+["State-linked wiper disguised as ransomware; data unrecoverable even if paid; $10B+ damage.","Spread via a compromised accounting-software update"],
+["Malicious software designed to disrupt, damage or gain unauthorised access to systems.",""],
+["Malware that attaches to a legitimate file and needs user action to spread.","Infected email attachment or macro"],
+["Self-replicating malware that spreads across networks with no host file and no user action.","ILOVEYOU (2000), Stuxnet (2010)"],
+["Malware disguised as legitimate software; does not self-replicate; tricks users into installing it.","Fake update that opens a backdoor"],
+["Malware that encrypts files and demands payment (often Bitcoin) for the key.","WannaCry (2017), Ryuk (2018)"],
+["Secretly monitors user activity and collects data; focuses on stealth, not damage.",""],
+["Records keystrokes to capture passwords and confidential information.",""],
+["Infection → Execution → Spread → Impact.",""],
+["Financial gain, espionage (state actors), disruption (hacktivists), sabotage.",""],
+["Ransomware that hit 200,000+ PCs in 150 countries via an unpatched Windows SMB flaw; disrupted the UK NHS.",""],
+["US–Israeli worm spread by USB that damaged centrifuges at Iran's Natanz nuclear facility.",""],
+["Manipulating human psychology so people reveal information, send money or bypass security.","Exploits people, not technology"],
+["Authority, urgency, familiarity, fear and trust.",""],
+["Fake messages impersonating a trusted sender to steal credentials or details.","Fake bank email with a login link"],
+["Phishing personalised to one specific person using their information.",""],
+["Voice phishing over phone calls, often with a spoofed caller ID.","\"Bank officer\" asks for your OTP"],
+["SMS phishing using deceptive text messages.","Fake parcel-delivery text"],
+["Creating a false scenario and persona to gain trust and extract information.","Fake IT support call"],
+["Luring victims with a physical or digital bait.","Infected USB left in a car park"],
+["Trying every possible password combination.","Defence: long passwords, lockout, CAPTCHA"],
+["Guessing passwords from lists of common words and passwords.",""],
+["Reusing leaked username/password pairs from one breach on other sites.","81% of users reuse passwords"],
+["Pause and verify the sender before acting on any unexpected request.",""],
+["Evaluating security controls: correctly implemented, working as intended, meeting requirements (NIST SP 800-53).",""],
+["Passive, automated scan listing known weaknesses by severity, without exploiting them.","\"Blood test\""],
+["Active, manual, authorised attempt to exploit weaknesses and prove real impact.","\"Stress test\""],
+["Review of configurations, policies and compliance against standards.","\"Annual check-up\""],
+["Tester has zero prior knowledge, like an external attacker.",""],
+["Tester has full access to code, documentation and network diagrams.",""],
+["Network scanner that finds devices, open ports and running services.",""],
+["Inserting database commands into an input field so the database runs them.","' OR '1'='1 login bypass"],
+["Injecting malicious script into a trusted web page so it runs in visitors' browsers and steals sessions.",""],
+["Protecting information with maths: plaintext → ciphertext using an algorithm and a key.",""],
+["Plaintext is readable data; ciphertext is scrambled, unreadable data.",""],
+["The sender cannot deny sending a message or doing an action.","Digital signature"],
+["One shared key encrypts and decrypts; very fast; for large data.","AES · BitLocker disk encryption"],
+["Key pair: public key encrypts, private key decrypts; slower; for key exchange and signatures.","RSA · HTTPS · mailbox analogy"],
+["Most popular symmetric encryption standard; protects disks and WhatsApp messages.",""],
+["Asymmetric standard used to exchange secret keys before switching to AES.",""],
+["One-way function giving a fixed-length \"digital fingerprint\"; any change gives a new hash. Used for integrity.","SHA-256 checksum"],
+["Old hash function now broken (collision attacks); not safe for passwords.",""],
+["Current industry-standard hash; 64-character output; used for file integrity and Bitcoin.",""],
+["Precomputed table of hashes used to crack password hashes fast.",""],
+["Adding a unique random value to each password before hashing so identical passwords give different hashes.","Defeats rainbow tables"],
+["Hash of the message encrypted with the sender's private key; verified with their public key. Proves authenticity, integrity, non-repudiation.",""],
+["An image of a handwritten or typed name; shows intent but has very low security. Not a digital signature.",""],
+["Public Key Infrastructure: the whole system of rules, software, certificates and people for trusted digital identity.","Like the whole MyKad system"],
+["Trusted body that verifies identity and issues, signs and revokes digital certificates.","DigiCert, Let's Encrypt · like JPN"],
+["Electronic document from a CA that binds an identity to a public key.","HTTPS padlock"],
+["Controlling who can access what, when and why — via authentication and authorisation.",""],
+["Proving who you are.","Showing your IC · logging in"],
+["Deciding what you are allowed to do after you log in.","Student views grades, lecturer enters them"],
+["Multi-factor authentication: two or more different factor types.","Password + SMS OTP"],
+["Single sign-on: one login for many systems. Convenient, but protect it with MFA.","Concert wristband"],
+["Give users only the minimum access needed for their job.","Intern can only view project files"],
+["Having access doesn't mean you should look; only access what your task requires.","HR shouldn't browse salaries"],
+["Identity lifecycle: create and assign role → adjust on role change → remove all access immediately on exit.",""],
+["Discretionary Access Control: the resource owner decides who gets access.","Google Drive file sharing"],
+["Mandatory Access Control: the system enforces labels and clearances; users can't change them.","Military Secret / Top Secret"],
+["Role-Based Access Control: permissions attach to job roles, not individuals.","Hospital nurse vs doctor"],
+["Multiple layers so if one fails others protect: physical, technical, administrative.","Guards + MFA + policies"],
+["Physical control: small space with two doors where only one opens at a time.",""],
+["Restoring IT systems and data after a disruption; technical; after the event.",""],
+["Keeping the whole business running before, during and after a disaster; people, process, technology.",""],
+["On-demand delivery of computing services over the internet, pay-as-you-use.",""],
+["Rent virtual hardware; you manage the OS, apps and data.","AWS EC2"],
+["Deploy your app; the provider manages the platform and infrastructure.","Google App Engine"],
+["Use finished software over the internet; no install or maintenance.","Gmail, Microsoft 365"],
+["Provider secures the infrastructure; customer secures their data, configs and access.","Airline vs passenger seatbelt"],
+["The most severe cloud risk: wrong settings exposing data.","Capital One 2019: misconfigured AWS firewall, 100M records"],
+["Customers share physical servers; if isolation fails, data can leak between them.",""],
+["Software emulation of a full computer with its own OS; strong isolation, heavier.",""],
+["Lightweight environment sharing the host OS kernel; fast but larger attack surface.",""],
+["Attackers use stolen cloud keys to mine cryptocurrency on your bill.",""],
+["Any device that connects to a network and communicates data.","Laptop, phone, POS terminal, IoT sensor"],
+["Reducing a device's attack surface: disable unused ports, disk encryption, whitelisting, firewall, screen lock.",""],
+["Internet of Things: internet-connected devices that collect data and act without humans.","Smart cameras, locks, sensors"],
+["~600,000 IoT devices with default passwords used to DDoS DNS provider Dyn.",""],
+["Endpoint Detection & Response: continuously monitors endpoints using behaviour to detect, investigate and respond.",""],
+["Extended Detection & Response: correlates threats across endpoint, network, cloud, email and identity.",""],
+["Automatically collecting data from remote devices and sending it to a central place.",""],
+["Mean time to detect / mean time to respond.",""],
+["How long an intruder stays undetected inside a network.",""],
+["A false alarm: normal activity flagged as a threat.",""],
+["Living-off-the-land binaries: legitimate built-in tools misused by attackers to blend in.","PowerShell"],
+["Identify → Evaluate → Test → Approve → Deploy → Verify.",""],
+["Common Vulnerability Scoring System, 0–10. Critical 9.0–10 → patch in 24–72 hours.",""],
+["Common Vulnerabilities and Exposures: the global catalogue of known flaws.",""],
+["Network Access Control: checks a device's posture before letting it on the network; failures go to quarantine.",""],
+["\"Never trust, always verify\" — even internal devices, checked continuously.",""],
+["Protecting a network and its data in transit from unauthorised access, misuse and attacks.",""],
+["7-layer framework standardising how networks communicate.",""],
+["Buffer zone between the internal network and the internet for public servers.","Bank ATM lobby; web and email servers"],
+["A network segment isolated by a security boundary based on risk and access level.",""],
+["Monitors and controls incoming and outgoing traffic using predefined rules: allow, reject or drop.","Blocking inbound port 23 (Telnet)"],
+["Reject blocks with an error reply; drop blocks silently with no reply.",""],
+["Checks only the \"envelope\": source/destination IP, port, protocol. Fast but limited.","Toll booth checking road tax"],
+["Tracks whole connections and checks packets belong to an approved session.","Guard who remembers you came in"],
+["Intrusion Detection System: monitors traffic and alerts admins to suspicious activity.","Snort"],
+["Intrusion Prevention System: detects and also blocks malicious traffic.","Suricata dropping an exploit"],
+["Encrypted tunnel over a public network; protects data in transit and hides your IP.","Employee working from home"],
+["Web Application Firewall: inspects layer-7 traffic to stop attacks like SQL injection.",""],
+["Dividing a network into isolated segments to limit the blast radius and stop lateral movement.","Guest Wi-Fi vs finance network"],
+["Passively listening to unencrypted wireless traffic without interfering.",""],
+["Attacker secretly sits between two parties, reading and possibly altering traffic.","Rogue café Wi-Fi"],
+["Fake Wi-Fi hotspot with a convincing name that routes your traffic through the attacker.","\"KLIA Free WiFi\""],
+["Unauthorised fake wireless hotspot that captures data and credentials.",""],
+["1999 Wi-Fi protocol; cracked in minutes. Never use.",""],
+["2004 standard; acceptable but vulnerable to KRACK and weak passwords.",""],
+["2018, recommended: SAE stops offline password guessing, forward secrecy, OWE encrypts open networks.",""],
+["Personal: one shared password. Enterprise: individual logins checked by a RADIUS server.",""],
+["Wi-Fi Protected Setup: push-button/PIN feature with a known flaw. Disable it.",""],
+["Mobile Device Management: organisations manage, enforce policy on and remotely wipe devices.",""],
+["Bring Your Own Device: staff use personal devices for work; secured with MDM and work profiles.",""],
+["Automatic record of an event: who did what, when, from where.",""],
+["Collects logs from everywhere, correlates events and raises alerts.","Splunk, IBM QRadar, Microsoft Sentinel"],
+["Security Orchestration, Automation and Response: follows a playbook to respond automatically.","Auto-locking a compromised account"],
+["Any observable occurrence on a system.","Antivirus blocks a file"],
+["An event that actually threatens or violates security policy.","The file ran and encrypted data"],
+["Before incidents: IR plan, IR team, SIEM/SOAR, staff training, communication plan.","Building an IR playbook"],
+["Become aware and confirm it's real: scope, entry point, spread, severity.","Triaging a SIEM alert"],
+["Stop the spread, remove the threat, restore from clean backups.","Isolating an infected laptop"],
+["Blame-free review: timeline, root cause, lessons learned, plan updated.","Lessons-learned meeting"],
+["Executive summary, timeline, root cause, impact, actions taken, lessons learned, recommendations.",""],
+["Identifying, preserving and analysing digital evidence so it's admissible in court.",""],
+["Imaging → Prep & extraction → Identification → Analysis → Reporting & case review.",""],
+["Exact sector-by-sector copy so the original is never touched.","dd, FTK Imager"],
+["Hardware device that stops any writes to the evidence drive.",""],
+["Documented record of every hand-off and storage of evidence, keeping it admissible.",""],
+["Recovering deleted files from raw disk data using file signatures.",""],
+["Fixed bytes at the start of a file that identify its true type, whatever the extension.",""],
+["Capturing volatile memory (keys, processes, connections) before power-off.","Volatility"],
+["Windows registry key listing USB devices that were connected.",""],
+["Registry keys proving a folder existed and was opened, even after deletion.",""],
+["The rules, decisions and accountability that make security actually happen.","Like a school principal"],
+["Top-level mandatory rule: what and why.","\"We always serve safe food\""],
+["Specific mandatory requirement that supports a policy.","\"Chicken cooked to 75°C\""],
+["Step-by-step instructions.","The recipe"],
+["Recommendation, not mandatory.","\"Marinate overnight\""],
+["International, certifiable information security standard; build an ISMS; auditor issues a certificate.",""],
+["Information Security Management System: identify → decide → document → train & operate → check & improve.",""],
+["Free, flexible US framework, no certificate: Identify, Protect, Detect, Respond, Recover.",""],
+["Following external rules required by law or industry; not optional.",""],
+["EU data protection law (2018) that follows EU residents' data anywhere; fines up to €20M or 4% of global revenue.","Meta €1.2B fine (2023)"],
+["Informed, Access, Rectification, Erasure (right to be forgotten), Portability, Object.",""],
+["Personal Data Protection Act (Malaysia, Singapore…): consent, purpose limitation, notification, security, access & correction, retention.",""],
+["Company sends fake phishing emails to train staff safely; clickers get instant training.",""],
+["Potential for harm when a threat exploits a vulnerability in an asset.","Zero risk is a myth"],
+["Something valuable to protect.","Data, systems, people"],
+["A potential source of harm.","Hackers, malware, natural disasters"],
+["A weak point a threat can exploit.","Software bug, misconfiguration, weak password"],
+["Likelihood × impact, plotted on a risk matrix; treat high risks first.",""],
+["Removing the activity that causes the risk.","Don't store sensitive data on insecure devices"],
+["Adding controls to lower likelihood or impact.","Firewalls, encryption, patching"],
+["Shifting the financial impact to another party.","Cyber insurance, outsourcing"],
+["Knowingly living with a low risk when fixing it costs more than it's worth.",""],
+["Any information that can identify a person.","Name, address, phone, social media profile"],
+["The right to control your personal information.",""]
+];
+C.forEach((c, i) => c.i = i);
+const PTS = {easy: 1, medium: 1.5, hard: 2};
+const mean = c => S.lvl === "hard" ? HARD[c.i][0] : S.lvl === "medium" ? MED[c.i] : c[3];
+const ex = c => S.lvl === "hard" ? HARD[c.i][1] : c[4];
+const exLabel = () => S.lvl === "hard" ? "Example" : "Think of it like";
 const FULL = {"SOC": "Security Operations Centre", "SQL injection": "SQL = Structured Query Language", "Nmap": "Network Mapper", "AES": "Advanced Encryption Standard", "RSA": "Rivest–Shamir–Adleman (the 3 inventors' surnames)", "MD5": "Message Digest 5", "SHA-256": "Secure Hash Algorithm, 256-bit", "PKI": "Public Key Infrastructure", "MFA": "Multi-Factor Authentication", "SSO": "Single Sign-On", "DAC": "Discretionary Access Control", "MAC": "Mandatory Access Control", "RBAC": "Role-Based Access Control", "IaaS": "Infrastructure as a Service", "PaaS": "Platform as a Service", "SaaS": "Software as a Service", "IoT": "Internet of Things", "EDR": "Endpoint Detection and Response", "XDR": "Extended Detection and Response", "MTTD / MTTR": "Mean Time To Detect / Mean Time To Respond", "LOLBins": "Living-Off-the-Land Binaries", "CVSS": "Common Vulnerability Scoring System", "CVE": "Common Vulnerabilities and Exposures", "NAC": "Network Access Control", "OSI model": "Open Systems Interconnection model", "DMZ": "Demilitarised Zone", "IDS": "Intrusion Detection System", "IPS": "Intrusion Prevention System", "VPN": "Virtual Private Network", "WAF": "Web Application Firewall", "WEP": "Wired Equivalent Privacy", "WPA2": "Wi-Fi Protected Access 2", "WPA3": "Wi-Fi Protected Access 3", "WPS": "Wi-Fi Protected Setup", "MDM": "Mobile Device Management", "BYOD": "Bring Your Own Device", "SIEM": "Security Information and Event Management", "SOAR": "Security Orchestration, Automation and Response", "USBSTOR": "USB Storage (a Windows registry key)", "ISO 27001": "ISO = International Organization for Standardization", "ISMS": "Information Security Management System", "NIST CSF": "National Institute of Standards and Technology Cybersecurity Framework", "NIST CSF 5 steps": "National Institute of Standards and Technology Cybersecurity Framework", "GDPR": "General Data Protection Regulation", "PDPA": "Personal Data Protection Act", "Procedure (SOP)": "SOP = Standard Operating Procedure", "CIA triad": "Confidentiality, Integrity, Availability", "3 ways to control access": "DAC = Discretionary, MAC = Mandatory, RBAC = Role-Based Access Control", "3 network protectors": "IDS/IPS = Intrusion Detection/Prevention System · VPN = Virtual Private Network", "3 cloud types": "IaaS = Infrastructure, PaaS = Platform, SaaS = Software as a Service", "Wi-Fi locks, old to new": "WEP = Wired Equivalent Privacy · WPA = Wi-Fi Protected Access"};
 const fullOf = c => FULL[c[2]] ? `<span class="full">${esc(FULL[c[2]])}</span>` : "";
 const WORLDS = [
@@ -318,7 +710,7 @@ const ROUND = 12, TIME = 15, KEY = "cyberQuest.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const W = Object.fromEntries(WORLDS.map(w => [w.id, w]));
-let S = {xp:0, best:{}, stars:{}, mode:"quiz"};
+let S = {xp:0, best:{}, stars:{}, mode:"quiz", lvl:"easy"};
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -336,6 +728,8 @@ function home(){
   level();
   $("view").innerHTML = `
     <div class="modes"><button data-m="quiz" aria-pressed="${S.mode==="quiz"}">Quiz game</button><button data-m="flip" aria-pressed="${S.mode==="flip"}">Flip cards</button></div>
+    <div class="modes lv"><span>Explanations:</span>${[["easy","Easy"],["medium","Medium"],["hard","Hard"]].map(([k,n]) => `<button data-l="${k}" aria-pressed="${S.lvl===k}">${n}${k==="easy"?"":" ×"+PTS[k]}</button>`).join("")}</div>
+    <p class="sub">${{easy:"Easy: plain everyday words.",medium:"Medium: plain words plus the key technical terms.",hard:"Hard: full technical definitions, like the exam marking scheme."}[S.lvl]}</p>
     <p class="sub">${S.mode === "quiz" ? `Pick a world. ${ROUND} questions, ${TIME} seconds each, 3 lives. Answer fast and keep your streak for big combos. Get one wrong and you'll see a simple explanation.` : "Pick a world. Tap the card to flip it, then say if you knew it. Misses come back."}</p>
     <div class="worlds">${WORLDS.map(w => `<button class="world" style="--c:${w.c}" data-w="${w.id}"><h3>${w.name}</h3><small>${w.sub} · ${pool(w.id).length} cards</small>${S.mode === "quiz" ? `<span class="best">${S.best[w.id] ? "Best " + S.best[w.id] : "Not played"}</span><span class="stars">${starsHtml(S.stars[w.id] || 0)}</span>` : ""}</button>`).join("")}</div>`;
 }
@@ -354,15 +748,15 @@ function ask(){
   const others = shuffle(pool(G.id === "all" ? "all" : G.id).filter(c => c !== q)).slice(0, 3);
   const opts = shuffle([q, ...others]);
   G.cur = {q, flip, opts, t: TIME, done: false};
-  const prompt = flip ? q[3] : q[2];
+  const prompt = flip ? mean(q) : q[2];
   $("view").innerHTML = `
     <div class="hud"><button class="back" id="quit">← Worlds</button><span class="combo" id="combo"></span><span class="hearts">${[0,1,2].map(k => `<span class="heart ${k < G.lives ? "" : "off"}">♥</span>`).join("")}</span><span class="score" id="score">${G.score}</span></div>
     <div class="timer"><div id="bar"></div></div>
     <div class="q" style="--c:${G.c}">
-      <div class="meta"><span>${esc(q[1])}</span><span>Question ${G.i + 1} of ${G.qs.length}</span></div>
+      <div class="meta"><span>${esc(q[1])} · ${S.lvl[0].toUpperCase() + S.lvl.slice(1)}</span><span>Question ${G.i + 1} of ${G.qs.length}</span></div>
       <p class="prompt ${flip ? "long" : ""}">${esc(prompt)}</p>${flip ? "" : fullOf(q)}
       <p class="ask">${flip ? "Which term matches this meaning?" : "What does this mean?"}</p>
-      <div class="opts" style="--c:${G.c}">${opts.map((o, k) => `<button class="opt" data-o="${k}"><kbd>${"ABCD"[k]}</kbd><span>${esc(flip ? o[2] : o[3])}</span></button>`).join("")}</div>
+      <div class="opts" style="--c:${G.c}">${opts.map((o, k) => `<button class="opt" data-o="${k}"><kbd>${"ABCD"[k]}</kbd><span>${esc(flip ? o[2] : mean(o))}</span></button>`).join("")}</div>
     </div>`;
   if (G.combo >= 2) { const el = $("combo"); el.textContent = `Combo ×${Math.min(G.combo, 5)}`; el.classList.add("show"); }
   const t0 = Date.now();
@@ -379,7 +773,7 @@ function answer(k){
   document.querySelectorAll(".opt").forEach((b, n) => { b.disabled = true; if (n === right) b.classList.add("ok"); else if (n === k) b.classList.add("bad"); else b.classList.add("dim"); });
   if (ok) {
     G.combo++; G.right++; G.best = Math.max(G.best, G.combo);
-    const pts = (10 + Math.ceil(Math.max(0, cur.t))) * Math.min(G.combo, 5);
+    const pts = Math.round((10 + Math.ceil(Math.max(0, cur.t))) * Math.min(G.combo, 5) * PTS[S.lvl]);
     G.score += pts; $("score").textContent = G.score;
     const f = document.createElement("div"); f.className = "float"; f.textContent = "+" + pts; document.body.appendChild(f); setTimeout(() => f.remove(), 900);
   } else {
@@ -388,7 +782,7 @@ function answer(k){
   G.i++;
   if (ok) { setTimeout(ask, 900); return; }
   const box = document.createElement("div"); box.className = "learn";
-  box.innerHTML = `<b>${esc(cur.q[2])}</b>${fullOf(cur.q)} = ${esc(cur.q[3])}${cur.q[4] ? `<span>Think of it like: ${esc(cur.q[4])}</span>` : ""}<button class="btn" id="next">Next</button>`;
+  box.innerHTML = `<b>${esc(cur.q[2])}</b>${fullOf(cur.q)} = ${esc(mean(cur.q))}${ex(cur.q) ? `<span>${exLabel()}: ${esc(ex(cur.q))}</span>` : ""}<button class="btn" id="next">Next</button>`;
   document.querySelector(".q").appendChild(box); $("next").focus();
 }
 function end(){
@@ -405,7 +799,7 @@ function end(){
       <div class="big">${G.score}</div><div>${rec ? "New best score!" : "Best: " + S.best[G.id]}</div>
       <div class="grid3"><div><b>${acc}%</b>accuracy</div><div><b>${G.best}</b>best streak</div><div><b>+${G.score}</b>XP</div></div>
       <div class="btns"><button class="btn" id="again">Play again</button>${G.miss.length ? `<button class="btn alt" id="retry">Replay my ${G.miss.length} misses</button>` : ""}<button class="btn alt" id="home">Worlds</button></div>
-      ${G.miss.length ? `<div class="miss"><h3>Learn these</h3>${G.miss.map(m => `<div><b>${esc(m[2])}</b>${fullOf(m)}${esc(m[3])}</div>`).join("")}</div>` : ""}
+      ${G.miss.length ? `<div class="miss"><h3>Learn these</h3>${G.miss.map(m => `<div><b>${esc(m[2])}</b>${fullOf(m)}${esc(mean(m))}</div>`).join("")}</div>` : ""}
     </div>`;
 }
 function retryMisses(){
@@ -423,13 +817,14 @@ function flipShow(){
   $("view").innerHTML = `
     <div class="hud"><button class="back" id="quit">← Worlds</button><span class="score">${F.known} / ${F.total}</span></div>
     <div class="timer"><div style="width:${F.known / F.total * 100}%;background:var(--ok)"></div></div>
-    <button class="card" id="card" style="--c:${F.c}"><span class="t">${esc(c[2])}</span>${fullOf(c)}${F.open ? `<span class="m">${esc(c[3])}${c[4] ? `<em>Example: ${esc(c[4])}</em>` : ""}</span>` : `<small>Say the meaning out loud, then tap to check</small>`}</button>
+    <button class="card" id="card" style="--c:${F.c}"><span class="t">${esc(c[2])}</span>${fullOf(c)}${F.open ? `<span class="m">${esc(mean(c))}${ex(c) ? `<em>${exLabel()}: ${esc(ex(c))}</em>` : ""}</span>` : `<small>Say the meaning out loud, then tap to check</small>`}</button>
     ${F.open ? `<div class="row2"><button class="btn bad" id="no">Not yet</button><button class="btn good" id="yes">Knew it</button></div>` : ""}`;
 }
 
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.m) { S.mode = t.dataset.m; save(); home(); }
+  else if (t.dataset.l) { S.lvl = t.dataset.l; save(); home(); }
   else if (t.dataset.w) { S.mode === "quiz" ? start(t.dataset.w) : flipStart(t.dataset.w); }
   else if (t.dataset.o) answer(+t.dataset.o);
   else if (t.id === "quit" || t.id === "home") home();
